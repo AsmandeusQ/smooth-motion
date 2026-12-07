@@ -776,26 +776,22 @@
         ];
 
         /**
-         * Колекція статичних банерів для Pinterest-сітки у форматах 9:16, 1:1 та 16:9.
-         * Для підключення реального зображення достатньо додати imageUrl: 'banners/banner-01.jpg'.
+         * Колекція статичних банерів для Pinterest-сітки (від найкращих до решти).
          */
         const staticBannersData = [
-            { title: 'Cyber Drop Story', format: '9:16', colors: ['#7c3aed', '#d946ef', '#160d29'] },
-            { title: 'Fintech Card Square', format: '1:1', colors: ['#6366f1', '#a855f7', '#0f1326'] },
-            { title: 'SaaS Dashboard Hero', format: '16:9', colors: ['#8b5cf6', '#ec4899', '#190c22'] },
-            { title: 'Neon Sneaker Poster', format: '9:16', colors: ['#f43f5e', '#9333ea', '#1b0b1a'] },
-            { title: 'Crypto Summit Cover', format: '16:9', colors: ['#7c3aed', '#4f46e5', '#0d0f24'] },
-            { title: 'Sound Pack Cover', format: '1:1', colors: ['#d946ef', '#f59e0b', '#1b1016'] },
-            { title: 'Gaming Tournament Vertical', format: '9:16', colors: ['#9333ea', '#ef4444', '#180912'] },
-            { title: 'AI Assistant Promo', format: '1:1', colors: ['#a855f7', '#6366f1', '#120f24'] },
-            { title: 'Energy Drink Billboard', format: '16:9', colors: ['#f59e0b', '#d946ef', '#1c120d'] },
-            { title: 'Mobile App Store Slide', format: '9:16', colors: ['#6366f1', '#ec4899', '#130c22'] },
-            { title: 'Podcast Cover Art', format: '1:1', colors: ['#8b5cf6', '#f43f5e', '#190c1a'] },
-            { title: 'Web3 Launch Banner', format: '16:9', colors: ['#7c3aed', '#c084fc', '#110b22'] },
-            { title: 'Fashion Reels Cover', format: '9:16', colors: ['#ec4899', '#8b5cf6', '#1a0a18'] },
-            { title: 'Minimal Product Square', format: '1:1', colors: ['#4f46e5', '#a855f7', '#0d0f20'] },
-            { title: 'Esports Arena Wide', format: '16:9', colors: ['#ef4444', '#7c3aed', '#160912'] },
-            { title: 'VIP Bonus Vertical', format: '9:16', colors: ['#eab308', '#9333ea', '#19110d'] }
+            { title: 'Play Party — Controller', format: '1:1', colors: ['#22c55e', '#10b981', '#0d1117'], imageUrl: 'Banners/Broken%20bro%20Square.jpg' },
+            { title: 'Natex Intermodal — Fortune', format: '5:7', colors: ['#0ea5e9', '#f59e0b', '#0c1926'], imageUrl: 'Banners/Natex.jpg' },
+            { title: 'Viktor Kovalenko — Sports Poster', format: '1:1', colors: ['#f97316', '#3b82f6', '#0e131f'], imageUrl: 'Banners/photo_2019-12-31_12-38-00.jpg' },
+            { title: 'Mi Band 5 — Order Now', format: '1:1', colors: ['#ef4444', '#f97316', '#1f0b09'], imageUrl: 'Banners/Mi%20Band.jpg' },
+            { title: 'iPhone — Save Up 200$', format: '4:5', colors: ['#10b981', '#eab308', '#0d1520'], imageUrl: 'Banners/iPhone%20Ad%2002.jpg' },
+            { title: 'Apple Watch 5 — Black Friday', format: '1:1', colors: ['#eab308', '#f59e0b', '#171717'], imageUrl: 'Banners/Apple%20Watch%2001%20Square.jpg' },
+            { title: 'MyCake — Weekend Dessert', format: '1:1', colors: ['#3b82f6', '#ec4899', '#0f1c2e'], imageUrl: 'Banners/mycake.jpg' },
+            { title: 'iCloth — Big Sale 30% Off', format: '1:1', colors: ['#f59e0b', '#f472b6', '#1e1619'], imageUrl: 'Banners/iCloth.jpg' },
+            { title: 'Apple AirPods — 25% Sale', format: '1:1', colors: ['#f97316', '#0f172a', '#1f1006'], imageUrl: 'Banners/Airpods.jpg' },
+            { title: 'Modern Soft Chair — Interior', format: '1:1', colors: ['#eab308', '#22c55e', '#1a180d'], imageUrl: 'Banners/Modern%20chair.jpg' },
+            { title: 'Apple Watch 5 Gold — Sellout', format: '1:1', colors: ['#f59e0b', '#fb923c', '#1f1206'], imageUrl: 'Banners/Apple%20Watch%2002%20Square.jpg' },
+            { title: 'Valentine Chocolate Muffin', format: '1:1', colors: ['#f59e0b', '#78350f', '#17100b'], imageUrl: 'Banners/manzarik.jpg' },
+            { title: 'iPhone Shop — Gift Promo', format: '4:5', colors: ['#eab308', '#0ea5e9', '#1a1506'], imageUrl: 'Banners/iPhone%20Ad%2001.jpg' }
         ];
 
         /**
@@ -2090,10 +2086,16 @@
         const loadMoreBannersBtn = document.getElementById('loadMoreBannersBtn');
         let visibleBannerRows = 1;
 
-        function getBannerRatioMultiplier(format) {
-            if (format === '9:16') return 16 / 9;
-            if (format === '16:9') return 9 / 16;
+        function getBannerDimensionsRatio(format) {
+            if (typeof format === 'string' && format.includes(':')) {
+                const [w, h] = format.split(':').map(Number);
+                if (w > 0 && h > 0) return w / h;
+            }
             return 1;
+        }
+
+        function getBannerRatioMultiplier(format) {
+            return 1 / getBannerDimensionsRatio(format);
         }
 
         function expandStaticBannerToFullscreen(sourceEl, banner) {
@@ -2118,12 +2120,16 @@
                 linear-gradient(155deg, ${banner.colors[2]}, #09090d)
             `;
 
-            clone.innerHTML = `
-                ${banner.imageUrl ? `<img src="${banner.imageUrl}" alt="${banner.title}" class="absolute inset-0 w-full h-full object-cover">` : ''}
-                <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-55">
+            const bannerPlaceholderOverlay = banner.imageUrl
+                ? ''
+                : `<div class="absolute inset-0 pointer-events-none overflow-hidden opacity-55">
                     <div class="absolute -right-10 -top-10 w-56 h-56 rounded-full border border-white/20"></div>
                     <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full border border-dashed border-white/15"></div>
-                </div>
+                </div>`;
+
+            clone.innerHTML = `
+                ${banner.imageUrl ? `<img src="${banner.imageUrl}" alt="${banner.title}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+                ${bannerPlaceholderOverlay}
                 <button type="button" class="expanded-close-btn absolute top-3.5 right-3.5 sm:top-5 sm:right-5 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all cursor-pointer" aria-label="Закрити банер">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
@@ -2144,17 +2150,14 @@
             const maxW = Math.max(240, vw - padX * 2);
             const maxH = Math.max(240, vh - padY * 2);
 
+            const aspectRatio = getBannerDimensionsRatio(banner.format);
             let targetW, targetH;
-            if (banner.format === '16:9') {
-                targetW = Math.min(maxW, maxH * (16 / 9));
-                targetH = targetW * (9 / 16);
-            } else if (banner.format === '9:16') {
-                targetH = Math.min(maxH, maxW * (16 / 9));
-                targetW = targetH * (9 / 16);
+            if (maxW / maxH > aspectRatio) {
+                targetH = maxH;
+                targetW = targetH * aspectRatio;
             } else {
-                const side = Math.min(maxW, maxH);
-                targetW = side;
-                targetH = side;
+                targetW = maxW;
+                targetH = targetW / aspectRatio;
             }
 
             requestAnimationFrame(() => {
@@ -2230,12 +2233,16 @@
                     linear-gradient(155deg, ${banner.colors[2]}, #09090d)
                 `;
 
-                tile.innerHTML = `
-                    ${banner.imageUrl ? `<img src="${banner.imageUrl}" alt="${banner.title}" class="absolute inset-0 w-full h-full object-cover">` : ''}
-                    <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-45">
+                const tilePlaceholderOverlay = banner.imageUrl
+                    ? ''
+                    : `<div class="absolute inset-0 pointer-events-none overflow-hidden opacity-45">
                         <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border border-white/20"></div>
                         <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 rounded-full border border-dashed border-white/15"></div>
-                    </div>
+                    </div>`;
+
+                tile.innerHTML = `
+                    ${banner.imageUrl ? `<img src="${banner.imageUrl}" alt="${banner.title}" class="absolute inset-0 w-full h-full object-cover">` : ''}
+                    ${tilePlaceholderOverlay}
                 `;
 
                 tile.addEventListener('click', () => expandStaticBannerToFullscreen(tile, banner));
