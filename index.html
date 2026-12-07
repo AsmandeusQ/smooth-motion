@@ -739,7 +739,7 @@
                 name: 'Social Media Content',
                 aspect: '9:16',
                 items: [
-                    { title: 'Podcast Viral Hook #1', tag: 'Dynamic Subtitles', duration: '00:45', colors: ['#8b5cf6', '#6366f1', '#110d1f'], badge: 'Reels 1.4M' },
+                    { title: 'Wild Summer Camp', tag: 'Social Media Content', duration: '00:15', colors: ['#8b5cf6', '#6366f1', '#110d1f'], badge: '9:16', videoUrl: 'NL%20DDES-4006%20Wild%20Summer%20Camp%209x16.mp4' },
                     { title: 'Tech Review B-Roll', tag: '3D Camera Track', duration: '00:32', colors: ['#a855f7', '#6366f1', '#13111c'], badge: 'Retention 78%' },
                     { title: 'Business Storytelling', tag: 'Infographics', duration: '00:50', colors: ['#f59e0b', '#ef4444', '#18100c'], badge: 'YouTube Shorts' },
                     { title: 'Personal Brand Intro', tag: 'Mixed Media', duration: '00:25', colors: ['#c084fc', '#8b5cf6', '#140d1f'], badge: 'Custom Style' },
@@ -879,13 +879,17 @@
                         ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover" src="${item.videoUrl}" ${item.posterUrl ? `poster="${item.posterUrl}"` : ''} playsinline muted preload="metadata"></video>`
                         : '';
 
-                    card.innerHTML = `
-                        ${videoMarkup}
-                        <div class="absolute inset-0 pointer-events-none overflow-hidden opacity-45">
+                    const placeholderOverlay = item.videoUrl
+                        ? ''
+                        : `<div class="absolute inset-0 pointer-events-none overflow-hidden opacity-45">
                             <div class="absolute -right-8 -top-8 w-44 h-44 rounded-full border border-white/20"></div>
                             <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 rounded-full border border-dashed border-white/15"></div>
                             <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 20px 20px;"></div>
-                        </div>
+                        </div>`;
+
+                    card.innerHTML = `
+                        ${videoMarkup}
+                        ${placeholderOverlay}
 
                         <!-- Верхній мінімалістичний play-bar -->
                         <div class="relative z-10 w-full pt-0.5">
