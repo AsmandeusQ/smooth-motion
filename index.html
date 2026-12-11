@@ -61,7 +61,7 @@
 
         /* TIMELINES & PLAY RING */
         .timeline-fade-vertical { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); }
-        .timeline-fade-horizontal { -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); }
+        .timeline-fade-horizontal { -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%); }
         .play-btn-ring::before { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 1px solid rgba(167,139,250,.65); animation: pulse-ring 2.4s cubic-bezier(.24,0,.38,1) infinite; pointer-events: none; }
 
         /* CAROUSEL STAGE & CARDS */
@@ -87,7 +87,9 @@
         .volume-slider-vertical::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px rgba(167,139,250,.95); cursor: pointer; }
 
         .fullscreen-ui-fade { transition: opacity .35s ease, transform .35s ease; }
-        .expanded-card-clone.controls-hidden .fullscreen-ui-fade { opacity: 0 !important; pointer-events: none !important; }
+        .expanded-card-clone.controls-hidden .fullscreen-ui-fade,
+        .expanded-ext-info.controls-hidden { opacity: 0 !important; pointer-events: none !important; }
+        .expanded-ext-info.controls-hidden { transform: translateY(8px); }
         .expanded-card-clone.controls-hidden .expanded-bottom-bar { transform: translateY(10px); }
         .expanded-card-clone.controls-hidden .expanded-close-btn { transform: translateY(-8px); }
 
@@ -183,8 +185,8 @@
         </div>
     </header>
 
-    <!-- MOBILE TIMELINE HEADER -->
-    <div id="mobileTimelineHeader" class="lg:hidden fixed top-12 left-0 w-full z-40 h-11 bg-[#08080e]/92 backdrop-blur-xl border-b border-white/10 px-2 sm:px-6 flex items-center transition-all duration-300 opacity-0 pointer-events-none -translate-y-2">
+    <!-- MOBILE / TABLET TIMELINE HEADER -->
+    <div id="mobileTimelineHeader" class="lg:hidden fixed top-12 sm:top-20 left-0 w-full z-40 h-11 bg-[#08080e]/92 backdrop-blur-xl border-b border-white/10 px-2 sm:px-6 flex items-center transition-all duration-300 opacity-0 pointer-events-none -translate-y-2">
         <div id="mobileTimelineContainer" class="relative w-full max-w-2xl mx-auto h-full flex items-center">
             <div class="timeline-fade-horizontal absolute left-0 right-0 bottom-[7px] h-[2px] bg-zinc-800 pointer-events-none">
                 <div id="mobileTimelineProgress" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-300 ease-out" style="width: 0px;"></div>
@@ -258,7 +260,7 @@
                 <!-- Каруселі cat-0, cat-1, cat-2 рендеряться через JS -->
 
                 <!-- БЛОК 4: Banners -->
-                <div id="cat-3" data-cat-index="3" class="category-section min-h-screen w-full flex flex-col justify-start lg:justify-center relative overflow-hidden pt-[104px] pb-16 lg:pt-24 lg:pb-20 px-[8%]">
+                <div id="cat-3" data-cat-index="3" class="category-section min-h-screen w-full flex flex-col justify-start lg:justify-center relative overflow-hidden pt-[104px] sm:pt-[136px] pb-16 lg:pt-24 lg:pb-20 px-[8%]">
                     <div class="relative z-20 w-full text-center mt-1 mb-7 sm:mb-9 shrink-0 pointer-events-none">
                         <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">Banners</h2>
                     </div>
@@ -330,54 +332,6 @@
     </section>
 
     <div id="expandedCardBackdrop" class="expanded-card-backdrop" aria-hidden="true"></div>
-
-    <!-- ВІЗУАЛЬНИЙ РЕДАКТОР ПРОЄКТІВ (?contentedit або Ctrl+Alt+Shift+E) -->
-    <div id="contentEditorModal" class="hidden fixed inset-0 z-[120] bg-[#07070c]/95 backdrop-blur-2xl overflow-y-auto p-4 sm:p-8">
-        <div class="max-w-5xl mx-auto">
-            <div class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 mb-6 rounded-2xl bg-[#12121b]/95 border border-white/15 backdrop-blur-xl shadow-2xl">
-                <div>
-                    <span class="font-display text-[10px] font-bold uppercase tracking-widest text-violet-400">Content Editor • ?contentedit / Ctrl+Alt+Shift+E</span>
-                    <h2 class="font-display text-base sm:text-lg font-black text-white">Редагування відео-проєктів</h2>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <a href="https://github.com/AsmandeusQ" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition-colors">GitHub ↗</a>
-                    <button type="button" id="editorCopyJsonBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer">Копіювати JSON</button>
-                    <button type="button" id="editorDownloadJsonBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-xs font-bold text-white shadow-lg shadow-violet-600/30 transition-all cursor-pointer">Завантажити projects.json</button>
-                    <button type="button" id="editorCloseBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/15 text-zinc-300 hover:text-rose-300 flex items-center justify-center transition-colors cursor-pointer" aria-label="Закрити редактор">✕</button>
-                </div>
-            </div>
-            <div id="editorStatusToast" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300"></div>
-
-            <!-- БЛОК УПРАВЛІННЯ ТЕГАМИ ТА СОФТ-ТЕГАМИ -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-violet-400">Словник категорій</span>
-                        <h3 class="font-display text-sm font-black text-white">Теги проєктів</h3>
-                    </div>
-                    <div id="editorTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
-                    <div class="flex gap-2 mt-auto">
-                        <input type="text" id="newTagInput" placeholder="Новий тег (напр. 3D Promo)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
-                        <button type="button" id="addTagBtn" class="px-3.5 py-2 rounded-xl bg-violet-600/25 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
-                    </div>
-                </div>
-
-                <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">Словник інструментів</span>
-                        <h3 class="font-display text-sm font-black text-white">Софт-теги</h3>
-                    </div>
-                    <div id="editorSoftTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
-                    <div class="flex gap-2 mt-auto">
-                        <input type="text" id="newSoftTagInput" placeholder="Новий софт (напр. DaVinci Resolve)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
-                        <button type="button" id="addSoftTagBtn" class="px-3.5 py-2 rounded-xl bg-fuchsia-600/25 hover:bg-fuchsia-600 border border-fuchsia-500/40 text-xs font-bold text-fuchsia-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="editorCategoriesList" class="flex flex-col gap-8 pb-12"></div>
-        </div>
-    </div>
 
     <script>
         const R2_BASE = 'https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/';
@@ -525,9 +479,26 @@
             mobileTimelineList.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="mobile-timeline-item group relative h-full flex flex-col items-center justify-start pt-2 cursor-pointer"><span class="mobile-timeline-label font-display text-[8px] sm:text-[10px] font-bold text-zinc-400 group-hover:text-zinc-200 truncate max-w-[95%] leading-none transition-colors">${c.mobileLabel}</span><span class="mobile-timeline-dot absolute bottom-[8px] translate-y-1/2 w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
         });
 
+        /* CACHED SCROLL & TIMELINE REFS */
+        const cachedNavLinks = [...document.querySelectorAll('.nav-link')];
+        const cachedDesktopTimelineItems = [...document.querySelectorAll('.timeline-item')].map((item) => ({
+            el: item, label: item.querySelector('.timeline-label'), dot: item.querySelector('.timeline-dot')
+        }));
+        const cachedMobileTimelineItems = [...document.querySelectorAll('.mobile-timeline-item')].map((item) => ({
+            el: item, label: item.querySelector('.mobile-timeline-label'), dot: item.querySelector('.mobile-timeline-dot')
+        }));
+        const mobileTimelineHeaderEl = $('mobileTimelineHeader');
+        const mobileTimelineContainerEl = $('mobileTimelineContainer');
+        const timelineProgressLineEl = $('timelineProgressLine');
+        const mobileTimelineProgressEl = $('mobileTimelineProgress');
+        const contentSectionEl = $('content');
+        const aboutSectionEl = $('about');
+        let cachedCategorySections = [];
+
         /* 2. GLOBAL AUDIO & CAROUSEL DECK */
         const mediaState = { volume: 0.2, lastVol: 0.2, isMuted: false };
-        let isModalOpen = false, activeExpanded = null;
+        let isModalOpen = false, activeExpanded = null, isHeroInView = true;
+        const heroVid = $('heroShowreelVideo');
         const carousels = [];
 
         const updateVolumeUI = (btn, slider) => {
@@ -544,7 +515,14 @@
             el.blur?.();
             setTimeout(() => el.classList.remove('is-tapped'), 180);
         };
-        const syncAllMedia = () => { carousels.forEach((c) => c.syncMedia()); activeExpanded?.sync?.(); };
+        const syncAllMedia = () => {
+            if (heroVid) {
+                if (isHeroInView && !isModalOpen && !document.hidden) heroVid.play().catch(() => {});
+                else heroVid.pause();
+            }
+            carousels.forEach((c) => c.syncMedia());
+            activeExpanded?.sync?.();
+        };
         const setGlobalVolume = (v) => {
             mediaState.volume = Math.max(0, Math.min(1, v));
             if (mediaState.volume > 0) { mediaState.lastVol = mediaState.volume; mediaState.isMuted = false; }
@@ -573,6 +551,7 @@
                 this.ratios = cat.items.map((i) => parseRatio(i.aspect || cat.aspect));
                 this.isWide = cat.aspect === '16:9';
                 this.isInView = false; this.isPaused = false; this.elapsed = 0; this.lastTime = null; this.rafId = null;
+                this.io = null; this.ro = null;
                 this.init();
             }
 
@@ -588,7 +567,7 @@
                     card.setAttribute('tabindex', '0');
 
                     card.innerHTML = `
-                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" onerror="this.remove()">` : ''}
+                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
                         ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" src="${videoUrl}" playsinline muted preload="metadata"></video>` : ''}
                         <div class="carousel-hover-meta pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-black/65 via-black/20 to-transparent z-[5]"></div>
                         <div class="carousel-bottom-fade carousel-hover-meta pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-[5] opacity-0 transition-opacity duration-300"></div>
@@ -739,13 +718,23 @@
                     if (Math.abs(diff) > 40) diff < 0 ? this.next() : this.prev();
                 }, { passive: true });
 
-                new IntersectionObserver((entries) => {
+                this.io = new IntersectionObserver((entries) => {
                     entries.forEach((e) => this.setInView(e.isIntersecting && e.intersectionRatio >= 0.45));
-                }, { threshold: [0, 0.45] }).observe(this.container.closest('.category-section'));
+                }, { threshold: [0, 0.45] });
+                this.io.observe(this.container.closest('.category-section'));
 
-                new ResizeObserver(() => this.render(true)).observe(this.container);
+                this.ro = new ResizeObserver(() => this.render(true));
+                this.ro.observe(this.container);
                 this.render(true);
                 this.syncMedia();
+            }
+
+            destroy() {
+                this.io?.disconnect();
+                this.ro?.disconnect();
+                cancelAnimationFrame(this.rafId);
+                this.rafId = null;
+                this.videos.forEach((vid) => { if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); } });
             }
 
             syncMedia() {
@@ -865,12 +854,13 @@
         }
 
         function renderPortfolioCarousels() {
+            carousels.forEach((c) => c.destroy());
             document.querySelectorAll('[data-carousel-section]').forEach((el) => el.remove());
             carousels.length = 0;
 
             portfolioCategories.forEach((cat) => {
                 bannersSectionEl.insertAdjacentHTML('beforebegin', `
-                    <div id="cat-${cat.id}" data-cat-index="${cat.id}" data-carousel-section="true" class="category-section h-screen min-h-[600px] w-full flex flex-col items-center justify-center border-b border-white/5 relative overflow-hidden pt-[104px] pb-5 lg:py-0 lg:pt-16">
+                    <div id="cat-${cat.id}" data-cat-index="${cat.id}" data-carousel-section="true" class="category-section h-screen min-h-[600px] w-full flex flex-col items-center justify-center border-b border-white/5 relative overflow-hidden pt-[104px] sm:pt-[136px] pb-5 lg:py-0 lg:pt-16">
                         <div class="w-full flex flex-col items-center justify-center my-auto">
                             <div class="relative z-20 w-full px-6 text-center mb-3 sm:mb-4 shrink-0 pointer-events-none flex flex-col items-center gap-1.5">
                                 <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">${cat.name}</h2>
@@ -885,6 +875,7 @@
                     </div>`);
                 carousels.push(new StackedDeckCarousel(cat, $(`carousel-stage-${cat.id}`)));
             });
+            cachedCategorySections = [...document.querySelectorAll('.category-section')];
         }
 
         /* 3. FULLSCREEN MEDIA MODAL (VIDEO, SHOWREEL & BANNERS) */
@@ -987,7 +978,7 @@
 
             if (!isImage) {
                 extInfoEl = document.createElement('div');
-                extInfoEl.className = 'fixed z-[96] hidden flex flex-col gap-2 pointer-events-none';
+                extInfoEl.className = 'expanded-ext-info fullscreen-ui-fade fixed z-[96] hidden flex flex-col gap-2 pointer-events-none';
                 extInfoEl.innerHTML = `
                     <div class="flex flex-wrap items-center gap-1.5">
                         <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md font-display text-[8px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="ext-tag-text">${currentItem.tag || 'Showreel'}</span></span>
@@ -1027,12 +1018,27 @@
 
             const showUI = () => {
                 clone.classList.remove('controls-hidden');
+                extInfoEl?.classList.remove('controls-hidden');
                 clearTimeout(hideTimer);
-                hideTimer = setTimeout(() => { if (!overControls && !paused) clone.classList.add('controls-hidden'); }, isMobile() ? 5000 : 1100);
+                hideTimer = setTimeout(() => {
+                    if (!overControls && !paused) {
+                        clone.classList.add('controls-hidden');
+                        extInfoEl?.classList.add('controls-hidden');
+                    }
+                }, isMobile() ? 5000 : 1100);
             };
-            const hideUI = () => { clearTimeout(hideTimer); clone.classList.add('controls-hidden'); };
+            const hideUI = () => {
+                clearTimeout(hideTimer);
+                clone.classList.add('controls-hidden');
+                extInfoEl?.classList.add('controls-hidden');
+            };
 
-            clone.addEventListener('mousemove', showUI, { passive: true });
+            let lastTouchTime = 0;
+            clone.addEventListener('touchstart', () => { lastTouchTime = Date.now(); }, { passive: true });
+            clone.addEventListener('mousemove', () => {
+                if (Date.now() - lastTouchTime < 700) return;
+                showUI();
+            }, { passive: true });
             clone.addEventListener('click', () => (isMobile() && !clone.classList.contains('controls-hidden') ? hideUI() : showUI()));
             showUI();
 
@@ -1048,7 +1054,7 @@
                 const slider = clone.querySelector('.expanded-volume-slider');
                 const bottomBar = clone.querySelector('.expanded-bottom-bar');
 
-                bottomBar.addEventListener('mouseenter', () => { overControls = true; clone.classList.remove('controls-hidden'); clearTimeout(hideTimer); });
+                bottomBar.addEventListener('mouseenter', () => { overControls = true; clone.classList.remove('controls-hidden'); extInfoEl?.classList.remove('controls-hidden'); clearTimeout(hideTimer); });
                 bottomBar.addEventListener('mouseleave', () => { overControls = false; showUI(); });
                 bottomBar.addEventListener('click', (e) => e.stopPropagation());
 
@@ -1194,10 +1200,16 @@
             }, 460);
         }
 
-        /* HERO SHOWREEL INIT */
-        const heroVid = $('heroShowreelVideo');
+        /* HERO SHOWREEL INIT & VISIBILITY OBSERVER */
         const revealHeroVideo = () => heroVid.classList.replace('opacity-0', 'opacity-60');
         heroVid.readyState >= 2 ? revealHeroVideo() : heroVid.addEventListener('loadeddata', revealHeroVideo, { once: true });
+
+        new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                isHeroInView = entry.isIntersecting;
+                syncAllMedia();
+            });
+        }, { threshold: 0.05 }).observe($('home'));
 
         $('openShowreelBtn').addEventListener('click', (e) => {
             expandMediaToFullscreen({
@@ -1241,17 +1253,20 @@
 
         function updateScrollUI() {
             const vh = innerHeight;
-            const contentTop = $('content').getBoundingClientRect().top + scrollY - vh * 0.45;
-            const aboutTop = $('about').getBoundingClientRect().top + scrollY - vh * 0.45;
+            const contentTop = contentSectionEl.getBoundingClientRect().top + scrollY - vh * 0.45;
+            const aboutTop = aboutSectionEl.getBoundingClientRect().top + scrollY - vh * 0.45;
             const activeNav = scrollY >= aboutTop ? 'about' : (scrollY >= contentTop ? 'content' : 'home');
-            document.querySelectorAll('.nav-link').forEach((l) => l.classList.toggle('nav-link-gradient-active', l.dataset.nav === activeNav));
+            cachedNavLinks.forEach((l) => l.classList.toggle('nav-link-gradient-active', l.dataset.nav === activeNav));
 
-            const mobHeader = $('mobileTimelineHeader');
             const inContent = scrollY >= contentTop && scrollY < aboutTop;
-            mobHeader.classList.toggle('opacity-100', inContent); mobHeader.classList.toggle('pointer-events-auto', inContent); mobHeader.classList.toggle('translate-y-0', inContent);
-            mobHeader.classList.toggle('opacity-0', !inContent); mobHeader.classList.toggle('pointer-events-none', !inContent); mobHeader.classList.toggle('-translate-y-2', !inContent);
+            mobileTimelineHeaderEl.classList.toggle('opacity-100', inContent);
+            mobileTimelineHeaderEl.classList.toggle('pointer-events-auto', inContent);
+            mobileTimelineHeaderEl.classList.toggle('translate-y-0', inContent);
+            mobileTimelineHeaderEl.classList.toggle('opacity-0', !inContent);
+            mobileTimelineHeaderEl.classList.toggle('pointer-events-none', !inContent);
+            mobileTimelineHeaderEl.classList.toggle('-translate-y-2', !inContent);
 
-            const sections = [...document.querySelectorAll('.category-section')];
+            const sections = cachedCategorySections;
             const sectionCenters = sections.map((sec) => { const r = sec.getBoundingClientRect(); return r.top + scrollY + Math.min(r.height, vh) * 0.5; });
             const viewportCenterY = scrollY + vh * 0.5;
 
@@ -1276,23 +1291,22 @@
                 }
             }
 
-            const dItems = document.querySelectorAll('.timeline-item'), mItems = document.querySelectorAll('.mobile-timeline-item');
-            dItems.forEach((item, i) => {
+            cachedDesktopTimelineItems.forEach(({ label, dot }, i) => {
                 const act = i === activeCat, passed = i <= progressSteps + 0.05;
-                item.querySelector('.timeline-label').className = `timeline-label font-display text-[12px] xl:text-[13px] leading-snug transition-all duration-300 ${act ? 'font-extrabold text-white' : (passed ? 'font-bold text-zinc-300' : 'font-bold text-zinc-500 group-hover:text-zinc-200')}`;
-                item.querySelector('.timeline-dot').className = `timeline-dot absolute z-10 transition-all duration-300 rounded-full ${act ? 'right-[7px] w-3.5 h-3.5 bg-violet-500 ring-4 ring-violet-500/30' : (passed ? 'right-[9px] w-2.5 h-2.5 bg-violet-400' : 'right-[9px] w-2.5 h-2.5 bg-zinc-700 group-hover:bg-zinc-400')}`;
+                label.className = `timeline-label font-display text-[12px] xl:text-[13px] leading-snug transition-all duration-300 ${act ? 'font-extrabold text-white' : (passed ? 'font-bold text-zinc-300' : 'font-bold text-zinc-500 group-hover:text-zinc-200')}`;
+                dot.className = `timeline-dot absolute z-10 transition-all duration-300 rounded-full ${act ? 'right-[7px] w-3.5 h-3.5 bg-violet-500 ring-4 ring-violet-500/30' : (passed ? 'right-[9px] w-2.5 h-2.5 bg-violet-400' : 'right-[9px] w-2.5 h-2.5 bg-zinc-700 group-hover:bg-zinc-400')}`;
             });
-            mItems.forEach((item, i) => {
+            cachedMobileTimelineItems.forEach(({ label, dot }, i) => {
                 const act = i === activeCat, passed = i <= progressSteps + 0.05;
-                item.querySelector('.mobile-timeline-label').className = `mobile-timeline-label font-display text-[8px] sm:text-[10px] truncate max-w-[95%] leading-none transition-colors ${act ? 'font-extrabold text-white' : (passed ? 'font-bold text-zinc-300' : 'font-bold text-zinc-400 group-hover:text-zinc-200')}`;
-                item.querySelector('.mobile-timeline-dot').className = `mobile-timeline-dot absolute bottom-[8px] translate-y-1/2 rounded-full transition-all duration-300 ${act ? 'w-2.5 h-2.5 bg-violet-500 ring-2 ring-violet-500/35' : (passed ? 'w-2 h-2 bg-violet-400' : 'w-2 h-2 bg-zinc-700 group-hover:bg-zinc-400')}`;
+                label.className = `mobile-timeline-label font-display text-[8px] sm:text-[10px] truncate max-w-[95%] leading-none transition-colors ${act ? 'font-extrabold text-white' : (passed ? 'font-bold text-zinc-300' : 'font-bold text-zinc-400 group-hover:text-zinc-200')}`;
+                dot.className = `mobile-timeline-dot absolute bottom-[8px] translate-y-1/2 rounded-full transition-all duration-300 ${act ? 'w-2.5 h-2.5 bg-violet-500 ring-2 ring-violet-500/35' : (passed ? 'w-2 h-2 bg-violet-400' : 'w-2 h-2 bg-zinc-700 group-hover:bg-zinc-400')}`;
             });
 
-            const calcProgressPx = (items, containerEl, dotSelector, axis) => {
+            const calcProgressPx = (items, containerEl, axis) => {
                 if (!items.length) return 0;
                 const cRect = containerEl.getBoundingClientRect();
-                const centers = [...items].map((el) => {
-                    const r = el.querySelector(dotSelector).getBoundingClientRect();
+                const centers = items.map(({ dot }) => {
+                    const r = dot.getBoundingClientRect();
                     return axis === 'y' ? (r.top - cRect.top + r.height / 2) : (r.left - cRect.left + r.width / 2);
                 });
                 const maxVal = axis === 'y' ? cRect.height : cRect.width;
@@ -1302,8 +1316,8 @@
                 return Math.max(0, centers[base] + (centers[next] - centers[base]) * (progressSteps - base));
             };
 
-            $('timelineProgressLine').style.height = `${calcProgressPx(dItems, timelineContainer, '.timeline-dot', 'y')}px`;
-            $('mobileTimelineProgress').style.width = `${calcProgressPx(mItems, $('mobileTimelineContainer'), '.mobile-timeline-dot', 'x')}px`;
+            timelineProgressLineEl.style.height = `${calcProgressPx(cachedDesktopTimelineItems, timelineContainer, 'y')}px`;
+            mobileTimelineProgressEl.style.width = `${calcProgressPx(cachedMobileTimelineItems, mobileTimelineContainerEl, 'x')}px`;
         }
 
         /* 5. BANNERS MASONRY GRID */
@@ -1315,7 +1329,7 @@
             const tile = document.createElement('div');
             tile.className = 'banner-tile rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121218] p-4 sm:p-5 cursor-pointer select-none';
             tile.dataset.format = b.format; tile.style.background = cardGradient(b.colors);
-            tile.innerHTML = `<img src="${b.imageUrl}" alt="${escAttr(b.title)}" class="absolute inset-0 w-full h-full object-cover">`;
+            tile.innerHTML = `<img src="${b.imageUrl}" alt="${escAttr(b.title)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">`;
             bannerTiles.push(tile);
             tile.addEventListener('click', () => {
                 const galleryItems = staticBannersData.map((entry, entryIdx) => ({ ...entry, aspect: entry.format, sourceEl: bannerTiles[entryIdx] }));
@@ -1365,13 +1379,11 @@
             }, 2200);
         });
 
-        /* 7. VISUAL CONTENT EDITOR (?contentedit / Ctrl+Alt+Shift+E) */
-        const editorModal = $('contentEditorModal');
-        const editorCategoriesList = $('editorCategoriesList');
-        const editorStatusToast = $('editorStatusToast');
-        let editorDraft = [];
+        /* 7. LAZY-MOUNTED VISUAL CONTENT EDITOR (?contentedit / Ctrl+Alt+Shift+E) */
+        let editorModal = null, editorCategoriesList = null, editorStatusToast = null, editorDraft = [];
 
         const showEditorToast = (msg) => {
+            if (!editorStatusToast) return;
             editorStatusToast.textContent = msg;
             editorStatusToast.classList.remove('hidden');
             setTimeout(() => editorStatusToast.classList.add('hidden'), 3000);
@@ -1391,6 +1403,146 @@
                 }))
             }))
         }, null, 2);
+
+        function ensureEditorMounted() {
+            if (editorModal) return;
+            document.body.insertAdjacentHTML('beforeend', `
+                <div id="contentEditorModal" class="hidden fixed inset-0 z-[120] bg-[#07070c]/95 backdrop-blur-2xl overflow-y-auto p-4 sm:p-8">
+                    <div class="max-w-5xl mx-auto">
+                        <div class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 mb-6 rounded-2xl bg-[#12121b]/95 border border-white/15 backdrop-blur-xl shadow-2xl">
+                            <div>
+                                <span class="font-display text-[10px] font-bold uppercase tracking-widest text-violet-400">Content Editor • ?contentedit / Ctrl+Alt+Shift+E</span>
+                                <h2 class="font-display text-base sm:text-lg font-black text-white">Редагування відео-проєктів</h2>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <a href="https://github.com/AsmandeusQ" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-zinc-200 transition-colors">GitHub ↗</a>
+                                <button type="button" id="editorCopyJsonBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-bold text-white transition-colors cursor-pointer">Копіювати JSON</button>
+                                <button type="button" id="editorDownloadJsonBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-xs font-bold text-white shadow-lg shadow-violet-600/30 transition-all cursor-pointer">Завантажити projects.json</button>
+                                <button type="button" id="editorCloseBtn" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/15 text-zinc-300 hover:text-rose-300 flex items-center justify-center transition-colors cursor-pointer" aria-label="Закрити редактор">✕</button>
+                            </div>
+                        </div>
+                        <div id="editorStatusToast" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300"></div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-violet-400">Словник категорій</span>
+                                    <h3 class="font-display text-sm font-black text-white">Теги проєктів</h3>
+                                </div>
+                                <div id="editorTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
+                                <div class="flex gap-2 mt-auto">
+                                    <input type="text" id="newTagInput" placeholder="Новий тег (напр. 3D Promo)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
+                                    <button type="button" id="addTagBtn" class="px-3.5 py-2 rounded-xl bg-violet-600/25 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
+                                </div>
+                            </div>
+                            <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">Словник інструментів</span>
+                                    <h3 class="font-display text-sm font-black text-white">Софт-теги</h3>
+                                </div>
+                                <div id="editorSoftTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
+                                <div class="flex gap-2 mt-auto">
+                                    <input type="text" id="newSoftTagInput" placeholder="Новий софт (напр. DaVinci Resolve)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
+                                    <button type="button" id="addSoftTagBtn" class="px-3.5 py-2 rounded-xl bg-fuchsia-600/25 hover:bg-fuchsia-600 border border-fuchsia-500/40 text-xs font-bold text-fuchsia-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="editorCategoriesList" class="flex flex-col gap-8 pb-12"></div>
+                    </div>
+                </div>`);
+
+            editorModal = $('contentEditorModal');
+            editorCategoriesList = $('editorCategoriesList');
+            editorStatusToast = $('editorStatusToast');
+
+            editorModal.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+
+                if (btn.id === 'editorCloseBtn') return closeContentEditor();
+                if (btn.id === 'editorCopyJsonBtn') {
+                    copyText(buildCleanProjectsExport());
+                    return showEditorToast('JSON скопійовано в буфер обміну ✓ Тепер вставте його у projects.json на GitHub.');
+                }
+                if (btn.id === 'editorDownloadJsonBtn') {
+                    const url = URL.createObjectURL(new Blob([buildCleanProjectsExport()], { type: 'application/json;charset=utf-8' }));
+                    const a = Object.assign(document.createElement('a'), { href: url, download: 'projects.json' });
+                    document.body.appendChild(a); a.click(); a.remove();
+                    URL.revokeObjectURL(url);
+                    return showEditorToast('Файл projects.json завантажено ✓ Завантажте його в корінь репозиторію.');
+                }
+                if (btn.id === 'addTagBtn' || btn.id === 'addSoftTagBtn') {
+                    const isTag = btn.id === 'addTagBtn';
+                    const inp = $(isTag ? 'newTagInput' : 'newSoftTagInput');
+                    const pool = isTag ? globalTags : globalSoftTags;
+                    const val = inp.value.trim();
+                    if (!val) return;
+                    if (!pool.includes(val)) pool.push(val);
+                    inp.value = '';
+                    return renderContentEditor();
+                }
+                if (btn.dataset.delTag !== undefined) {
+                    if (globalTags.length <= 1) return showEditorToast('Має залишитись хоча б 1 тег');
+                    globalTags.splice(Number(btn.dataset.delTag), 1);
+                    return renderContentEditor();
+                }
+                if (btn.dataset.delSoft !== undefined) {
+                    globalSoftTags.splice(Number(btn.dataset.delSoft), 1);
+                    return renderContentEditor();
+                }
+                if (btn.dataset.removeTool !== undefined) {
+                    const [cIdx, iIdx, ...toolParts] = btn.dataset.removeTool.split(':');
+                    const toolName = toolParts.join(':');
+                    editorDraft[cIdx].items[iIdx].tools = (editorDraft[cIdx].items[iIdx].tools || []).filter((t) => t !== toolName);
+                    syncEditorToLive();
+                    return renderContentEditor();
+                }
+                if (btn.dataset.addItem !== undefined) {
+                    editorDraft[Number(btn.dataset.addItem)].items.push({
+                        title: 'New Motion Project', tag: globalTags[0] || 'Advertising', tools: ['After Effects', 'Sound Design'],
+                        duration: '00:15', colors: ['#7c3aed', '#d946ef', '#121218'], video: '', preview: '', description: 'Project description...'
+                    });
+                    syncEditorToLive();
+                    return renderContentEditor();
+                }
+                if (btn.dataset.del !== undefined) {
+                    const [cIdx, iIdx] = btn.dataset.del.split(':').map(Number);
+                    if (editorDraft[cIdx].items.length <= 1) return showEditorToast('У категорії має залишитись хоча б 1 відео');
+                    editorDraft[cIdx].items.splice(iIdx, 1);
+                    syncEditorToLive();
+                    return renderContentEditor();
+                }
+                if (btn.dataset.move !== undefined) {
+                    const [cIdx, iIdx, dir] = btn.dataset.move.split(':').map(Number);
+                    const arr = editorDraft[cIdx].items, targetIdx = iIdx + dir;
+                    if (targetIdx < 0 || targetIdx >= arr.length) return;
+                    [arr[iIdx], arr[targetIdx]] = [arr[targetIdx], arr[iIdx]];
+                    syncEditorToLive();
+                    return renderContentEditor();
+                }
+            });
+
+            const handleEditorFieldUpdate = (target) => {
+                if (target.dataset.field) {
+                    const [cIdx, iIdx, key] = target.dataset.field.split(':');
+                    editorDraft[cIdx].items[iIdx][key] = target.value;
+                    if (key === 'title') {
+                        const badgeEl = editorCategoriesList.querySelector(`[data-card-badge="${cIdx}:${iIdx}"]`);
+                        if (badgeEl) badgeEl.textContent = `#${String(Number(iIdx) + 1).padStart(2, '0')} • ${target.value || 'Без назви'}`;
+                    }
+                    if (target.tagName === 'TEXTAREA') autoResizeTextarea(target);
+                    syncEditorToLive();
+                } else if (target.dataset.addTool && target.value) {
+                    const [cIdx, iIdx] = target.dataset.addTool.split(':').map(Number);
+                    const tools = editorDraft[cIdx].items[iIdx].tools || [];
+                    if (!tools.includes(target.value)) tools.push(target.value);
+                    editorDraft[cIdx].items[iIdx].tools = tools;
+                    syncEditorToLive();
+                    renderContentEditor();
+                }
+            };
+            editorCategoriesList.addEventListener('input', (e) => { if (e.target.tagName !== 'SELECT') handleEditorFieldUpdate(e.target); });
+            editorCategoriesList.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') handleEditorFieldUpdate(e.target); });
+        }
 
         function renderTagDictionaries() {
             $('editorTagsPool').innerHTML = globalTags.map((t, idx) => `
@@ -1459,114 +1611,25 @@
             editorCategoriesList.querySelectorAll('textarea[data-field]').forEach(autoResizeTextarea);
         }
 
-        /* EDITOR EVENT DELEGATION */
-        editorModal.addEventListener('click', (e) => {
-            const btn = e.target.closest('button');
-            if (!btn) return;
-
-            if (btn.id === 'addTagBtn' || btn.id === 'addSoftTagBtn') {
-                const isTag = btn.id === 'addTagBtn';
-                const inp = $(isTag ? 'newTagInput' : 'newSoftTagInput');
-                const pool = isTag ? globalTags : globalSoftTags;
-                const val = inp.value.trim();
-                if (!val) return;
-                if (!pool.includes(val)) pool.push(val);
-                inp.value = '';
-                return renderContentEditor();
-            }
-            if (btn.dataset.delTag !== undefined) {
-                if (globalTags.length <= 1) return showEditorToast('Має залишитись хоча б 1 тег');
-                globalTags.splice(Number(btn.dataset.delTag), 1);
-                return renderContentEditor();
-            }
-            if (btn.dataset.delSoft !== undefined) {
-                globalSoftTags.splice(Number(btn.dataset.delSoft), 1);
-                return renderContentEditor();
-            }
-            if (btn.dataset.removeTool !== undefined) {
-                const [cIdx, iIdx, ...toolParts] = btn.dataset.removeTool.split(':');
-                const toolName = toolParts.join(':');
-                editorDraft[cIdx].items[iIdx].tools = (editorDraft[cIdx].items[iIdx].tools || []).filter((t) => t !== toolName);
-                syncEditorToLive();
-                return renderContentEditor();
-            }
-            if (btn.dataset.addItem !== undefined) {
-                editorDraft[Number(btn.dataset.addItem)].items.push({
-                    title: 'New Motion Project', tag: globalTags[0] || 'Advertising', tools: ['After Effects', 'Sound Design'],
-                    duration: '00:15', colors: ['#7c3aed', '#d946ef', '#121218'], video: '', preview: '', description: 'Project description...'
-                });
-                syncEditorToLive();
-                return renderContentEditor();
-            }
-            if (btn.dataset.del !== undefined) {
-                const [cIdx, iIdx] = btn.dataset.del.split(':').map(Number);
-                if (editorDraft[cIdx].items.length <= 1) return showEditorToast('У категорії має залишитись хоча б 1 відео');
-                editorDraft[cIdx].items.splice(iIdx, 1);
-                syncEditorToLive();
-                return renderContentEditor();
-            }
-            if (btn.dataset.move !== undefined) {
-                const [cIdx, iIdx, dir] = btn.dataset.move.split(':').map(Number);
-                const arr = editorDraft[cIdx].items, targetIdx = iIdx + dir;
-                if (targetIdx < 0 || targetIdx >= arr.length) return;
-                [arr[iIdx], arr[targetIdx]] = [arr[targetIdx], arr[iIdx]];
-                syncEditorToLive();
-                return renderContentEditor();
-            }
-        });
-
-        const handleEditorFieldUpdate = (target) => {
-            if (target.dataset.field) {
-                const [cIdx, iIdx, key] = target.dataset.field.split(':');
-                editorDraft[cIdx].items[iIdx][key] = target.value;
-                if (key === 'title') {
-                    const badgeEl = editorCategoriesList.querySelector(`[data-card-badge="${cIdx}:${iIdx}"]`);
-                    if (badgeEl) badgeEl.textContent = `#${String(Number(iIdx) + 1).padStart(2, '0')} • ${target.value || 'Без назви'}`;
-                }
-                if (target.tagName === 'TEXTAREA') autoResizeTextarea(target);
-                syncEditorToLive();
-            } else if (target.dataset.addTool && target.value) {
-                const [cIdx, iIdx] = target.dataset.addTool.split(':').map(Number);
-                const tools = editorDraft[cIdx].items[iIdx].tools || [];
-                if (!tools.includes(target.value)) tools.push(target.value);
-                editorDraft[cIdx].items[iIdx].tools = tools;
-                syncEditorToLive();
-                renderContentEditor();
-            }
-        };
-        editorCategoriesList.addEventListener('input', (e) => { if (e.target.tagName !== 'SELECT') handleEditorFieldUpdate(e.target); });
-        editorCategoriesList.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') handleEditorFieldUpdate(e.target); });
-
         function openContentEditor() {
+            ensureEditorMounted();
             editorDraft = structuredClone(portfolioCategories);
             renderContentEditor();
             editorModal.classList.remove('hidden');
             setScrollLock(true);
         }
         function closeContentEditor() {
+            if (!editorModal) return;
             editorModal.classList.add('hidden');
             setScrollLock(false);
         }
 
-        $('editorCloseBtn').addEventListener('click', closeContentEditor);
-        $('editorCopyJsonBtn').addEventListener('click', () => {
-            copyText(buildCleanProjectsExport());
-            showEditorToast('JSON скопійовано в буфер обміну ✓ Тепер вставте його у projects.json на GitHub.');
-        });
-        $('editorDownloadJsonBtn').addEventListener('click', () => {
-            const url = URL.createObjectURL(new Blob([buildCleanProjectsExport()], { type: 'application/json;charset=utf-8' }));
-            const a = Object.assign(document.createElement('a'), { href: url, download: 'projects.json' });
-            document.body.appendChild(a); a.click(); a.remove();
-            URL.revokeObjectURL(url);
-            showEditorToast('Файл projects.json завантажено ✓ Завантажте його в корінь репозиторію.');
-        });
-
-        /* GLOBAL MODAL, RESIZE & KEYBOARD LISTENERS */
+        /* GLOBAL MODAL, rAF-THROTTLED SCROLL/RESIZE & KEYBOARD LISTENERS */
         backdrop.addEventListener('click', collapseFullscreen);
         document.addEventListener('keydown', (e) => {
             if (e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyE') {
                 e.preventDefault();
-                return editorModal.classList.contains('hidden') ? openContentEditor() : closeContentEditor();
+                return (!editorModal || editorModal.classList.contains('hidden')) ? openContentEditor() : closeContentEditor();
             }
             if (!activeExpanded) return;
             if (e.key === 'Escape') collapseFullscreen();
@@ -1574,14 +1637,30 @@
             else if (e.key === 'ArrowRight' && activeExpanded.navigate) { e.preventDefault(); activeExpanded.navigate(1); }
         });
 
-        addEventListener('scroll', updateScrollUI, { passive: true });
+        let scrollTicking = false;
+        addEventListener('scroll', () => {
+            if (scrollTicking) return;
+            scrollTicking = true;
+            requestAnimationFrame(() => {
+                updateScrollUI();
+                scrollTicking = false;
+            });
+        }, { passive: true });
+
+        let resizeTicking = false;
         addEventListener('resize', () => {
-            layoutBanners();
-            updateScrollUI();
-            if (!activeExpanded) return;
-            const r = getFullscreenRect(activeExpanded.aspect);
-            Object.assign(activeExpanded.clone.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
-            activeExpanded.repositionNav?.(r);
+            if (resizeTicking) return;
+            resizeTicking = true;
+            requestAnimationFrame(() => {
+                layoutBanners();
+                updateScrollUI();
+                if (activeExpanded) {
+                    const r = getFullscreenRect(activeExpanded.aspect);
+                    Object.assign(activeExpanded.clone.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
+                    activeExpanded.repositionNav?.(r);
+                }
+                resizeTicking = false;
+            });
         }, { passive: true });
 
         /* BOOTSTRAP */
