@@ -1,1 +1,178 @@
-
+{
+"categories": [
+{
+"id": 0,
+"name": "Product Promo & Ads",
+"aspect": "9:16",
+"items": [
+{
+"title": "NL Wild Summer Camp",
+"tag": "Advertising",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:15",
+"colors": ["#a855f7", "#6366f1", "#13111c"],
+"video": "NL%20Wild%20Summer%20Camp%209x16.mp4",
+"description": "High-energy vertical promotional reel crafted for social feeds, blending rhythmic cuts, bold kinetic typography, and dynamic visual transitions to drive registrations."
+},
+{
+"title": "Sito Stories",
+"tag": "Page Content",
+"tools": ["After Effects", "Figma", "Sound Design"],
+"duration": "00:15",
+"colors": ["#6366f1", "#a855f7", "#0f172a"],
+"video": "Sito%20Stories.mp4",
+"description": "Engaging animated Instagram Stories sequence designed for brand storytelling with clean modular layouts, smooth motion curves, and tactile micro-interactions."
+},
+{
+"title": "Shakhtar Glitch",
+"tag": "Page Content",
+"tools": ["After Effects", "Premiere Pro", "Sound Design"],
+"duration": "00:15",
+"colors": ["#f97316", "#7c3aed", "#160d0a"],
+"video": "Shahtar%20Glitch_1_1.mp4",
+"description": "Matchday sports reel combining RGB glitch displacement, aggressive speed-ramps, and layered sound design to amplify stadium atmosphere on social media."
+},
+{
+"title": "Police Stories",
+"tag": "Page Content",
+"tools": ["After Effects", "Photoshop", "Sound Design"],
+"duration": "00:15",
+"colors": ["#3b82f6", "#8b5cf6", "#0b1120"],
+"video": "Police%20Stories.mp4",
+"description": "Narrative-driven vertical motion piece utilizing high-contrast framing, atmospheric lighting overlays, and punchy typographic callouts."
+},
+{
+"title": "Design for Business",
+"tag": "Advertising",
+"tools": ["After Effects", "Figma", "Illustrator"],
+"duration": "00:15",
+"colors": ["#7c3aed", "#d946ef", "#1e1b4b"],
+"video": "Design%20for%20bussiness.mp4",
+"description": "Conversion-focused performance ad showcasing commercial design services through structured UI cards, crisp kinetic headlines, and clear value propositions."
+},
+{
+"title": "TrendX",
+"tag": "Advertising",
+"tools": ["After Effects", "Cinema 4D", "Sound Design"],
+"duration": "00:15",
+"colors": ["#8b5cf6", "#ec4899", "#18181b"],
+"video": "TrendX.mp4",
+"description": "Fast-paced commercial promo built with modern 2.5D parallax layers, glowing accent gradients, and scroll-stopping hooks tailored for paid social campaigns."
+},
+{
+"title": "NL Man. City — West Ham UZ",
+"tag": "Page Content",
+"tools": ["After Effects", "Photoshop", "Sound Design"],
+"duration": "00:15",
+"colors": ["#8b5cf6", "#6366f1", "#110d1f"],
+"video": "NL%20541%20Man.%20City%20Westham%20UZ%209x16.mp4",
+"description": "Pre-match football announcement reel featuring bold broadcast-inspired lower thirds, player cutout animations, and synced percussive transitions."
+},
+{
+"title": "UFC 26 CA",
+"tag": "Advertising",
+"tools": ["After Effects", "Premiere Pro", "Sound Design"],
+"duration": "00:15",
+"colors": ["#ef4444", "#7c3aed", "#190b10"],
+"video": "127%20UFC26%20CA.mp4",
+"description": "Adrenaline-charged fight night promo driven by heavy impact hits, camera shakes, metallic textures, and bold typographic countdowns."
+},
+{
+"title": "NL APL UZ",
+"tag": "Page Content",
+"tools": ["After Effects", "Photoshop", "Sound Design"],
+"duration": "00:15",
+"colors": ["#6366f1", "#d946ef", "#100c1f"],
+"video": "NL%20624%20APL%20UZ%209x16_1.mp4",
+"description": "Premier League social media highlight reel combining dynamic match graphics, sleek scoreboards, and fluid vertical camera motion."
+},
+{
+"title": "NL UCL",
+"tag": "Page Content",
+"tools": ["After Effects", "Photoshop", "Sound Design"],
+"duration": "00:15",
+"colors": ["#3b82f6", "#a855f7", "#0c1224"],
+"video": "NL%20213%20UCL%209x16.mp4",
+"description": "Champions League social announcement crafted with nocturnal neon accents, crisp motion typography, and dramatic visual pacing."
+}
+]
+},
+{
+"id": 1,
+"name": "Explainers & Infographics",
+"aspect": "16:9",
+"items": [
+{
+"title": "AOK Explainer 2",
+"tag": "Explainer",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:45",
+"colors": ["#6366f1", "#a855f7", "#0b0f19"],
+"video": "AOK%20EXPLAINER%202.mp4",
+"description": "Comprehensive 2D vector explainer simplifying complex service workflows through custom character rigging, clean iconography, and smooth scene morphing."
+},
+{
+"title": "MAC25",
+"tag": "Explainer",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:30",
+"colors": ["#7c3aed", "#d946ef", "#120c1a"],
+"video": "MAC25.mp4",
+"description": "Conference and event motion infographic combining data-driven visual callouts, modular grid transitions, and energetic audio synchronization."
+},
+{
+"title": "Adena App Promo",
+"tag": "Explainer",
+"tools": ["After Effects", "Figma", "Blender"],
+"duration": "00:30",
+"colors": ["#7c3aed", "#6366f1", "#0e0b1e"],
+"video": "Adena%20app%20promo.mp4",
+"description": "Product walkthrough and UI showcase highlighting core mobile application features with fluid 3D device perspectives and tactile gesture animations."
+},
+{
+"title": "Lamp Stomp",
+"tag": "Explainer",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:25",
+"colors": ["#f97316", "#eab308", "#19120b"],
+"video": "Lamp%20Stomp.mp4",
+"description": "Rhythmic stomp-style kinetic typography video built around beat-matched frame cuts, bold contrast palettes, and snappy geometric transitions."
+}
+]
+},
+{
+"id": 2,
+"name": "Logo Reveals & UI/UX Animation",
+"aspect": "16:9",
+"items": [
+{
+"title": "AOK Logo Reveal",
+"tag": "Logo Reveal",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:15",
+"colors": ["#8b5cf6", "#d946ef", "#120c1a"],
+"video": "AOK%20Logo%20Reveal.mp4",
+"description": "Sleek brand identity opener built with precision geometric path animations, elastic easing curves, and a custom-tailored sonic signature."
+},
+{
+"title": "Hikka Logo Final",
+"tag": "Logo Reveal",
+"tools": ["After Effects", "Illustrator", "Sound Design"],
+"duration": "00:15",
+"colors": ["#f43f5e", "#8b5cf6", "#140b14"],
+"video": "Hikka%20logo%20Finall.mp4",
+"description": "Expressive logo animation merging fluid shape morphing, energetic particle accents, and crisp brand lockup choreography."
+},
+{
+"title": "KROMAX Simple AL NS 04",
+"tag": "Logo Reveal",
+"tools": ["After Effects", "Cinema 4D", "Sound Design"],
+"duration": "00:30",
+"colors": ["#9333ea", "#ec4899", "#16091c"],
+"video": "KROMAX%20Simple%20AL%20NS%2004.mp4",
+"description": "Clean architectural brand and product reveal emphasizing minimalist lines, smooth specular highlights, and refined motion timing."
+}
+]
+}
+]
+}
