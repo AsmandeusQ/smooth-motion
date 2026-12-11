@@ -13,6 +13,7 @@
         html, body { background-color: var(--bg-dark); color: #f4f4f5; font-family: 'Inter', sans-serif; margin: 0; overflow-x: clip; }
         h1, h2, h3, .font-display { font-family: 'Unbounded', 'Space Grotesk', sans-serif; letter-spacing: -0.02em; }
 
+        /* BACKDROPS & GRIDS */
         .hero-grid-overlay {
             background-color: rgba(8, 8, 14, 0.83);
             background-image: linear-gradient(to right, rgba(255,255,255,.085) 1px, transparent 1px),
@@ -38,6 +39,7 @@
             mask-image: radial-gradient(ellipse 92% 88% at 50% 50%, black 45%, transparent 100%);
         }
 
+        /* KEYFRAMES & AMBIENT MOTION */
         @keyframes aura-breathe { 0% { transform: scale(1) translate3d(0,0,0); opacity: .72; } 50% { transform: scale(1.14) translate3d(18px,-22px,0); opacity: 1; } 100% { transform: scale(.95) translate3d(-14px,16px,0); opacity: .78; } }
         @keyframes geo-drift-a { 0% { transform: translate3d(0,0,0); } 50% { transform: translate3d(32px,-40px,0); } 100% { transform: translate3d(-24px,26px,0); } }
         @keyframes geo-drift-b { 0% { transform: translate3d(0,0,0); } 50% { transform: translate3d(-36px,32px,0); } 100% { transform: translate3d(28px,-30px,0); } }
@@ -57,10 +59,12 @@
         .mobile-swipe-hint { animation: swipe-hint-fadeout 3.6s cubic-bezier(.22,1,.36,1) forwards; }
         .mobile-swipe-hand { animation: swipe-hint-motion 1.5s ease-in-out infinite; }
 
+        /* TIMELINES & PLAY RING */
         .timeline-fade-vertical { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); }
         .timeline-fade-horizontal { -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); }
         .play-btn-ring::before { content: ''; position: absolute; inset: -6px; border-radius: 9999px; border: 1px solid rgba(167,139,250,.65); animation: pulse-ring 2.4s cubic-bezier(.24,0,.38,1) infinite; pointer-events: none; }
 
+        /* CAROUSEL STAGE & CARDS */
         .carousel-stage { position: relative; z-index: 10; overflow: hidden; }
         .carousel-card {
             position: absolute; top: 50%; transform-origin: center; user-select: none; cursor: pointer; will-change: transform, opacity;
@@ -70,75 +74,15 @@
         .carousel-card:not(.is-active):hover { filter: brightness(.95) !important; border-color: rgba(167,139,250,.7); }
         .carousel-card.is-active { box-shadow: 0 25px 60px -15px rgba(0,0,0,.88), 0 0 38px rgba(124,58,237,.36); border-color: rgba(167,139,250,.65); }
 
-        .carousel-card-controls { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
-        .carousel-card.is-active:hover .carousel-card-controls, .carousel-card.is-active:focus-within .carousel-card-controls { opacity: 1; transform: translateY(0); pointer-events: auto; }
-
-        @media (max-width: 639px) {
-            .carousel-card.is-active .carousel-card-controls {
-                opacity: 1;
-                transform: translateY(0);
-                background: none !important;
-                pointer-events: none;
-            }
-            .carousel-card.is-active .card-play-btn {
-                pointer-events: auto;
-            }
-            .carousel-card.is-active .card-right-controls {
-                opacity: 0;
-                transform: translateY(6px);
-                pointer-events: none;
-                transition: opacity .25s ease, transform .25s ease;
-            }
-            .carousel-card.is-active.mobile-controls-revealed .carousel-card-controls {
-                background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 55%, transparent 100%) !important;
-            }
-            .carousel-card.is-active.mobile-controls-revealed .card-right-controls {
-                opacity: 1;
-                transform: translateY(0);
-                pointer-events: auto;
-            }
-            .studio-btn-tap:hover {
-                background-color: rgba(255, 255, 255, 0.15) !important;
-                border-color: rgba(255, 255, 255, 0.2) !important;
-            }
-            .studio-btn-tap:active, .studio-btn-tap.is-tapped {
-                background-color: #7c3aed !important;
-                border-color: #a78bfa !important;
-                transform: scale(0.92);
-            }
-            .mobile-nav-pill:hover {
-                background-color: rgba(0, 0, 0, 0.55) !important;
-                border-color: rgba(255, 255, 255, 0.15) !important;
-            }
-            .mobile-nav-pill:active, .mobile-nav-pill.is-tapped {
-                background-color: rgba(124, 58, 237, 0.85) !important;
-                border-color: #a78bfa !important;
-                opacity: 1 !important;
-                transform: translateY(-50%) scale(0.9);
-            }
-            .fullscreen-ext-nav.is-visible {
-                opacity: 0.4 !important;
-                pointer-events: auto;
-                top: 50%;
-                transform: translateY(-50%) scale(1);
-            }
-            .fullscreen-ext-nav.is-visible:hover {
-                background-color: rgba(0, 0, 0, 0.65) !important;
-                border-color: rgba(255, 255, 255, 0.2) !important;
-                opacity: 0.4 !important;
-            }
-            .fullscreen-ext-nav.is-visible:active, .fullscreen-ext-nav.is-visible.is-tapped {
-                opacity: 1 !important;
-                background-color: rgba(124, 58, 237, 0.9) !important;
-                border-color: #a78bfa !important;
-                transform: translateY(-50%) scale(0.9);
-            }
-        }
-
+        /* VOLUME & FULLSCREEN UI */
         .volume-popover { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
         .volume-control-group:hover .volume-popover, .volume-control-group:focus-within .volume-popover, .volume-control-group.is-volume-open .volume-popover { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
-        .volume-slider-vertical { -webkit-appearance: none; appearance: none; writing-mode: vertical-lr; direction: rtl; width: 5px; height: 76px; background: rgba(255,255,255,.22); border-radius: 9999px; outline: none; cursor: pointer; }
+        .volume-slider-vertical {
+            -webkit-appearance: none; appearance: none; writing-mode: vertical-lr; direction: rtl;
+            width: 5px; height: 76px; border-radius: 9999px; outline: none; cursor: pointer;
+            background: linear-gradient(to top, #8b5cf6 0%, #d946ef 20%, rgba(255,255,255,0.22) 20%);
+        }
         .volume-slider-vertical::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px rgba(167,139,250,.95); cursor: pointer; }
         .volume-slider-vertical::-moz-range-thumb { width: 12px; height: 12px; border: none; border-radius: 9999px; background: #fff; box-shadow: 0 0 8px rgba(167,139,250,.95); cursor: pointer; }
 
@@ -155,13 +99,16 @@
         .nav-link:hover { filter: brightness(1.22); }
         .nav-link-gradient-active { background-position: 0% 50%; filter: brightness(1.05); }
 
+        /* BANNERS MASONRY & MASK FADE */
         .banners-masonry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10px; gap: 14px; }
-        @media (min-width: 640px) { .banners-masonry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
-        @media (min-width: 1280px) { .banners-masonry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-
+        .banners-viewport-masked:not(.is-expanded) {
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 150px), transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 150px), transparent 100%);
+        }
         .banner-tile { position: relative; overflow: hidden; transition: transform .38s cubic-bezier(.22,1,.36,1), border-color .3s ease, box-shadow .35s ease; }
         .banner-tile:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.65); box-shadow: 0 20px 45px -12px rgba(0,0,0,.85), 0 0 28px rgba(124,58,237,.25); }
 
+        /* FULLSCREEN MODAL & EXTERNAL ARROWS */
         .expanded-card-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(5,5,10,.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); opacity: 0; pointer-events: none; transition: opacity .4s cubic-bezier(.22,1,.36,1); }
         .expanded-card-backdrop.is-open { opacity: 1; pointer-events: auto; }
         .expanded-card-clone {
@@ -170,18 +117,42 @@
             transition: top .48s cubic-bezier(.22,1,.36,1), left .48s cubic-bezier(.22,1,.36,1), width .48s cubic-bezier(.22,1,.36,1), height .48s cubic-bezier(.22,1,.36,1), border-radius .48s cubic-bezier(.22,1,.36,1);
         }
         .fullscreen-ext-nav {
-            position: fixed; z-index: 100; opacity: 0; pointer-events: none;
+            position: fixed; z-index: 100; opacity: 0; pointer-events: none; transform: translateY(-50%) scale(.88);
             transition: opacity .38s ease, transform .38s cubic-bezier(.22,1,.36,1), background-color .25s ease, border-color .25s ease, top .35s ease, left .35s ease, right .35s ease;
         }
+        .fullscreen-ext-nav.is-visible { pointer-events: auto; transform: translateY(-50%) scale(1); }
+        .fullscreen-ext-nav.is-visible:active { transform: translateY(-50%) scale(.92); }
+
+        /* RESPONSIVE BREAKPOINTS */
         @media (min-width: 640px) {
-            .fullscreen-ext-nav { top: 50%; transform: translateY(-50%) scale(.88); }
-            .fullscreen-ext-nav.is-visible { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
-            .fullscreen-ext-nav.is-visible:active { transform: translateY(-50%) scale(.92); }
+            .carousel-card.is-active .carousel-controls,
+            .carousel-card.is-active .carousel-hover-meta { opacity: 0; transition: opacity 0.28s ease; }
+            .carousel-card.is-active:hover .carousel-controls,
+            .carousel-card.is-active:focus-within .carousel-controls,
+            .carousel-card.is-active:hover .carousel-hover-meta,
+            .carousel-card.is-active:focus-within .carousel-hover-meta { opacity: 1; }
+            .carousel-card:not(.is-active) .carousel-controls,
+            .carousel-card:not(.is-active) .carousel-hover-meta { opacity: 0; pointer-events: none; }
+
+            .banners-masonry-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+            .banners-viewport-masked:not(.is-expanded) {
+                -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 210px), transparent 100%);
+                mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 210px), transparent 100%);
+            }
+            .fullscreen-ext-nav { top: 50%; }
+            .fullscreen-ext-nav.is-visible { opacity: 1; }
+        }
+        @media (min-width: 1280px) {
+            .banners-masonry-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
         @media (max-width: 639px) {
-            .fullscreen-ext-nav { top: 50%; transform: translateY(-50%) scale(.88); }
-            .fullscreen-ext-nav.is-visible { opacity: 0.4; pointer-events: auto; transform: translateY(-50%) scale(1); }
-            .fullscreen-ext-nav.is-visible:active { transform: translateY(-50%) scale(.92); }
+            .studio-btn-tap:hover { background-color: rgba(255,255,255,0.15) !important; border-color: rgba(255,255,255,0.2) !important; }
+            .studio-btn-tap:active, .studio-btn-tap.is-tapped { background-color: #7c3aed !important; border-color: #a78bfa !important; transform: scale(0.92); }
+            .mobile-nav-pill:hover { background-color: rgba(0,0,0,0.55) !important; border-color: rgba(255,255,255,0.15) !important; }
+            .mobile-nav-pill:active, .mobile-nav-pill.is-tapped { background-color: rgba(124,58,237,0.85) !important; border-color: #a78bfa !important; opacity: 1 !important; transform: translateY(-50%) scale(0.9); }
+            .fullscreen-ext-nav.is-visible { opacity: 0.4 !important; }
+            .fullscreen-ext-nav.is-visible:hover { background-color: rgba(0,0,0,0.65) !important; border-color: rgba(255,255,255,0.2) !important; opacity: 0.4 !important; }
+            .fullscreen-ext-nav.is-visible:active, .fullscreen-ext-nav.is-visible.is-tapped { opacity: 1 !important; background-color: rgba(124,58,237,0.9) !important; border-color: #a78bfa !important; transform: translateY(-50%) scale(0.9); }
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -214,19 +185,18 @@
 
     <!-- MOBILE TIMELINE HEADER -->
     <div id="mobileTimelineHeader" class="lg:hidden fixed top-12 left-0 w-full z-40 h-11 bg-[#08080e]/92 backdrop-blur-xl border-b border-white/10 px-2 sm:px-6 flex items-center transition-all duration-300 opacity-0 pointer-events-none -translate-y-2">
-        <div id="mobileTimelineContainer" class="relative w-full max-w-2xl mx-auto h-full flex items-end pb-1.5">
-            <div class="timeline-fade-horizontal absolute left-0 right-0 bottom-[9px] h-[2px] bg-zinc-800 pointer-events-none">
+        <div id="mobileTimelineContainer" class="relative w-full max-w-2xl mx-auto h-full flex items-center">
+            <div class="timeline-fade-horizontal absolute left-0 right-0 bottom-[7px] h-[2px] bg-zinc-800 pointer-events-none">
                 <div id="mobileTimelineProgress" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-300 ease-out" style="width: 0px;"></div>
             </div>
-            <div id="mobileTimelineList" class="relative z-10 w-full grid grid-cols-4 items-end"></div>
+            <div id="mobileTimelineList" class="relative z-10 w-full h-full grid grid-cols-4"></div>
         </div>
     </div>
 
     <!-- HERO SECTION -->
     <section id="home" class="relative w-full h-screen min-h-[620px] flex items-center justify-center overflow-hidden bg-[#07070c]">
-        <video id="heroShowreelVideo" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-60 blur-[1px] saturate-90 scale-[1.02]" src="https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/AE%20edition%20shworeal.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video id="heroShowreelVideo" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 transition-opacity duration-700 blur-[1px] saturate-90 scale-[1.02]" src="https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/AE%20edition%20shworeal.mp4" autoplay muted loop playsinline preload="auto"></video>
         <div class="absolute inset-0 pointer-events-none opacity-[0.89]" aria-hidden="true">
-            <canvas id="showreelBgCanvas" class="absolute inset-0 w-full h-full object-cover"></canvas>
             <div class="hero-grid-overlay absolute inset-0 pointer-events-none"></div>
         </div>
         <div class="relative z-10 flex flex-col items-center justify-center text-center px-6">
@@ -293,9 +263,8 @@
                         <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">Banners</h2>
                     </div>
                     <div class="w-full relative">
-                        <div id="bannersViewport" class="relative overflow-hidden pt-2 transition-[max-height] duration-700 ease-in-out">
+                        <div id="bannersViewport" class="banners-viewport-masked relative overflow-hidden pt-2 transition-[max-height] duration-700 ease-in-out">
                             <div id="bannersMasonryGrid" class="banners-masonry-grid w-full"></div>
-                            <div id="bannersFadeOverlay" class="pointer-events-none absolute inset-x-0 bottom-0 h-44 sm:h-52 bg-gradient-to-t from-[#0b0b13] via-[#0b0b13]/92 to-transparent z-20 transition-opacity duration-500"></div>
                         </div>
                         <div id="bannersActionWrapper" class="relative z-30 -mt-12 sm:-mt-14 pt-2 flex justify-center transition-all duration-500">
                             <button type="button" id="loadMoreBannersBtn" aria-expanded="false" class="group inline-flex items-center gap-3 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white/10 hover:bg-violet-600 border border-white/20 hover:border-violet-400 backdrop-blur-xl text-white font-display font-extrabold text-[11px] sm:text-xs uppercase tracking-wider shadow-2xl shadow-black/80 transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer">
@@ -406,7 +375,7 @@
                 </div>
             </div>
 
-            <div id="editorCategoriesList" class="flex flex-col gap-6 pb-12"></div>
+            <div id="editorCategoriesList" class="flex flex-col gap-8 pb-12"></div>
         </div>
     </div>
 
@@ -452,20 +421,6 @@
             }
         ];
 
-        let globalTags = [...defaultTags];
-        let globalSoftTags = [...defaultSoftTags];
-        let portfolioCategories = structuredClone(defaultPortfolioCategories);
-
-        const resolveVideoUrl = (v) => (!v ? '' : (/^https?:\/\//i.test(v) ? v : R2_BASE + v));
-        const resolvePreviewUrl = (item) => {
-            if (item.preview) {
-                return (/^https?:\/\//i.test(item.preview) || item.preview.startsWith('preview/')) ? item.preview : PREVIEW_DIR + item.preview;
-            }
-            if (!item.video) return '';
-            const baseFile = item.video.split('/').pop().replace(/\.[^/.]+$/, '');
-            return `${PREVIEW_DIR}${baseFile}.jpg`;
-        };
-
         const staticBannersData = [
             { title: 'Play Party — Controller', format: '1:1', colors: ['#22c55e', '#10b981', '#0d1117'], imageUrl: 'Banners/Broken%20bro%20Square.jpg' },
             { title: 'Natex Intermodal — Fortune', format: '5:7', colors: ['#0ea5e9', '#f59e0b', '#0c1926'], imageUrl: 'Banners/Natex.jpg' },
@@ -493,6 +448,19 @@
             next: `<svg class="w-5 h-5 sm:w-6 sm:h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`
         };
 
+        /* SHARED HELPERS & STATE */
+        let globalTags = [...defaultTags];
+        let globalSoftTags = [...defaultSoftTags];
+        let portfolioCategories = structuredClone(defaultPortfolioCategories);
+
+        const $ = (id) => document.getElementById(id);
+        const escAttr = (str = '') => String(str).replace(/"/g, '&quot;');
+        const isMobile = () => innerWidth < 640;
+        const resolveVideoUrl = (v) => (!v ? '' : (/^https?:\/\//i.test(v) ? v : R2_BASE + v));
+        const resolvePreviewUrl = (item) => {
+            if (item.preview) return (/^https?:\/\//i.test(item.preview) || item.preview.startsWith('preview/')) ? item.preview : PREVIEW_DIR + item.preview;
+            return item.video ? `${PREVIEW_DIR}${item.video.split('/').pop().replace(/\.[^/.]+$/, '')}.jpg` : '';
+        };
         const parseDuration = (str) => {
             const [m, s] = (str || '').split(':').map(Number);
             return (m >= 0 && s >= 0) ? Math.max(4, m * 60 + s) : 15;
@@ -505,11 +473,15 @@
             }
             return 16 / 9;
         };
-        const cardGradient = (colors) => `radial-gradient(circle at 20% 20%, ${colors[0]}55 0%, transparent 55%), radial-gradient(circle at 80% 80%, ${colors[1]}44 0%, transparent 60%), linear-gradient(160deg, ${colors[2]}, #09090d)`;
+        const cardGradient = (c = ['#7c3aed', '#d946ef', '#09090d']) =>
+            `radial-gradient(circle at 20% 20%, ${c[0]}55 0%, transparent 55%), radial-gradient(circle at 80% 80%, ${c[1]}44 0%, transparent 60%), linear-gradient(160deg, ${c[2]}, #09090d)`;
         const formatCounter = (idx, total) => `${String(idx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-        const renderToolsBadges = (tools) => (tools?.length ? tools.map((t) => `<span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 font-display text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-zinc-200">${t}</span>`).join('') : '');
+        const renderToolsBadges = (tools) => (tools?.length ? tools.map((t) => `<span class="px-2 py-0.5 rounded-md bg-white/10 border border-white/15 font-display text-[8px] sm:text-[9px] font-bold uppercase tracking-wider text-zinc-200 whitespace-nowrap">${t}</span>`).join('') : '');
+        const copyText = (text) => navigator.clipboard?.writeText(text).catch(() => {
+            const ta = Object.assign(document.createElement('textarea'), { value: text });
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        });
 
-        /* ЗАВАНТАЖЕННЯ ЗОВНІШНЬОГО projects.json (ЯКЩО Є В РЕПОЗИТОРІЇ) */
         async function loadExternalProjects() {
             try {
                 const res = await fetch(`./projects.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -528,7 +500,7 @@
             } catch (_) {}
         }
 
-        /* 1. ДЕКОР, ТАЙМЛАЙН ТА ГЛОБАЛЬНИЙ МЕДІА-СТАН */
+        /* 1. AMBIENT SHAPES, SKILLS & TIMELINE MARKUP */
         const ambientShapes = [
             { parent: 'contentAmbientBg', pos: 'top-[220px] right-[9%]', op: 'opacity-[0.08]', drift: 'a', spin: 'cw', size: 'w-32 h-32', color: 'text-violet-200', svg: '<polygon points="50,8 92,82 8,82" stroke="currentColor" stroke-width="1.35" stroke-dasharray="6 4"/><circle cx="50" cy="57" r="14" stroke="currentColor" stroke-width="1.1"/>' },
             { parent: 'contentAmbientBg', pos: 'top-[650px] left-[14%]', op: 'opacity-[0.075]', drift: 'b', spin: 'ccw', size: 'w-28 h-28', color: 'text-purple-200', svg: '<rect x="20" y="20" width="60" height="60" rx="8" stroke="currentColor" stroke-width="1.35"/><line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/><line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/>' },
@@ -540,29 +512,32 @@
             { parent: 'aboutAmbientBg', pos: 'top-14 left-[8%]', op: 'opacity-[0.08]', drift: 'b', spin: 'cw', size: 'w-28 h-28', color: 'text-violet-200', svg: '<polygon points="50,8 90,31 90,69 50,92 10,69 10,31" stroke="currentColor" stroke-width="1.3"/><circle cx="50" cy="50" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>' },
             { parent: 'aboutAmbientBg', pos: 'bottom-16 right-[10%]', op: 'opacity-[0.08]', drift: 'a', spin: 'ccw', size: 'w-28 h-28', color: 'text-purple-200', svg: '<polygon points="50,10 90,82 10,82" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 5"/>' }
         ];
-        ambientShapes.forEach((s) => document.getElementById(s.parent)?.insertAdjacentHTML('beforeend', `<div class="bg-geo-drift-${s.drift} absolute ${s.pos} ${s.op}"><svg class="bg-geo-spin-${s.spin} ${s.size} ${s.color}" viewBox="0 0 100 100" fill="none">${s.svg}</svg></div>`));
+        ambientShapes.forEach((s) => $(s.parent)?.insertAdjacentHTML('beforeend', `<div class="bg-geo-drift-${s.drift} absolute ${s.pos} ${s.op}"><svg class="bg-geo-spin-${s.spin} ${s.size} ${s.color}" viewBox="0 0 100 100" fill="none">${s.svg}</svg></div>`));
 
-        ['After Effects', 'Cinema 4D', 'Blender', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma', 'Sound Design']
-            .forEach((skill) => document.getElementById('skillsList')?.insertAdjacentHTML('beforeend', `<span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200">${skill}</span>`));
+        $('skillsList').innerHTML = defaultSoftTags.map((s) => `<span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200">${s}</span>`).join('');
 
-        const timelineContainer = document.getElementById('timelineContainer');
-        const mobileTimelineList = document.getElementById('mobileTimelineList');
-        const bannersSectionEl = document.getElementById('cat-3');
+        const timelineContainer = $('timelineContainer');
+        const mobileTimelineList = $('mobileTimelineList');
+        const bannersSectionEl = $('cat-3');
 
         [...defaultPortfolioCategories, { id: 3, desktopLabel: 'Banners', mobileLabel: 'Banners' }].forEach((c) => {
             timelineContainer.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="timeline-item group relative z-10 w-full flex items-center justify-end pr-8 text-right cursor-pointer"><span class="timeline-label font-display text-[12px] xl:text-[13px] font-bold text-zinc-500 group-hover:text-zinc-200 leading-snug transition-all duration-300">${c.desktopLabel}</span><span class="timeline-dot absolute right-[9px] w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
-            mobileTimelineList.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="mobile-timeline-item group flex flex-col items-center justify-end gap-1.5 cursor-pointer py-1"><span class="mobile-timeline-label font-display text-[8px] sm:text-[10px] font-bold text-zinc-400 group-hover:text-zinc-200 truncate max-w-[95%] leading-none transition-colors">${c.mobileLabel}</span><span class="mobile-timeline-dot w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
+            mobileTimelineList.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="mobile-timeline-item group relative h-full flex flex-col items-center justify-start pt-2 cursor-pointer"><span class="mobile-timeline-label font-display text-[8px] sm:text-[10px] font-bold text-zinc-400 group-hover:text-zinc-200 truncate max-w-[95%] leading-none transition-colors">${c.mobileLabel}</span><span class="mobile-timeline-dot absolute bottom-[8px] translate-y-1/2 w-2 h-2 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
         });
 
+        /* 2. GLOBAL AUDIO & CAROUSEL DECK */
         const mediaState = { volume: 0.2, lastVol: 0.2, isMuted: false };
         let isModalOpen = false, activeExpanded = null;
+        const carousels = [];
 
         const updateVolumeUI = (btn, slider) => {
+            if (!btn || !slider) return;
             const vol = mediaState.isMuted ? 0 : mediaState.volume;
+            const pct = Math.round(vol * 100);
             btn.innerHTML = (mediaState.isMuted || vol === 0) ? ICONS.volOff : ICONS.volOn;
-            slider.value = Math.round(vol * 100);
+            slider.value = pct;
+            slider.style.background = `linear-gradient(to top, #8b5cf6 0%, #d946ef ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
         };
-
         const flashTapFeedback = (el) => {
             if (!el) return;
             el.classList.add('is-tapped');
@@ -589,9 +564,11 @@
 
         class StackedDeckCarousel {
             constructor(cat, container) {
-                this.data = cat; this.container = container;
-                this.counterEl = document.getElementById(`carousel-counter-${cat.id}`);
-                this.activeIndex = 0; this.cards = []; this.bars = []; this.videos = []; this.ctrls = [];
+                this.data = cat;
+                this.container = container;
+                this.counterEl = $(`carousel-counter-${cat.id}`);
+                this.activeIndex = 0;
+                this.cards = []; this.bars = []; this.videos = []; this.ctrls = [];
                 this.durations = cat.items.map((i) => parseDuration(i.duration));
                 this.ratios = cat.items.map((i) => parseRatio(i.aspect || cat.aspect));
                 this.isWide = cat.aspect === '16:9';
@@ -604,46 +581,66 @@
                     const videoUrl = resolveVideoUrl(item.video);
                     const previewUrl = resolvePreviewUrl(item);
                     const card = document.createElement('div');
-                    card.className = 'carousel-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#121218] flex flex-col justify-between p-3.5 sm:p-5';
+                    card.className = 'carousel-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#121218] flex flex-col justify-between p-3 sm:p-5';
                     card.style.aspectRatio = this.isWide ? '16 / 9' : '9 / 16';
                     card.style.background = cardGradient(item.colors);
-                    card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
+                    card.setAttribute('role', 'button');
+                    card.setAttribute('tabindex', '0');
 
                     card.innerHTML = `
                         ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" onerror="this.remove()">` : ''}
                         ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" src="${videoUrl}" playsinline muted preload="metadata"></video>` : ''}
-                        <div class="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-28 bg-gradient-to-b from-black/60 via-black/20 to-transparent z-[5]"></div>
-                        <div class="relative z-10 w-full pt-0.5 flex flex-col gap-2">
+                        <div class="carousel-hover-meta pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-black/65 via-black/20 to-transparent z-[5]"></div>
+                        <div class="carousel-bottom-fade carousel-hover-meta pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-[5] opacity-0 transition-opacity duration-300"></div>
+                        <div class="relative z-10 w-full pt-0.5 flex flex-col gap-1.5 sm:gap-2">
                             <div class="carousel-progress-track group/bar w-full py-2 -my-2 cursor-pointer" role="progressbar">
                                 <div class="w-full h-1 sm:h-1.5 rounded-full bg-white/25 overflow-hidden backdrop-blur-sm group-hover/bar:h-2 transition-all">
                                     <div class="carousel-progress-fill h-full w-0 rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400"></div>
                                 </div>
                             </div>
-                            <span class="self-start inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100 pointer-events-none">
-                                <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span>${item.tag}</span>
+                            <span class="carousel-hover-meta self-start inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100 pointer-events-none">
+                                <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-violet-400"></span><span>${item.tag}</span>
                             </span>
                         </div>
-                        <div class="carousel-card-controls relative z-20 -mx-3.5 -mb-3.5 sm:-mx-5 sm:-mb-5 p-3.5 sm:p-4 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex items-center justify-between gap-2">
-                            <button type="button" class="card-play-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.pause}</button>
-                            <div class="card-right-controls flex items-center gap-2">
-                                <div class="volume-control-group relative flex items-center justify-end">
-                                    <div class="volume-popover absolute bottom-full left-1/2 mb-2 px-2 py-2.5 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex flex-col items-center">
-                                        <input type="range" class="card-volume-slider volume-slider-vertical" min="0" max="100" value="20">
+                        <div class="relative z-10 w-full flex flex-col gap-2">
+                            <h3 class="carousel-hover-meta font-display text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-wide text-white line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] pointer-events-none">${item.title}</h3>
+                            <div class="carousel-controls flex items-center justify-between gap-2">
+                                <button type="button" class="carousel-play-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Play or Pause">${ICONS.pause}</button>
+                                <div class="carousel-extra-controls flex items-center gap-1.5 sm:opacity-100 opacity-0 pointer-events-none sm:pointer-events-auto transition-opacity duration-300">
+                                    <div class="volume-control-group relative flex items-center">
+                                        <div class="volume-popover hidden sm:flex absolute bottom-full left-1/2 mb-2 px-2 py-2.5 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex-col items-center"><input type="range" class="carousel-volume-slider volume-slider-vertical" min="0" max="100" value="20"></div>
+                                        <button type="button" class="carousel-mute-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Mute or Unmute">${ICONS.volOn}</button>
                                     </div>
-                                    <button type="button" class="card-mute-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.volOn}</button>
+                                    <button type="button" class="carousel-full-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Fullscreen">${ICONS.full}</button>
                                 </div>
-                                <button type="button" class="card-fullscreen-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.full}</button>
                             </div>
                         </div>`;
 
                     const track = card.querySelector('.carousel-progress-track');
                     const fill = card.querySelector('.carousel-progress-fill');
                     const vid = card.querySelector('.carousel-video-el');
-                    const playBtn = card.querySelector('.card-play-btn');
-                    const muteBtn = card.querySelector('.card-mute-btn');
-                    const volSlider = card.querySelector('.card-volume-slider');
+                    const playBtn = card.querySelector('.carousel-play-btn');
+                    const muteBtn = card.querySelector('.carousel-mute-btn');
+                    const volSlider = card.querySelector('.carousel-volume-slider');
+                    const fullBtn = card.querySelector('.carousel-full-btn');
+                    const bottomFade = card.querySelector('.carousel-bottom-fade');
+                    const extraCtrls = card.querySelector('.carousel-extra-controls');
 
-                    this.bars.push({ track, fill }); this.videos.push(vid); this.ctrls.push({ playBtn, muteBtn, volSlider });
+                    this.bars.push({ track, fill });
+                    this.videos.push(vid);
+                    this.ctrls.push({ playBtn, muteBtn, volSlider, bottomFade, extraCtrls });
+
+                    let mobRevealTimer = null, lastTapTime = 0;
+                    const setMobileControlsVisible = (show) => {
+                        clearTimeout(mobRevealTimer);
+                        bottomFade.classList.toggle('opacity-100', show);
+                        bottomFade.classList.toggle('opacity-0', !show);
+                        extraCtrls.classList.toggle('opacity-100', show);
+                        extraCtrls.classList.toggle('opacity-0', !show);
+                        extraCtrls.classList.toggle('pointer-events-auto', show);
+                        extraCtrls.classList.toggle('pointer-events-none', !show);
+                        if (show) mobRevealTimer = setTimeout(() => setMobileControlsVisible(false), 4500);
+                    };
 
                     vid?.addEventListener('loadedmetadata', () => {
                         if (vid.duration > 0) this.durations[idx] = vid.duration;
@@ -667,16 +664,11 @@
                             aspect: this.ratios[entryIdx] || this.data.aspect,
                             sourceEl: this.cards[entryIdx]
                         }));
-
                         expandMediaToFullscreen({
                             sourceEl: card,
                             item: galleryItems[idx],
                             aspect: this.ratios[idx],
-                            gallery: {
-                                items: galleryItems,
-                                index: idx,
-                                onSelect: (newIdx) => this.goTo(newIdx)
-                            },
+                            gallery: { items: galleryItems, index: idx, onSelect: (newIdx) => this.goTo(newIdx) },
                             initialElapsed: liveTime,
                             initialPaused: this.isPaused,
                             onCollapse: ({ elapsed, paused }) => {
@@ -689,24 +681,6 @@
                         });
                     };
 
-                    card.querySelector('.carousel-card-controls').addEventListener('click', (e) => e.stopPropagation());
-                    card.querySelector('.card-fullscreen-btn').addEventListener('click', (e) => {
-                        flashTapFeedback(e.currentTarget);
-                        if (this.activeIndex === idx) openFullscreen();
-                    });
-                    playBtn.addEventListener('click', (e) => {
-                        flashTapFeedback(e.currentTarget);
-                        if (this.activeIndex === idx) {
-                            this.isPaused = !this.isPaused;
-                            this.lastTime = performance.now();
-                            this.syncMedia();
-                        }
-                    });
-                    muteBtn.addEventListener('click', (e) => {
-                        flashTapFeedback(e.currentTarget);
-                        if (this.activeIndex === idx) toggleGlobalMute();
-                    });
-                    volSlider.addEventListener('input', (e) => { if (this.activeIndex === idx) setGlobalVolume(Number(e.target.value) / 100); });
                     track.addEventListener('click', (e) => {
                         e.stopPropagation();
                         if (this.activeIndex !== idx) return this.goTo(idx);
@@ -715,17 +689,47 @@
                         if (vid && vid.duration) vid.currentTime = this.elapsed;
                         this.syncBars();
                     });
+                    playBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (this.activeIndex !== idx) return this.goTo(idx);
+                        flashTapFeedback(e.currentTarget);
+                        this.isPaused = !this.isPaused;
+                        this.lastTime = performance.now();
+                        this.syncMedia();
+                        if (isMobile() && extraCtrls.classList.contains('opacity-100')) setMobileControlsVisible(true);
+                    });
+                    muteBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (this.activeIndex !== idx) return this.goTo(idx);
+                        flashTapFeedback(e.currentTarget);
+                        toggleGlobalMute();
+                        if (isMobile()) setMobileControlsVisible(true);
+                    });
+                    volSlider?.addEventListener('input', (e) => { e.stopPropagation(); setGlobalVolume(Number(e.target.value) / 100); });
+                    volSlider?.addEventListener('click', (e) => e.stopPropagation());
+                    fullBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (this.activeIndex !== idx) return this.goTo(idx);
+                        flashTapFeedback(e.currentTarget);
+                        openFullscreen();
+                    });
                     card.addEventListener('click', () => {
                         if (this.activeIndex !== idx) return this.goTo(idx);
-                        if (innerWidth < 640 && !card.classList.contains('mobile-controls-revealed')) {
-                            card.classList.add('mobile-controls-revealed');
-                            return;
+                        if (!isMobile()) return openFullscreen();
+                        const now = Date.now();
+                        if (now - lastTapTime < 320) {
+                            lastTapTime = 0;
+                            setMobileControlsVisible(false);
+                            openFullscreen();
+                        } else {
+                            lastTapTime = now;
+                            setMobileControlsVisible(!extraCtrls.classList.contains('opacity-100'));
                         }
-                        openFullscreen();
                     });
                     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
 
-                    this.container.appendChild(card); this.cards.push(card);
+                    this.container.appendChild(card);
+                    this.cards.push(card);
                 });
 
                 let touchX = 0;
@@ -735,22 +739,21 @@
                     if (Math.abs(diff) > 40) diff < 0 ? this.next() : this.prev();
                 }, { passive: true });
 
-                const sectionEl = this.container.closest('.category-section');
                 new IntersectionObserver((entries) => {
                     entries.forEach((e) => this.setInView(e.isIntersecting && e.intersectionRatio >= 0.45));
-                }, { threshold: [0, 0.45] }).observe(sectionEl);
+                }, { threshold: [0, 0.45] }).observe(this.container.closest('.category-section'));
 
                 new ResizeObserver(() => this.render(true)).observe(this.container);
-                this.render(true); this.syncMedia();
+                this.render(true);
+                this.syncMedia();
             }
 
             syncMedia() {
                 const vol = mediaState.isMuted ? 0 : mediaState.volume;
-                this.ctrls.forEach((c, idx) => {
-                    c.playBtn.innerHTML = (idx === this.activeIndex && this.isPaused) ? ICONS.play : ICONS.pause;
-                    updateVolumeUI(c.muteBtn, c.volSlider);
-                });
                 this.videos.forEach((vid, idx) => {
+                    const ctrl = this.ctrls[idx];
+                    if (ctrl?.playBtn) ctrl.playBtn.innerHTML = (idx === this.activeIndex && !this.isPaused) ? ICONS.pause : ICONS.play;
+                    if (ctrl?.muteBtn && ctrl?.volSlider) updateVolumeUI(ctrl.muteBtn, ctrl.volSlider);
                     if (!vid) return;
                     const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
                     if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen) {
@@ -761,6 +764,11 @@
                         if (idx !== this.activeIndex) {
                             vid.currentTime = 0;
                             if (posterEl) posterEl.style.opacity = '1';
+                            if (ctrl?.bottomFade && ctrl?.extraCtrls) {
+                                ctrl.bottomFade.classList.replace('opacity-100', 'opacity-0');
+                                ctrl.extraCtrls.classList.replace('opacity-100', 'opacity-0');
+                                ctrl.extraCtrls.classList.replace('pointer-events-auto', 'pointer-events-none');
+                            }
                         }
                     }
                 });
@@ -768,7 +776,8 @@
 
             setInView(visible) {
                 if (this.isInView === visible) return;
-                this.isInView = visible; this.syncMedia();
+                this.isInView = visible;
+                this.syncMedia();
                 if (visible) { this.lastTime = performance.now(); this.loop(); }
                 else { cancelAnimationFrame(this.rafId); this.rafId = null; }
             }
@@ -805,41 +814,41 @@
             next() { this.goTo(this.activeIndex + 1); }
             prev() { this.goTo(this.activeIndex - 1); }
 
-            getCardSize(ratio, sw, sh, isMob) {
+            getCardSize(ratio, sw, sh, mob) {
                 const maxH = ratio >= 1 ? Math.min(sh * 0.88, innerHeight * 0.74) : Math.min(sh * 0.94, innerHeight * 0.78);
-                const maxW = ratio >= 1 ? (isMob ? sw * 0.78 : sw * 0.58) : (isMob ? sw * 0.64 : sw * 0.38);
+                const maxW = ratio >= 1 ? (mob ? sw * 0.78 : sw * 0.58) : (mob ? sw * 0.64 : sw * 0.38);
                 let h = Math.min(maxH, maxW / ratio), w = h * ratio;
-                const min = isMob ? 210 : 260;
+                const min = mob ? 210 : 260;
                 if (Math.max(w, h) < min) { const s = min / Math.max(w, h); w *= s; h *= s; }
                 return { w, h };
             }
 
             render(instant = false) {
-                const total = this.cards.length, sw = this.container.clientWidth || innerWidth, sh = this.container.clientHeight || innerHeight * 0.82, isMob = sw < 640;
-                const { w: actW } = this.getCardSize(this.ratios[this.activeIndex], sw, sh, isMob);
+                const total = this.cards.length, sw = this.container.clientWidth || innerWidth, sh = this.container.clientHeight || innerHeight * 0.82, mob = sw < 640;
+                const { w: actW } = this.getCardSize(this.ratios[this.activeIndex], sw, sh, mob);
 
                 this.cards.forEach((card, i) => {
-                    const { w, h } = this.getCardSize(this.ratios[i], sw, sh, isMob);
+                    const { w, h } = this.getCardSize(this.ratios[i], sw, sh, mob);
                     card.style.transition = instant ? 'none' : '';
                     card.style.width = `${w}px`; card.style.height = `${h}px`; card.style.marginTop = `${-h / 2}px`;
 
                     let rel = (i - this.activeIndex + total) % total;
                     if (rel === total - 1) rel = -1;
                     card.classList.toggle('is-active', rel === 0);
-                    if (rel !== 0) card.classList.remove('mobile-controls-revealed');
+
                     if (this.isWide) {
-                        const centerLeft = (sw - w) / 2, sideScale = isMob ? 0.76 : 0.80;
-                        const margin = isMob ? Math.max(12, sw * 0.03) : Math.max(28, sw * 0.045);
-                        const offset = Math.min(actW * (isMob ? 0.52 : 0.62), Math.max(actW * 0.28, sw / 2 - margin - (actW * sideScale) / 2));
+                        const centerLeft = (sw - w) / 2, sideScale = mob ? 0.76 : 0.80;
+                        const margin = mob ? Math.max(12, sw * 0.03) : Math.max(28, sw * 0.045);
+                        const offset = Math.min(actW * (mob ? 0.52 : 0.62), Math.max(actW * 0.28, sw / 2 - margin - (actW * sideScale) / 2));
 
                         card.style.left = `${centerLeft}px`;
                         if (rel === 0) Object.assign(card.style, { transform: 'translate(0,0) scale(1)', zIndex: 30, opacity: 1, filter: 'brightness(1)', pointerEvents: 'auto' });
                         else if (rel === -1 || rel === 1) Object.assign(card.style, { transform: `translate(${rel * offset}px,0) scale(${sideScale})`, zIndex: 20, opacity: 0.78, filter: 'brightness(0.72)', pointerEvents: 'auto' });
                         else Object.assign(card.style, { transform: `translate(${(rel <= total / 2 ? 1 : -1) * offset * 0.85}px,0) scale(0.62)`, zIndex: 1, opacity: 0, pointerEvents: 'none' });
                     } else {
-                        const margin = isMob ? Math.max(24, sw * 0.06) : Math.max(58, sw * 0.065);
-                        const leftOff = isMob ? -Math.min(actW * 0.34, sw * 0.16) : -Math.min(actW * 0.64, sw * 0.22);
-                        const span = Math.abs(leftOff) + actW + (isMob ? actW * 0.42 : sw * 0.30);
+                        const margin = mob ? Math.max(24, sw * 0.06) : Math.max(58, sw * 0.065);
+                        const leftOff = mob ? -Math.min(actW * 0.34, sw * 0.16) : -Math.min(actW * 0.64, sw * 0.22);
+                        const span = Math.abs(leftOff) + actW + (mob ? actW * 0.42 : sw * 0.30);
                         const baseLeft = Math.max(margin + Math.abs(leftOff), (sw - span) / 2 + Math.abs(leftOff)) + (actW - w) / 2;
                         const rightSpace = Math.max(actW * 0.45, sw - margin - (baseLeft + actW));
                         const rGap = Math.min(actW * 0.56, rightSpace * 0.44), rStep = Math.max(36, (rightSpace - rGap) / 2);
@@ -855,7 +864,6 @@
             }
         }
 
-        const carousels = [];
         function renderPortfolioCarousels() {
             document.querySelectorAll('[data-carousel-section]').forEach((el) => el.remove());
             carousels.length = 0;
@@ -863,40 +871,33 @@
             portfolioCategories.forEach((cat) => {
                 bannersSectionEl.insertAdjacentHTML('beforebegin', `
                     <div id="cat-${cat.id}" data-cat-index="${cat.id}" data-carousel-section="true" class="category-section h-screen min-h-[600px] w-full flex flex-col items-center justify-center border-b border-white/5 relative overflow-hidden pt-[104px] pb-5 lg:py-0 lg:pt-16">
-                        <button type="button" data-prev="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute left-3 sm:left-5 xl:left-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Previous">${ICONS.prev}</button>
-                        <button type="button" data-next="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute right-3 sm:right-5 xl:right-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Next">${ICONS.next}</button>
                         <div class="w-full flex flex-col items-center justify-center my-auto">
                             <div class="relative z-20 w-full px-6 text-center mb-3 sm:mb-4 shrink-0 pointer-events-none flex flex-col items-center gap-1.5">
                                 <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">${cat.name}</h2>
                                 <span id="carousel-counter-${cat.id}" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-display text-[10px] sm:text-[11px] font-bold tracking-widest text-violet-300">${formatCounter(0, cat.items.length)}</span>
                             </div>
-                            <div id="carousel-stage-${cat.id}" class="carousel-stage w-full ${cat.stageClass}"></div>
+                            <div class="relative w-full">
+                                <button type="button" data-prev="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute left-3 sm:left-5 xl:left-7 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Previous">${ICONS.prev}</button>
+                                <button type="button" data-next="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute right-3 sm:right-5 xl:right-7 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Next">${ICONS.next}</button>
+                                <div id="carousel-stage-${cat.id}" class="carousel-stage w-full ${cat.stageClass}"></div>
+                            </div>
                         </div>
                     </div>`);
-                carousels.push(new StackedDeckCarousel(cat, document.getElementById(`carousel-stage-${cat.id}`)));
+                carousels.push(new StackedDeckCarousel(cat, $(`carousel-stage-${cat.id}`)));
             });
-
-            document.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', (e) => {
-                flashTapFeedback(e.currentTarget);
-                carousels[b.dataset.prev]?.prev();
-            }));
-            document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', (e) => {
-                flashTapFeedback(e.currentTarget);
-                carousels[b.dataset.next]?.next();
-            }));
         }
 
-        /* 3. УНІВЕРСАЛЬНИЙ FULLSCREEN ПЕРЕГЛЯД (ВІДЕО + ШОУРІЛ + БАНЕРИ) */
-        const backdrop = document.getElementById('expandedCardBackdrop');
+        /* 3. FULLSCREEN MEDIA MODAL (VIDEO, SHOWREEL & BANNERS) */
+        const backdrop = $('expandedCardBackdrop');
         const setScrollLock = (lock) => { document.documentElement.style.overflow = document.body.style.overflow = lock ? 'hidden' : ''; };
 
         function getFullscreenRect(aspect) {
-            const vw = innerWidth, vh = innerHeight, ratio = parseRatio(aspect), isMob = vw < 640;
-            const padX = isMob ? 24 : 96, padTop = isMob ? 36 : 56, padBottom = isMob ? 48 : 56;
+            const vw = innerWidth, vh = innerHeight, ratio = parseRatio(aspect), mob = isMobile();
+            const padX = mob ? 24 : 96, padTop = mob ? 36 : 56, padBottom = mob ? 48 : 56;
             const maxW = Math.max(240, vw - padX * 2), maxH = Math.max(220, vh - padTop - padBottom);
             const w = maxW / maxH > ratio ? maxH * ratio : maxW;
             const h = w / ratio;
-            const top = (vh - h) / 2;
+            const top = mob && ratio >= 1 ? Math.max(28, vh * 0.36 - h / 2) : (vh - h) / 2;
             return { left: (vw - w) / 2, top, width: w, height: h };
         }
 
@@ -909,28 +910,36 @@
             let currentSourceEl = sourceEl, currentItem = item, currentAspect = aspect;
             const hasGallery = Boolean(gallery?.items?.length > 1);
             let galleryIndex = hasGallery ? gallery.index : -1;
-            let extPrevBtn = null, extNextBtn = null;
+            let extPrevBtn = null, extNextBtn = null, extInfoEl = null;
             let elapsed = initialElapsed, paused = initialPaused, hideTimer = null, navDelayTimer = null, hintTimer = null, overControls = false;
 
-            const positionExternalNav = (rect) => {
-                if (!extPrevBtn || !extNextBtn) return;
-                const vw = innerWidth, isMob = vw < 640;
-                if (isMob) {
-                    const btnSize = 42, edgeSafe = 4;
-                    const leftPos = Math.max(edgeSafe, rect.left - btnSize / 2);
-                    const rightPos = Math.min(vw - btnSize - edgeSafe, rect.left + rect.width - btnSize / 2);
-                    Object.assign(extPrevBtn.style, { top: '50%', left: `${leftPos}px`, right: 'auto' });
-                    Object.assign(extNextBtn.style, { top: '50%', left: `${rightPos}px`, right: 'auto' });
-                } else {
-                    const btnSize = 48, sideGap = 20, edgeSafe = 16;
-                    Object.assign(extPrevBtn.style, { top: '50%', left: `${Math.max(edgeSafe, rect.left - sideGap - btnSize)}px`, right: 'auto' });
-                    Object.assign(extNextBtn.style, { top: '50%', left: 'auto', right: `${Math.max(edgeSafe, vw - (rect.left + rect.width) - sideGap - btnSize)}px` });
+            const isExternalInfoMode = () => !isImage && isMobile() && parseRatio(currentAspect) >= 1;
+
+            const positionExternalElements = (rect) => {
+                const vw = innerWidth, vh = innerHeight, mob = isMobile();
+                if (extPrevBtn && extNextBtn) {
+                    if (mob) {
+                        const btnSize = 42, edgeSafe = 4, centerY = rect.top + rect.height / 2;
+                        Object.assign(extPrevBtn.style, { top: `${centerY}px`, left: `${Math.max(edgeSafe, rect.left - btnSize / 2)}px`, right: 'auto' });
+                        Object.assign(extNextBtn.style, { top: `${centerY}px`, left: `${Math.min(vw - btnSize - edgeSafe, rect.left + rect.width - btnSize / 2)}px`, right: 'auto' });
+                    } else {
+                        const btnSize = 48, sideGap = 20, edgeSafe = 16;
+                        Object.assign(extPrevBtn.style, { top: '50%', left: `${Math.max(edgeSafe, rect.left - sideGap - btnSize)}px`, right: 'auto' });
+                        Object.assign(extNextBtn.style, { top: '50%', left: 'auto', right: `${Math.max(edgeSafe, vw - (rect.left + rect.width) - sideGap - btnSize)}px` });
+                    }
+                }
+                if (extInfoEl) {
+                    const extMode = isExternalInfoMode();
+                    extInfoEl.classList.toggle('hidden', !extMode);
+                    if (extMode) {
+                        Object.assign(extInfoEl.style, { top: `${Math.min(vh - 140, rect.top + rect.height + 14)}px`, left: `${rect.left}px`, width: `${rect.width}px` });
+                    }
                 }
             };
 
             const clone = document.createElement('div');
             clone.className = 'expanded-card-clone rounded-2xl sm:rounded-3xl bg-[#0e0e14]';
-            Object.assign(clone.style, { top: `${srcRect.top}px`, left: `${srcRect.left}px`, width: `${srcRect.width}px`, height: `${srcRect.height}px`, background: cardGradient(currentItem.colors || ['#7c3aed', '#d946ef', '#09090d']) });
+            Object.assign(clone.style, { top: `${srcRect.top}px`, left: `${srcRect.left}px`, width: `${srcRect.width}px`, height: `${srcRect.height}px`, background: cardGradient(currentItem.colors) });
 
             const mobileSwipeOverlay = hasGallery
                 ? `<div class="mobile-swipe-hint sm:hidden absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none select-none">
@@ -945,23 +954,22 @@
                    </div>`
                 : '';
 
+            const topControlsHtml = `
+                ${mobileSwipeOverlay}
+                ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-3 left-3 sm:top-4 sm:left-4 z-30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
+                <button type="button" class="expanded-close-btn studio-btn-tap fullscreen-ui-fade absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>`;
+
             clone.innerHTML = isImage
-                ? `<img class="expanded-img-el absolute inset-0 w-full h-full object-cover" src="${currentItem.imageUrl}" alt="${currentItem.title}">
-                   ${mobileSwipeOverlay}
-                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-3 left-3 sm:top-4 sm:left-4 z-30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
-                   <button type="button" class="expanded-close-btn studio-btn-tap fullscreen-ui-fade absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>`
-                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} playsinline loop></video>
-                   ${mobileSwipeOverlay}
-                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-3 left-3 sm:top-4 sm:left-4 z-30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
-                   <button type="button" class="expanded-close-btn studio-btn-tap fullscreen-ui-fade absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>
+                ? `<img class="expanded-img-el absolute inset-0 w-full h-full object-cover" src="${currentItem.imageUrl}" alt="${escAttr(currentItem.title)}">${topControlsHtml}`
+                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} playsinline loop></video>${topControlsHtml}
                    <div class="expanded-bottom-bar fullscreen-ui-fade absolute bottom-0 inset-x-0 p-3 sm:p-6 pt-8 sm:pt-12 bg-gradient-to-t from-black/95 via-black/75 to-transparent z-20 flex flex-col gap-2 sm:gap-3">
-                       <div class="flex flex-col gap-1 sm:gap-1.5 max-w-3xl pointer-events-none">
+                       <div class="expanded-inline-info flex flex-col gap-1 sm:gap-1.5 max-w-3xl pointer-events-none">
                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="expanded-tag-text">${currentItem.tag || 'Showreel'}</span></span>
-                               <h3 class="expanded-title-text font-display text-[11px] sm:text-base font-extrabold uppercase tracking-wide text-white truncate">${currentItem.title}</h3>
+                               <h3 class="expanded-title-text font-display text-[11px] sm:text-base font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
                            </div>
-                           <p class="expanded-desc-text text-[11px] sm:text-sm text-zinc-300/90 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3 ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
-                           <div class="expanded-tools-list hidden sm:flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>
+                           <p class="expanded-desc-text text-[11px] sm:text-sm text-zinc-300/90 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-4 ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
+                           <div class="expanded-tools-list flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>
                        </div>
                        <div class="expanded-progress-track group/bar w-full py-1.5 sm:py-2 -my-1.5 sm:-my-2 cursor-pointer"><div class="w-full h-1 sm:h-2 bg-white/20 rounded-full overflow-hidden"><div class="expanded-progress-bar h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 w-0"></div></div></div>
                        <div class="flex items-center justify-between gap-3">
@@ -977,14 +985,33 @@
             document.body.appendChild(clone);
             backdrop.classList.add('is-open');
 
+            if (!isImage) {
+                extInfoEl = document.createElement('div');
+                extInfoEl.className = 'fixed z-[96] hidden flex flex-col gap-2 pointer-events-none';
+                extInfoEl.innerHTML = `
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md font-display text-[8px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="ext-tag-text">${currentItem.tag || 'Showreel'}</span></span>
+                        <h3 class="ext-title-text font-display text-xs font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
+                    </div>
+                    <p class="ext-desc-text text-xs text-zinc-300/95 leading-relaxed ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
+                    <div class="ext-tools-list flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>`;
+                document.body.appendChild(extInfoEl);
+            }
+
+            const syncInfoLayout = () => {
+                clone.querySelector('.expanded-inline-info')?.classList.toggle('hidden', isExternalInfoMode());
+                positionExternalElements(getFullscreenRect(currentAspect));
+            };
+
             const swipeHintEl = clone.querySelector('.mobile-swipe-hint');
             if (swipeHintEl) hintTimer = setTimeout(() => swipeHintEl.remove(), 3700);
 
             const applyRect = (r) => {
                 Object.assign(clone.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px`, borderRadius: '24px' });
-                positionExternalNav(r);
+                positionExternalElements(r);
             };
             const initialTargetRect = getFullscreenRect(currentAspect);
+            syncInfoLayout();
             requestAnimationFrame(() => applyRect(initialTargetRect));
 
             if (hasGallery) {
@@ -993,35 +1020,20 @@
                 extNextBtn = Object.assign(document.createElement('button'), { type: 'button', className: navBtnClass, innerHTML: ICONS.next });
                 extPrevBtn.setAttribute('aria-label', 'Попередній елемент');
                 extNextBtn.setAttribute('aria-label', 'Наступний елемент');
-
-                positionExternalNav(initialTargetRect);
+                positionExternalElements(initialTargetRect);
                 document.body.append(extPrevBtn, extNextBtn);
-
-                navDelayTimer = setTimeout(() => {
-                    extPrevBtn?.classList.add('is-visible');
-                    extNextBtn?.classList.add('is-visible');
-                }, 1000);
+                navDelayTimer = setTimeout(() => { extPrevBtn?.classList.add('is-visible'); extNextBtn?.classList.add('is-visible'); }, 1000);
             }
 
-            const getAutoHideDelay = () => (innerWidth < 640 ? 5000 : 1100);
             const showUI = () => {
                 clone.classList.remove('controls-hidden');
                 clearTimeout(hideTimer);
-                hideTimer = setTimeout(() => { if (!overControls && !paused) clone.classList.add('controls-hidden'); }, getAutoHideDelay());
+                hideTimer = setTimeout(() => { if (!overControls && !paused) clone.classList.add('controls-hidden'); }, isMobile() ? 5000 : 1100);
             };
-            const hideUI = () => {
-                clearTimeout(hideTimer);
-                clone.classList.add('controls-hidden');
-            };
+            const hideUI = () => { clearTimeout(hideTimer); clone.classList.add('controls-hidden'); };
 
             clone.addEventListener('mousemove', showUI, { passive: true });
-            clone.addEventListener('click', () => {
-                if (innerWidth < 640) {
-                    clone.classList.contains('controls-hidden') ? showUI() : hideUI();
-                } else {
-                    showUI();
-                }
-            });
+            clone.addEventListener('click', () => (isMobile() && !clone.classList.contains('controls-hidden') ? hideUI() : showUI()));
             showUI();
 
             let vid = null, img = null, animId = null, sync = null;
@@ -1052,8 +1064,13 @@
                     if (vid.duration > 0) vid.currentTime = elapsed % vid.duration;
                     if (vid.videoWidth > 0) {
                         currentAspect = vid.videoWidth / vid.videoHeight;
-                        if (activeExpanded) { activeExpanded.aspect = currentAspect; applyRect(getFullscreenRect(currentAspect)); }
+                        if (activeExpanded) {
+                            activeExpanded.aspect = currentAspect;
+                            syncInfoLayout();
+                            applyRect(getFullscreenRect(currentAspect));
+                        }
                     }
+                    if (paused) vid.pause();
                 });
                 sync();
 
@@ -1088,7 +1105,8 @@
                 currentSourceEl = nextItem.sourceEl || currentSourceEl;
                 currentAspect = nextItem.aspect || nextItem.format || currentAspect;
 
-                clone.style.background = cardGradient(nextItem.colors || ['#7c3aed', '#d946ef', '#09090d']);
+                clone.style.background = cardGradient(nextItem.colors);
+                syncInfoLayout();
                 applyRect(getFullscreenRect(currentAspect));
 
                 const counterBadge = clone.querySelector('.expanded-counter-badge');
@@ -1100,18 +1118,22 @@
                 } else if (vid) {
                     elapsed = 0; paused = false;
                     clone.querySelector('.expanded-progress-bar').style.width = '0%';
-                    clone.querySelector('.expanded-tag-text').textContent = nextItem.tag || 'Showreel';
-                    clone.querySelector('.expanded-title-text').textContent = nextItem.title;
-                    const descEl = clone.querySelector('.expanded-desc-text');
-                    descEl.textContent = nextItem.description || '';
-                    descEl.classList.toggle('hidden', !nextItem.description);
-                    const toolsEl = clone.querySelector('.expanded-tools-list');
-                    if (toolsEl) {
-                        toolsEl.innerHTML = renderToolsBadges(nextItem.tools);
-                        toolsEl.classList.toggle('hidden', !nextItem.tools?.length);
-                    }
-                    if (nextItem.posterUrl) vid.setAttribute('poster', nextItem.posterUrl);
-                    else vid.removeAttribute('poster');
+                    const toolsHtml = renderToolsBadges(nextItem.tools);
+                    const hasTools = Boolean(nextItem.tools?.length);
+
+                    [clone, extInfoEl].forEach((root, idx) => {
+                        if (!root) return;
+                        const prefix = idx === 0 ? '.expanded-' : '.ext-';
+                        root.querySelector(`${prefix}tag-text`).textContent = nextItem.tag || 'Showreel';
+                        root.querySelector(`${prefix}title-text`).textContent = nextItem.title;
+                        const descEl = root.querySelector(`${prefix}desc-text`);
+                        descEl.textContent = nextItem.description || '';
+                        descEl.classList.toggle('hidden', !nextItem.description);
+                        const toolsEl = root.querySelector(`${prefix}tools-list`);
+                        if (toolsEl) { toolsEl.innerHTML = toolsHtml; toolsEl.classList.toggle('hidden', !hasTools); }
+                    });
+
+                    nextItem.posterUrl ? vid.setAttribute('poster', nextItem.posterUrl) : vid.removeAttribute('poster');
                     vid.src = nextItem.videoUrl;
                     vid.currentTime = 0;
                     sync();
@@ -1119,10 +1141,7 @@
 
                 gallery.onSelect?.(galleryIndex);
                 if (hideSource && currentSourceEl) currentSourceEl.style.opacity = '0';
-                if (activeExpanded) {
-                    activeExpanded.sourceEl = currentSourceEl;
-                    activeExpanded.aspect = currentAspect;
-                }
+                if (activeExpanded) { activeExpanded.sourceEl = currentSourceEl; activeExpanded.aspect = currentAspect; }
                 showUI();
             };
 
@@ -1131,23 +1150,17 @@
                 extNextBtn.addEventListener('click', (e) => { e.stopPropagation(); flashTapFeedback(e.currentTarget); navigateGallery(1); });
 
                 let touchStartX = 0, touchStartY = 0;
-                clone.addEventListener('touchstart', (e) => {
-                    touchStartX = e.changedTouches[0].clientX;
-                    touchStartY = e.changedTouches[0].clientY;
-                }, { passive: true });
+                clone.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; touchStartY = e.changedTouches[0].clientY; }, { passive: true });
                 clone.addEventListener('touchend', (e) => {
                     const dx = e.changedTouches[0].clientX - touchStartX;
                     const dy = e.changedTouches[0].clientY - touchStartY;
-                    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                        swipeHintEl?.remove();
-                        navigateGallery(dx < 0 ? 1 : -1);
-                    }
+                    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { swipeHintEl?.remove(); navigateGallery(dx < 0 ? 1 : -1); }
                 }, { passive: true });
             }
 
             activeExpanded = {
                 sourceEl: currentSourceEl, clone, hideSource, sync,
-                repositionNav: positionExternalNav,
+                repositionNav: syncInfoLayout,
                 navigate: hasGallery ? navigateGallery : null,
                 onCollapse,
                 getState: () => ({ elapsed: vid ? vid.currentTime : 0, paused }),
@@ -1155,7 +1168,7 @@
                     clearTimeout(hideTimer); clearTimeout(navDelayTimer); clearTimeout(hintTimer);
                     cancelAnimationFrame(animId);
                     vid?.pause();
-                    extPrevBtn?.remove(); extNextBtn?.remove();
+                    extPrevBtn?.remove(); extNextBtn?.remove(); extInfoEl?.remove();
                 }
             };
             clone.querySelector('.expanded-close-btn').addEventListener('click', (e) => { e.stopPropagation(); collapseFullscreen(); });
@@ -1181,27 +1194,12 @@
             }, 460);
         }
 
-        backdrop.addEventListener('click', collapseFullscreen);
-        document.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyE') {
-                e.preventDefault();
-                editorModal.classList.contains('hidden') ? openContentEditor() : closeContentEditor();
-                return;
-            }
-            if (!activeExpanded) return;
-            if (e.key === 'Escape') collapseFullscreen();
-            else if (e.key === 'ArrowLeft' && activeExpanded.navigate) { e.preventDefault(); activeExpanded.navigate(-1); }
-            else if (e.key === 'ArrowRight' && activeExpanded.navigate) { e.preventDefault(); activeExpanded.navigate(1); }
-        });
-        window.addEventListener('resize', () => {
-            if (!activeExpanded) return;
-            const r = getFullscreenRect(activeExpanded.aspect);
-            Object.assign(activeExpanded.clone.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
-            activeExpanded.repositionNav?.(r);
-        });
+        /* HERO SHOWREEL INIT */
+        const heroVid = $('heroShowreelVideo');
+        const revealHeroVideo = () => heroVid.classList.replace('opacity-0', 'opacity-60');
+        heroVid.readyState >= 2 ? revealHeroVideo() : heroVid.addEventListener('loadeddata', revealHeroVideo, { once: true });
 
-        const heroVid = document.getElementById('heroShowreelVideo');
-        document.getElementById('openShowreelBtn').addEventListener('click', (e) => {
+        $('openShowreelBtn').addEventListener('click', (e) => {
             expandMediaToFullscreen({
                 sourceEl: e.currentTarget, hideSource: false,
                 item: { title: 'Smooth.Motion — Showreel 2026', tag: 'Showreel', tools: ['After Effects', 'Cinema 4D', 'Premiere Pro', 'Sound Design'], videoUrl: heroVid.src, description: 'A curated montage of commercial motion design, kinetic typography, 2D/3D product animations, and brand reveals produced for international digital campaigns.' },
@@ -1211,7 +1209,7 @@
             });
         });
 
-        /* 4. НАВІГАЦІЯ ТА СКРОЛ-ТАЙМЛАЙН */
+        /* 4. NAVIGATION, SCROLL TIMELINE & GLOBAL DELEGATION */
         let scrollAnimId = null;
         function smoothScrollTo(el, duration = 650) {
             if (!el) return;
@@ -1227,29 +1225,34 @@
         }
         ['wheel', 'touchstart'].forEach((evt) => addEventListener(evt, () => cancelAnimationFrame(scrollAnimId), { passive: true }));
 
-        document.querySelectorAll('[data-target]').forEach((b) => b.addEventListener('click', () => smoothScrollTo(document.getElementById(b.dataset.target))));
-        document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-            const target = document.querySelector(a.getAttribute('href'));
-            if (target) { e.preventDefault(); smoothScrollTo(target); }
-        }));
+        document.addEventListener('click', (e) => {
+            const prevBtn = e.target.closest('[data-prev]');
+            if (prevBtn) { flashTapFeedback(prevBtn); return carousels[prevBtn.dataset.prev]?.prev(); }
+            const nextBtn = e.target.closest('[data-next]');
+            if (nextBtn) { flashTapFeedback(nextBtn); return carousels[nextBtn.dataset.next]?.next(); }
+            const targetBtn = e.target.closest('[data-target]');
+            if (targetBtn) return smoothScrollTo($(targetBtn.dataset.target));
+            const anchor = e.target.closest('a[href^="#"]');
+            if (anchor) {
+                const target = document.querySelector(anchor.getAttribute('href'));
+                if (target) { e.preventDefault(); smoothScrollTo(target); }
+            }
+        });
 
         function updateScrollUI() {
             const vh = innerHeight;
-            const contentTop = document.getElementById('content').getBoundingClientRect().top + scrollY - vh * 0.45;
-            const aboutTop = document.getElementById('about').getBoundingClientRect().top + scrollY - vh * 0.45;
+            const contentTop = $('content').getBoundingClientRect().top + scrollY - vh * 0.45;
+            const aboutTop = $('about').getBoundingClientRect().top + scrollY - vh * 0.45;
             const activeNav = scrollY >= aboutTop ? 'about' : (scrollY >= contentTop ? 'content' : 'home');
             document.querySelectorAll('.nav-link').forEach((l) => l.classList.toggle('nav-link-gradient-active', l.dataset.nav === activeNav));
 
-            const mobHeader = document.getElementById('mobileTimelineHeader');
+            const mobHeader = $('mobileTimelineHeader');
             const inContent = scrollY >= contentTop && scrollY < aboutTop;
             mobHeader.classList.toggle('opacity-100', inContent); mobHeader.classList.toggle('pointer-events-auto', inContent); mobHeader.classList.toggle('translate-y-0', inContent);
             mobHeader.classList.toggle('opacity-0', !inContent); mobHeader.classList.toggle('pointer-events-none', !inContent); mobHeader.classList.toggle('-translate-y-2', !inContent);
 
             const sections = [...document.querySelectorAll('.category-section')];
-            const sectionCenters = sections.map((sec) => {
-                const r = sec.getBoundingClientRect();
-                return r.top + scrollY + Math.min(r.height, vh) * 0.5;
-            });
+            const sectionCenters = sections.map((sec) => { const r = sec.getBoundingClientRect(); return r.top + scrollY + Math.min(r.height, vh) * 0.5; });
             const viewportCenterY = scrollY + vh * 0.5;
 
             let activeCat = 0, minDist = Infinity;
@@ -1282,7 +1285,7 @@
             mItems.forEach((item, i) => {
                 const act = i === activeCat, passed = i <= progressSteps + 0.05;
                 item.querySelector('.mobile-timeline-label').className = `mobile-timeline-label font-display text-[8px] sm:text-[10px] truncate max-w-[95%] leading-none transition-colors ${act ? 'font-extrabold text-white' : (passed ? 'font-bold text-zinc-300' : 'font-bold text-zinc-400 group-hover:text-zinc-200')}`;
-                item.querySelector('.mobile-timeline-dot').className = `mobile-timeline-dot rounded-full transition-all duration-300 ${act ? 'w-3 h-3 bg-violet-500 ring-4 ring-violet-500/30' : (passed ? 'w-2.5 h-2.5 bg-violet-400' : 'w-2.5 h-2.5 bg-zinc-700 group-hover:bg-zinc-400')}`;
+                item.querySelector('.mobile-timeline-dot').className = `mobile-timeline-dot absolute bottom-[8px] translate-y-1/2 rounded-full transition-all duration-300 ${act ? 'w-2.5 h-2.5 bg-violet-500 ring-2 ring-violet-500/35' : (passed ? 'w-2 h-2 bg-violet-400' : 'w-2 h-2 bg-zinc-700 group-hover:bg-zinc-400')}`;
             });
 
             const calcProgressPx = (items, containerEl, dotSelector, axis) => {
@@ -1299,46 +1302,12 @@
                 return Math.max(0, centers[base] + (centers[next] - centers[base]) * (progressSteps - base));
             };
 
-            document.getElementById('timelineProgressLine').style.height = `${calcProgressPx(dItems, timelineContainer, '.timeline-dot', 'y')}px`;
-            document.getElementById('mobileTimelineProgress').style.width = `${calcProgressPx(mItems, document.getElementById('mobileTimelineContainer'), '.mobile-timeline-dot', 'x')}px`;
+            $('timelineProgressLine').style.height = `${calcProgressPx(dItems, timelineContainer, '.timeline-dot', 'y')}px`;
+            $('mobileTimelineProgress').style.width = `${calcProgressPx(mItems, $('mobileTimelineContainer'), '.mobile-timeline-dot', 'x')}px`;
         }
-        addEventListener('scroll', updateScrollUI, { passive: true });
-        addEventListener('resize', updateScrollUI, { passive: true });
-        updateScrollUI();
 
-        /* 5. HERO CANVAS PARTICLES */
-        const bgCanvas = document.getElementById('showreelBgCanvas'), bgCtx = bgCanvas.getContext('2d');
-        const resizeCanvas = () => { bgCanvas.width = innerWidth; bgCanvas.height = innerHeight; };
-        addEventListener('resize', resizeCanvas); resizeCanvas();
-
-        const particles = Array.from({ length: 28 }, (_, i) => ({
-            x: Math.random() * bgCanvas.width, y: Math.random() * bgCanvas.height, r: Math.random() * 140 + 40,
-            vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 1.4, hue: i % 2 ? 312 : 268
-        }));
-
-        (function drawHero(t) {
-            const { width: w, height: h } = bgCanvas;
-            bgCtx.clearRect(0, 0, w, h); bgCtx.fillStyle = 'rgba(7, 7, 12, 0.51)'; bgCtx.fillRect(0, 0, w, h);
-            particles.forEach((p, idx) => {
-                p.x = (p.x + p.vx + w + p.r * 2) % (w + p.r * 2) - p.r;
-                p.y = (p.y + p.vy + h + p.r * 2) % (h + p.r * 2) - p.r;
-                const g = bgCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-                g.addColorStop(0, `hsla(${p.hue + Math.sin(t * 0.001 + idx) * 18}, 85%, 58%, 0.35)`); g.addColorStop(1, 'transparent');
-                bgCtx.fillStyle = g; bgCtx.beginPath(); bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2); bgCtx.fill();
-            });
-            bgCtx.save(); bgCtx.translate(w / 2, h / 2);
-            for (let r = 1; r <= 4; r++) {
-                bgCtx.save(); bgCtx.rotate(t * 0.0003 * (r % 2 ? -1 : 1) * r);
-                bgCtx.strokeStyle = r % 2 ? 'rgba(217,70,239,.28)' : 'rgba(139,92,246,.34)';
-                bgCtx.lineWidth = 2; bgCtx.setLineDash([45 * r, 25 * r]);
-                bgCtx.beginPath(); bgCtx.arc(0, 0, 110 * r, 0, Math.PI * 2); bgCtx.stroke(); bgCtx.restore();
-            }
-            bgCtx.restore();
-            requestAnimationFrame(drawHero);
-        })(0);
-
-        /* 6. BANNERS MASONRY GRID */
-        const grid = document.getElementById('bannersMasonryGrid'), viewport = document.getElementById('bannersViewport');
+        /* 5. BANNERS MASONRY GRID */
+        const grid = $('bannersMasonryGrid'), viewport = $('bannersViewport');
         let visibleRows = 1, isExpanded = false;
         const bannerTiles = [];
 
@@ -1346,7 +1315,7 @@
             const tile = document.createElement('div');
             tile.className = 'banner-tile rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121218] p-4 sm:p-5 cursor-pointer select-none';
             tile.dataset.format = b.format; tile.style.background = cardGradient(b.colors);
-            tile.innerHTML = `<img src="${b.imageUrl}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover">`;
+            tile.innerHTML = `<img src="${b.imageUrl}" alt="${escAttr(b.title)}" class="absolute inset-0 w-full h-full object-cover">`;
             bannerTiles.push(tile);
             tile.addEventListener('click', () => {
                 const galleryItems = staticBannersData.map((entry, entryIdx) => ({ ...entry, aspect: entry.format, sourceEl: bannerTiles[entryIdx] }));
@@ -1360,7 +1329,7 @@
             const rowH = parseFloat(styles.gridAutoRows) || 10, gap = parseFloat(styles.rowGap) || 18;
             const cols = styles.gridTemplateColumns.split(' ').length || 4;
 
-            grid.querySelectorAll('.banner-tile').forEach((t) => {
+            bannerTiles.forEach((t) => {
                 const w = t.getBoundingClientRect().width;
                 if (w > 0) t.style.gridRowEnd = `span ${Math.max(8, Math.ceil((w / parseRatio(t.dataset.format) + gap) / (rowH + gap)))}`;
             });
@@ -1368,28 +1337,26 @@
             const totalRows = Math.ceil(staticBannersData.length / cols), fullH = grid.scrollHeight + 12;
             isExpanded = visibleRows >= totalRows;
             viewport.style.maxHeight = isExpanded ? `${fullH + 16}px` : `${Math.round((fullH / Math.max(1, totalRows)) * (visibleRows + 0.35))}px`;
-            document.getElementById('bannersFadeOverlay').classList.toggle('opacity-0', isExpanded);
-            const wrap = document.getElementById('bannersActionWrapper');
+            viewport.classList.toggle('is-expanded', isExpanded);
+
+            const wrap = $('bannersActionWrapper');
             wrap.classList.toggle('-mt-12', !isExpanded); wrap.classList.toggle('sm:-mt-14', !isExpanded);
             wrap.classList.toggle('mt-7', isExpanded); wrap.classList.toggle('sm:mt-9', isExpanded);
-            document.getElementById('loadMoreBannersLabel').textContent = isExpanded ? 'Show Less' : 'Show More';
-            document.getElementById('loadMoreBannersIcon').classList.toggle('rotate-180', isExpanded);
+            $('loadMoreBannersLabel').textContent = isExpanded ? 'Show Less' : 'Show More';
+            $('loadMoreBannersIcon').classList.toggle('rotate-180', isExpanded);
+            $('loadMoreBannersBtn').setAttribute('aria-expanded', String(isExpanded));
         }
 
-        document.getElementById('loadMoreBannersBtn').addEventListener('click', () => {
+        $('loadMoreBannersBtn').addEventListener('click', () => {
             if (isExpanded) { visibleRows = 1; layoutBanners(); smoothScrollTo(bannersSectionEl, 550); }
             else { visibleRows += 2; layoutBanners(); }
             setTimeout(updateScrollUI, 380);
         });
-        layoutBanners(); addEventListener('resize', layoutBanners);
 
-        /* 7. COPY EMAIL */
-        document.getElementById('copyEmailBtn').addEventListener('click', () => {
-            const email = document.getElementById('emailText').textContent.trim(), badge = document.getElementById('copyBadge');
-            navigator.clipboard?.writeText(email).catch(() => {
-                const inp = Object.assign(document.createElement('input'), { value: email });
-                document.body.appendChild(inp); inp.select(); document.execCommand('copy'); inp.remove();
-            });
+        /* 6. COPY EMAIL */
+        $('copyEmailBtn').addEventListener('click', () => {
+            copyText($('emailText').textContent.trim());
+            const badge = $('copyBadge');
             badge.textContent = 'Copied ✓';
             badge.classList.replace('bg-white/10', 'bg-emerald-500/20'); badge.classList.replace('text-zinc-300', 'text-emerald-300');
             setTimeout(() => {
@@ -1398,12 +1365,10 @@
             }, 2200);
         });
 
-        /* 8. ВІЗУАЛЬНИЙ РЕДАКТОР (?contentedit / Ctrl+Alt+Shift+E) */
-        const editorModal = document.getElementById('contentEditorModal');
-        const editorCategoriesList = document.getElementById('editorCategoriesList');
-        const editorStatusToast = document.getElementById('editorStatusToast');
-        const editorTagsPool = document.getElementById('editorTagsPool');
-        const editorSoftTagsPool = document.getElementById('editorSoftTagsPool');
+        /* 7. VISUAL CONTENT EDITOR (?contentedit / Ctrl+Alt+Shift+E) */
+        const editorModal = $('contentEditorModal');
+        const editorCategoriesList = $('editorCategoriesList');
+        const editorStatusToast = $('editorStatusToast');
         let editorDraft = [];
 
         const showEditorToast = (msg) => {
@@ -1411,238 +1376,166 @@
             editorStatusToast.classList.remove('hidden');
             setTimeout(() => editorStatusToast.classList.add('hidden'), 3000);
         };
-
-        const autoResizeTextarea = (el) => {
-            if (!el) return;
-            el.style.height = 'auto';
-            el.style.height = `${Math.max(54, el.scrollHeight + 2)}px`;
-        };
+        const autoResizeTextarea = (el) => { if (el) { el.style.height = 'auto'; el.style.height = `${Math.max(54, el.scrollHeight + 2)}px`; } };
+        const syncEditorToLive = () => { portfolioCategories = structuredClone(editorDraft); renderPortfolioCarousels(); };
 
         const buildCleanProjectsExport = () => JSON.stringify({
             tags: globalTags,
             softTags: globalSoftTags,
             categories: editorDraft.map(({ id, name, aspect, items }) => ({
-                id,
-                name,
-                aspect,
+                id, name, aspect,
                 items: items.map(({ title, tag, tools, duration, colors, video, preview, description }) => ({
-                    title: title || '',
-                    tag: tag || '',
-                    tools: Array.isArray(tools) ? tools : [],
-                    duration: duration || '00:15',
-                    colors: colors || ['#7c3aed', '#d946ef', '#121218'],
-                    video: video || '',
-                    preview: preview || '',
-                    description: description || ''
+                    title: title || '', tag: tag || '', tools: Array.isArray(tools) ? tools : [],
+                    duration: duration || '00:15', colors: colors || ['#7c3aed', '#d946ef', '#121218'],
+                    video: video || '', preview: preview || '', description: description || ''
                 }))
             }))
         }, null, 2);
 
         function renderTagDictionaries() {
-            editorTagsPool.innerHTML = globalTags.map((t, idx) => `
+            $('editorTagsPool').innerHTML = globalTags.map((t, idx) => `
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/35 text-xs font-bold text-violet-200">
-                    <span>${t}</span>
-                    <button type="button" data-del-tag="${idx}" class="text-violet-300/70 hover:text-rose-300 cursor-pointer" title="Видалити тег">✕</button>
+                    <span>${t}</span><button type="button" data-del-tag="${idx}" class="text-violet-300/70 hover:text-rose-300 cursor-pointer" title="Видалити тег">✕</button>
                 </span>`).join('');
 
-            editorSoftTagsPool.innerHTML = globalSoftTags.map((t, idx) => `
+            $('editorSoftTagsPool').innerHTML = globalSoftTags.map((t, idx) => `
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/35 text-xs font-bold text-fuchsia-200">
-                    <span>${t}</span>
-                    <button type="button" data-del-soft="${idx}" class="text-fuchsia-300/70 hover:text-rose-300 cursor-pointer" title="Видалити софт-тег">✕</button>
+                    <span>${t}</span><button type="button" data-del-soft="${idx}" class="text-fuchsia-300/70 hover:text-rose-300 cursor-pointer" title="Видалити софт-тег">✕</button>
                 </span>`).join('');
-
-            editorTagsPool.querySelectorAll('[data-del-tag]').forEach((btn) => btn.addEventListener('click', () => {
-                if (globalTags.length <= 1) return showEditorToast('Має залишитись хоча б 1 тег');
-                globalTags.splice(Number(btn.dataset.delTag), 1);
-                renderTagDictionaries();
-                renderContentEditor();
-            }));
-
-            editorSoftTagsPool.querySelectorAll('[data-del-soft]').forEach((btn) => btn.addEventListener('click', () => {
-                globalSoftTags.splice(Number(btn.dataset.delSoft), 1);
-                renderTagDictionaries();
-                renderContentEditor();
-            }));
         }
-
-        document.getElementById('addTagBtn').addEventListener('click', () => {
-            const inp = document.getElementById('newTagInput');
-            const val = inp.value.trim();
-            if (!val) return;
-            if (!globalTags.includes(val)) globalTags.push(val);
-            inp.value = '';
-            renderTagDictionaries();
-            renderContentEditor();
-        });
-
-        document.getElementById('addSoftTagBtn').addEventListener('click', () => {
-            const inp = document.getElementById('newSoftTagInput');
-            const val = inp.value.trim();
-            if (!val) return;
-            if (!globalSoftTags.includes(val)) globalSoftTags.push(val);
-            inp.value = '';
-            renderTagDictionaries();
-            renderContentEditor();
-        });
 
         function renderContentEditor() {
             renderTagDictionaries();
-            editorCategoriesList.innerHTML = '';
-
-            editorDraft.forEach((cat, cIdx) => {
-                const section = document.createElement('div');
-                section.className = 'p-5 sm:p-6 rounded-3xl bg-[#11111a] border border-white/10';
-                section.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-white/10">
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Категорія #${cIdx + 1} (${cat.aspect})</span>
-                            <h3 class="font-display text-base sm:text-lg font-black text-white">${cat.name}</h3>
-                        </div>
-                        <button type="button" data-add-item="${cIdx}" class="px-3.5 py-2 rounded-xl bg-violet-600/20 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати відео</button>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" data-cat-items="${cIdx}"></div>`;
-
-                const gridEl = section.querySelector(`[data-cat-items="${cIdx}"]`);
-                cat.items.forEach((item, iIdx) => {
+            editorCategoriesList.innerHTML = editorDraft.map((cat, cIdx) => {
+                const cardsHtml = cat.items.map((item, iIdx) => {
                     const tagOptions = [...new Set([...globalTags, item.tag].filter(Boolean))]
-                        .map((t) => `<option value="${t.replace(/"/g, '&quot;')}" ${t === item.tag ? 'selected' : ''} class="bg-[#12121b] text-white">${t}</option>`)
-                        .join('');
-
+                        .map((t) => `<option value="${escAttr(t)}" ${t === item.tag ? 'selected' : ''} class="bg-[#12121b] text-white">${t}</option>`).join('');
                     const selectedTools = Array.isArray(item.tools) ? item.tools : [];
-                    const availableSoft = globalSoftTags.filter((st) => !selectedTools.includes(st));
-
                     const selectedChips = selectedTools.map((st) => `
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/20 border border-violet-500/40 text-[11px] font-bold text-violet-200">
-                            <span>${st}</span>
-                            <button type="button" data-remove-tool="${cIdx}:${iIdx}:${st.replace(/"/g, '&quot;')}" class="hover:text-rose-300 cursor-pointer">✕</button>
+                            <span>${st}</span><button type="button" data-remove-tool="${cIdx}:${iIdx}:${escAttr(st)}" class="hover:text-rose-300 cursor-pointer">✕</button>
                         </span>`).join('');
-
                     const softDropdownOptions = `<option value="" class="bg-[#12121b] text-zinc-400">+ Обрати софт-тег...</option>` +
-                        availableSoft.map((st) => `<option value="${st.replace(/"/g, '&quot;')}" class="bg-[#12121b] text-white">${st}</option>`).join('');
-
+                        globalSoftTags.filter((st) => !selectedTools.includes(st)).map((st) => `<option value="${escAttr(st)}" class="bg-[#12121b] text-white">${st}</option>`).join('');
                     const autoPreviewHint = item.video ? `preview/${item.video.split('/').pop().replace(/\.[^/.]+$/, '')}.jpg` : 'preview/file.jpg';
 
-                    const cardEl = document.createElement('div');
-                    cardEl.className = 'p-4 rounded-2xl bg-[#0a0a11] border border-white/10 flex flex-col gap-3';
-                    cardEl.innerHTML = `
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-display text-[11px] font-bold text-zinc-400">#${String(iIdx + 1).padStart(2, '0')}</span>
-                            <div class="flex items-center gap-1.5">
-                                <button type="button" data-move="${cIdx}:${iIdx}:-1" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-zinc-300 cursor-pointer" title="Вгору">↑</button>
-                                <button type="button" data-move="${cIdx}:${iIdx}:1" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-zinc-300 cursor-pointer" title="Вниз">↓</button>
-                                <button type="button" data-del="${cIdx}:${iIdx}" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/30 text-xs text-rose-300 cursor-pointer" title="Видалити">✕</button>
+                    return `
+                        <div class="p-5 sm:p-6 rounded-2xl bg-[#141420] border border-white/15 shadow-xl shadow-black/50 flex flex-col gap-4 hover:border-violet-500/40 transition-colors">
+                            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                                <span data-card-badge="${cIdx}:${iIdx}" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/30 font-display text-[11px] font-bold text-violet-200 truncate">#${String(iIdx + 1).padStart(2, '0')} • ${item.title || 'Без назви'}</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button type="button" data-move="${cIdx}:${iIdx}:-1" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-zinc-300 cursor-pointer" title="Вгору">↑</button>
+                                    <button type="button" data-move="${cIdx}:${iIdx}:1" class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 text-xs text-zinc-300 cursor-pointer" title="Вниз">↓</button>
+                                    <button type="button" data-del="${cIdx}:${iIdx}" class="w-7 h-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/30 text-xs text-rose-300 cursor-pointer" title="Видалити">✕</button>
+                                </div>
                             </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Назва відео<input type="text" data-field="${cIdx}:${iIdx}:title" value="${escAttr(item.title)}" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none"></label>
+                                <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Тег (зі списку)<select data-field="${cIdx}:${iIdx}:tag" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none cursor-pointer">${tagOptions}</select></label>
+                            </div>
+                            <div class="flex flex-col gap-1.5 text-[11px] text-zinc-400">
+                                <span>Софт-теги</span>
+                                <div class="flex flex-wrap gap-1.5">${selectedChips || '<span class="text-[11px] text-zinc-500">Не обрано</span>'}</div>
+                                <select data-add-tool="${cIdx}:${iIdx}" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none cursor-pointer">${softDropdownOptions}</select>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Відео на R2 або URL<input type="text" data-field="${cIdx}:${iIdx}:video" value="${escAttr(item.video)}" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none"></label>
+                                <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Прев'ю в preview/ (опційно)<input type="text" data-field="${cIdx}:${iIdx}:preview" placeholder="Авто: ${autoPreviewHint}" value="${escAttr(item.preview)}" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none"></label>
+                            </div>
+                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Опис проєкту<textarea rows="2" data-field="${cIdx}:${iIdx}:description" class="px-3 py-2 rounded-xl bg-black/30 border border-white/10 text-xs text-white leading-relaxed focus:border-violet-500 focus:outline-none overflow-hidden resize-none">${item.description || ''}</textarea></label>
+                        </div>`;
+                }).join('');
+
+                return `
+                    <div class="p-5 sm:p-6 rounded-3xl bg-[#11111a] border border-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
+                            <div><span class="text-[11px] font-bold uppercase tracking-wider text-violet-400">Категорія #${cIdx + 1} (${cat.aspect})</span><h3 class="font-display text-base sm:text-lg font-black text-white">${cat.name}</h3></div>
+                            <button type="button" data-add-item="${cIdx}" class="px-3.5 py-2 rounded-xl bg-violet-600/20 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати відео</button>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Назва відео
-                                <input type="text" data-field="${cIdx}:${iIdx}:title" value="${(item.title || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
-                            </label>
-                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Тег (зі списку)
-                                <select data-field="${cIdx}:${iIdx}:tag" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none cursor-pointer">${tagOptions}</select>
-                            </label>
-                        </div>
-                        <div class="flex flex-col gap-1.5 text-[11px] text-zinc-400">
-                            <span>Софт-теги</span>
-                            <div class="flex flex-wrap gap-1.5">${selectedChips || '<span class="text-[11px] text-zinc-500">Не обрано</span>'}</div>
-                            <select data-add-tool="${cIdx}:${iIdx}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none cursor-pointer">${softDropdownOptions}</select>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Відео на R2 або URL
-                                <input type="text" data-field="${cIdx}:${iIdx}:video" value="${(item.video || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none">
-                            </label>
-                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Прев'ю в preview/ (опційно)
-                                <input type="text" data-field="${cIdx}:${iIdx}:preview" placeholder="Авто: ${autoPreviewHint}" value="${(item.preview || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none">
-                            </label>
-                        </div>
-                        <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Опис проєкту
-                            <textarea rows="2" data-field="${cIdx}:${iIdx}:description" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white leading-relaxed focus:border-violet-500 focus:outline-none overflow-hidden resize-none">${item.description || ''}</textarea>
-                        </label>`;
-                    gridEl.appendChild(cardEl);
-                });
-                editorCategoriesList.appendChild(section);
-            });
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 items-start">${cardsHtml}</div>
+                    </div>`;
+            }).join('');
 
-            editorCategoriesList.querySelectorAll('textarea[data-field]').forEach((ta) => autoResizeTextarea(ta));
-
-            editorCategoriesList.querySelectorAll('[data-field]').forEach((input) => {
-                const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
-                input.addEventListener(eventName, (e) => {
-                    const [cIdx, iIdx, key] = e.target.dataset.field.split(':');
-                    editorDraft[cIdx].items[iIdx][key] = e.target.value;
-                    if (e.target.tagName === 'TEXTAREA') autoResizeTextarea(e.target);
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                });
-            });
-
-            editorCategoriesList.querySelectorAll('[data-add-tool]').forEach((sel) => {
-                sel.addEventListener('change', (e) => {
-                    const val = e.target.value;
-                    if (!val) return;
-                    const [cIdx, iIdx] = e.target.dataset.addTool.split(':').map(Number);
-                    const tools = editorDraft[cIdx].items[iIdx].tools || [];
-                    if (!tools.includes(val)) tools.push(val);
-                    editorDraft[cIdx].items[iIdx].tools = tools;
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                    renderContentEditor();
-                });
-            });
-
-            editorCategoriesList.querySelectorAll('[data-remove-tool]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const [cIdx, iIdx, ...toolParts] = btn.dataset.removeTool.split(':');
-                    const toolName = toolParts.join(':');
-                    editorDraft[cIdx].items[iIdx].tools = (editorDraft[cIdx].items[iIdx].tools || []).filter((t) => t !== toolName);
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                    renderContentEditor();
-                });
-            });
-
-            editorCategoriesList.querySelectorAll('[data-add-item]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const cIdx = Number(btn.dataset.addItem);
-                    editorDraft[cIdx].items.push({
-                        title: 'New Motion Project',
-                        tag: globalTags[0] || 'Advertising',
-                        tools: ['After Effects', 'Sound Design'],
-                        duration: '00:15',
-                        colors: ['#7c3aed', '#d946ef', '#121218'],
-                        video: '',
-                        preview: '',
-                        description: 'Project description...'
-                    });
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                    renderContentEditor();
-                });
-            });
-
-            editorCategoriesList.querySelectorAll('[data-del]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const [cIdx, iIdx] = btn.dataset.del.split(':').map(Number);
-                    if (editorDraft[cIdx].items.length <= 1) return showEditorToast('У категорії має залишитись хоча б 1 відео');
-                    editorDraft[cIdx].items.splice(iIdx, 1);
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                    renderContentEditor();
-                });
-            });
-
-            editorCategoriesList.querySelectorAll('[data-move]').forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const [cIdx, iIdx, dir] = btn.dataset.move.split(':').map(Number);
-                    const arr = editorDraft[cIdx].items;
-                    const targetIdx = iIdx + dir;
-                    if (targetIdx < 0 || targetIdx >= arr.length) return;
-                    [arr[iIdx], arr[targetIdx]] = [arr[targetIdx], arr[iIdx]];
-                    portfolioCategories = structuredClone(editorDraft);
-                    renderPortfolioCarousels();
-                    renderContentEditor();
-                });
-            });
+            editorCategoriesList.querySelectorAll('textarea[data-field]').forEach(autoResizeTextarea);
         }
+
+        /* EDITOR EVENT DELEGATION */
+        editorModal.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn) return;
+
+            if (btn.id === 'addTagBtn' || btn.id === 'addSoftTagBtn') {
+                const isTag = btn.id === 'addTagBtn';
+                const inp = $(isTag ? 'newTagInput' : 'newSoftTagInput');
+                const pool = isTag ? globalTags : globalSoftTags;
+                const val = inp.value.trim();
+                if (!val) return;
+                if (!pool.includes(val)) pool.push(val);
+                inp.value = '';
+                return renderContentEditor();
+            }
+            if (btn.dataset.delTag !== undefined) {
+                if (globalTags.length <= 1) return showEditorToast('Має залишитись хоча б 1 тег');
+                globalTags.splice(Number(btn.dataset.delTag), 1);
+                return renderContentEditor();
+            }
+            if (btn.dataset.delSoft !== undefined) {
+                globalSoftTags.splice(Number(btn.dataset.delSoft), 1);
+                return renderContentEditor();
+            }
+            if (btn.dataset.removeTool !== undefined) {
+                const [cIdx, iIdx, ...toolParts] = btn.dataset.removeTool.split(':');
+                const toolName = toolParts.join(':');
+                editorDraft[cIdx].items[iIdx].tools = (editorDraft[cIdx].items[iIdx].tools || []).filter((t) => t !== toolName);
+                syncEditorToLive();
+                return renderContentEditor();
+            }
+            if (btn.dataset.addItem !== undefined) {
+                editorDraft[Number(btn.dataset.addItem)].items.push({
+                    title: 'New Motion Project', tag: globalTags[0] || 'Advertising', tools: ['After Effects', 'Sound Design'],
+                    duration: '00:15', colors: ['#7c3aed', '#d946ef', '#121218'], video: '', preview: '', description: 'Project description...'
+                });
+                syncEditorToLive();
+                return renderContentEditor();
+            }
+            if (btn.dataset.del !== undefined) {
+                const [cIdx, iIdx] = btn.dataset.del.split(':').map(Number);
+                if (editorDraft[cIdx].items.length <= 1) return showEditorToast('У категорії має залишитись хоча б 1 відео');
+                editorDraft[cIdx].items.splice(iIdx, 1);
+                syncEditorToLive();
+                return renderContentEditor();
+            }
+            if (btn.dataset.move !== undefined) {
+                const [cIdx, iIdx, dir] = btn.dataset.move.split(':').map(Number);
+                const arr = editorDraft[cIdx].items, targetIdx = iIdx + dir;
+                if (targetIdx < 0 || targetIdx >= arr.length) return;
+                [arr[iIdx], arr[targetIdx]] = [arr[targetIdx], arr[iIdx]];
+                syncEditorToLive();
+                return renderContentEditor();
+            }
+        });
+
+        const handleEditorFieldUpdate = (target) => {
+            if (target.dataset.field) {
+                const [cIdx, iIdx, key] = target.dataset.field.split(':');
+                editorDraft[cIdx].items[iIdx][key] = target.value;
+                if (key === 'title') {
+                    const badgeEl = editorCategoriesList.querySelector(`[data-card-badge="${cIdx}:${iIdx}"]`);
+                    if (badgeEl) badgeEl.textContent = `#${String(Number(iIdx) + 1).padStart(2, '0')} • ${target.value || 'Без назви'}`;
+                }
+                if (target.tagName === 'TEXTAREA') autoResizeTextarea(target);
+                syncEditorToLive();
+            } else if (target.dataset.addTool && target.value) {
+                const [cIdx, iIdx] = target.dataset.addTool.split(':').map(Number);
+                const tools = editorDraft[cIdx].items[iIdx].tools || [];
+                if (!tools.includes(target.value)) tools.push(target.value);
+                editorDraft[cIdx].items[iIdx].tools = tools;
+                syncEditorToLive();
+                renderContentEditor();
+            }
+        };
+        editorCategoriesList.addEventListener('input', (e) => { if (e.target.tagName !== 'SELECT') handleEditorFieldUpdate(e.target); });
+        editorCategoriesList.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') handleEditorFieldUpdate(e.target); });
 
         function openContentEditor() {
             editorDraft = structuredClone(portfolioCategories);
@@ -1650,38 +1543,54 @@
             editorModal.classList.remove('hidden');
             setScrollLock(true);
         }
-
         function closeContentEditor() {
             editorModal.classList.add('hidden');
             setScrollLock(false);
         }
 
-        document.getElementById('editorCloseBtn').addEventListener('click', closeContentEditor);
-        document.getElementById('editorCopyJsonBtn').addEventListener('click', () => {
-            const json = buildCleanProjectsExport();
-            navigator.clipboard?.writeText(json).catch(() => {
-                const ta = Object.assign(document.createElement('textarea'), { value: json });
-                document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
-            });
+        $('editorCloseBtn').addEventListener('click', closeContentEditor);
+        $('editorCopyJsonBtn').addEventListener('click', () => {
+            copyText(buildCleanProjectsExport());
             showEditorToast('JSON скопійовано в буфер обміну ✓ Тепер вставте його у projects.json на GitHub.');
         });
-
-        document.getElementById('editorDownloadJsonBtn').addEventListener('click', () => {
-            const blob = new Blob([buildCleanProjectsExport()], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
+        $('editorDownloadJsonBtn').addEventListener('click', () => {
+            const url = URL.createObjectURL(new Blob([buildCleanProjectsExport()], { type: 'application/json;charset=utf-8' }));
             const a = Object.assign(document.createElement('a'), { href: url, download: 'projects.json' });
             document.body.appendChild(a); a.click(); a.remove();
             URL.revokeObjectURL(url);
             showEditorToast('Файл projects.json завантажено ✓ Завантажте його в корінь репозиторію.');
         });
 
-        /* ІНІЦІАЛІЗАЦІЯ ДОДАТКУ */
+        /* GLOBAL MODAL, RESIZE & KEYBOARD LISTENERS */
+        backdrop.addEventListener('click', collapseFullscreen);
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.altKey && e.shiftKey && e.code === 'KeyE') {
+                e.preventDefault();
+                return editorModal.classList.contains('hidden') ? openContentEditor() : closeContentEditor();
+            }
+            if (!activeExpanded) return;
+            if (e.key === 'Escape') collapseFullscreen();
+            else if (e.key === 'ArrowLeft' && activeExpanded.navigate) { e.preventDefault(); activeExpanded.navigate(-1); }
+            else if (e.key === 'ArrowRight' && activeExpanded.navigate) { e.preventDefault(); activeExpanded.navigate(1); }
+        });
+
+        addEventListener('scroll', updateScrollUI, { passive: true });
+        addEventListener('resize', () => {
+            layoutBanners();
+            updateScrollUI();
+            if (!activeExpanded) return;
+            const r = getFullscreenRect(activeExpanded.aspect);
+            Object.assign(activeExpanded.clone.style, { top: `${r.top}px`, left: `${r.left}px`, width: `${r.width}px`, height: `${r.height}px` });
+            activeExpanded.repositionNav?.(r);
+        }, { passive: true });
+
+        /* BOOTSTRAP */
         (async function bootstrapPortfolio() {
             await loadExternalProjects();
             renderPortfolioCarousels();
+            layoutBanners();
             updateScrollUI();
-            const params = new URLSearchParams(location.search);
-            if (params.has('contentedit')) openContentEditor();
+            if (new URLSearchParams(location.search).has('contentedit')) openContentEditor();
         })();
     </script>
 </body>
