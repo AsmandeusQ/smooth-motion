@@ -300,12 +300,12 @@
 
     <div id="expandedCardBackdrop" class="expanded-card-backdrop" aria-hidden="true"></div>
 
-    <!-- ВІЗУАЛЬНИЙ РЕДАКТОР ПРОЄКТІВ (?contentedit) -->
+    <!-- ВІЗУАЛЬНИЙ РЕДАКТОР ПРОЄКТІВ (?contentedit або Ctrl+Alt+Shift+E) -->
     <div id="contentEditorModal" class="hidden fixed inset-0 z-[120] bg-[#07070c]/95 backdrop-blur-2xl overflow-y-auto p-4 sm:p-8">
         <div class="max-w-5xl mx-auto">
             <div class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 mb-6 rounded-2xl bg-[#12121b]/95 border border-white/15 backdrop-blur-xl shadow-2xl">
                 <div>
-                    <span class="font-display text-[10px] font-bold uppercase tracking-widest text-violet-400">Content Editor • ?contentedit</span>
+                    <span class="font-display text-[10px] font-bold uppercase tracking-widest text-violet-400">Content Editor • ?contentedit / Ctrl+Alt+Shift+E</span>
                     <h2 class="font-display text-base sm:text-lg font-black text-white">Редагування відео-проєктів</h2>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
@@ -316,50 +316,93 @@
                 </div>
             </div>
             <div id="editorStatusToast" class="hidden mb-4 px-4 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300"></div>
+
+            <!-- БЛОК УПРАВЛІННЯ ТЕГАМИ ТА СОФТ-ТЕГАМИ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-violet-400">Словник категорій</span>
+                        <h3 class="font-display text-sm font-black text-white">Теги проєктів</h3>
+                    </div>
+                    <div id="editorTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
+                    <div class="flex gap-2 mt-auto">
+                        <input type="text" id="newTagInput" placeholder="Новий тег (напр. 3D Promo)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
+                        <button type="button" id="addTagBtn" class="px-3.5 py-2 rounded-xl bg-violet-600/25 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
+                    </div>
+                </div>
+
+                <div class="p-4 sm:p-5 rounded-3xl bg-[#11111a] border border-white/10 flex flex-col gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-fuchsia-400">Словник інструментів</span>
+                        <h3 class="font-display text-sm font-black text-white">Софт-теги</h3>
+                    </div>
+                    <div id="editorSoftTagsPool" class="flex flex-wrap gap-1.5 min-h-[28px]"></div>
+                    <div class="flex gap-2 mt-auto">
+                        <input type="text" id="newSoftTagInput" placeholder="Новий софт (напр. DaVinci Resolve)..." class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
+                        <button type="button" id="addSoftTagBtn" class="px-3.5 py-2 rounded-xl bg-fuchsia-600/25 hover:bg-fuchsia-600 border border-fuchsia-500/40 text-xs font-bold text-fuchsia-200 hover:text-white transition-colors cursor-pointer">+ Додати</button>
+                    </div>
+                </div>
+            </div>
+
             <div id="editorCategoriesList" class="flex flex-col gap-6 pb-12"></div>
         </div>
     </div>
 
     <script>
         const R2_BASE = 'https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/';
+        const PREVIEW_DIR = 'preview/';
+
+        const defaultTags = ['Advertising', 'Page Content', 'Explainer', 'Logo Reveal', 'UI/UX Animation'];
+        const defaultSoftTags = ['After Effects', 'Cinema 4D', 'Blender', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma', 'Sound Design'];
 
         const defaultPortfolioCategories = [
             {
                 id: 0, name: 'Product Promo & Ads', desktopLabel: 'Product Promo<br>&amp; Ads', mobileLabel: 'Promo & Ads', aspect: '9:16', stageClass: 'h-[56vh] sm:h-[62vh] lg:h-[72vh] min-h-[340px]',
                 items: [
-                    { title: 'NL Wild Summer Camp', tag: 'Advertising', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#a855f7', '#6366f1', '#13111c'], video: 'NL%20Wild%20Summer%20Camp%209x16.mp4', description: 'High-energy vertical promotional reel crafted for social feeds, blending rhythmic cuts, bold kinetic typography, and dynamic visual transitions to drive registrations.' },
-                    { title: 'Sito Stories', tag: 'Page Content', tools: ['After Effects', 'Figma', 'Sound Design'], duration: '00:15', colors: ['#6366f1', '#a855f7', '#0f172a'], video: 'Sito%20Stories.mp4', description: 'Engaging animated Instagram Stories sequence designed for brand storytelling with clean modular layouts, smooth motion curves, and tactile micro-interactions.' },
-                    { title: 'Shakhtar Glitch', tag: 'Page Content', tools: ['After Effects', 'Premiere Pro', 'Sound Design'], duration: '00:15', colors: ['#f97316', '#7c3aed', '#160d0a'], video: 'Shahtar%20Glitch_1_1.mp4', description: 'Matchday sports reel combining RGB glitch displacement, aggressive speed-ramps, and layered sound design to amplify stadium atmosphere on social media.' },
-                    { title: 'Police Stories', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#3b82f6', '#8b5cf6', '#0b1120'], video: 'Police%20Stories.mp4', description: 'Narrative-driven vertical motion piece utilizing high-contrast framing, atmospheric lighting overlays, and punchy typographic callouts.' },
-                    { title: 'Design for Business', tag: 'Advertising', tools: ['After Effects', 'Figma', 'Illustrator'], duration: '00:15', colors: ['#7c3aed', '#d946ef', '#1e1b4b'], video: 'Design%20for%20bussiness.mp4', description: 'Conversion-focused performance ad showcasing commercial design services through structured UI cards, crisp kinetic headlines, and clear value propositions.' },
-                    { title: 'TrendX', tag: 'Advertising', tools: ['After Effects', 'Cinema 4D', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#ec4899', '#18181b'], video: 'TrendX.mp4', description: 'Fast-paced commercial promo built with modern 2.5D parallax layers, glowing accent gradients, and scroll-stopping hooks tailored for paid social campaigns.' },
-                    { title: 'NL Man. City — West Ham UZ', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#6366f1', '#110d1f'], video: 'NL%20541%20Man.%20City%20Westham%20UZ%209x16.mp4', description: 'Pre-match football announcement reel featuring bold broadcast-inspired lower thirds, player cutout animations, and synced percussive transitions.' },
-                    { title: 'UFC 26 CA', tag: 'Advertising', tools: ['After Effects', 'Premiere Pro', 'Sound Design'], duration: '00:15', colors: ['#ef4444', '#7c3aed', '#190b10'], video: '127%20UFC26%20CA.mp4', description: 'Adrenaline-charged fight night promo driven by heavy impact hits, camera shakes, metallic textures, and bold typographic countdowns.' },
-                    { title: 'NL APL UZ', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#6366f1', '#d946ef', '#100c1f'], video: 'NL%20624%20APL%20UZ%209x16_1.mp4', description: 'Premier League social media highlight reel combining dynamic match graphics, sleek scoreboards, and fluid vertical camera motion.' },
-                    { title: 'NL UCL', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#3b82f6', '#a855f7', '#0c1224'], video: 'NL%20213%20UCL%209x16.mp4', description: 'Champions League social announcement crafted with nocturnal neon accents, crisp motion typography, and dramatic visual pacing.' }
+                    { title: 'NL Wild Summer Camp', tag: 'Advertising', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#a855f7', '#6366f1', '#13111c'], video: 'NL%20Wild%20Summer%20Camp%209x16.mp4', preview: '', description: 'High-energy vertical promotional reel crafted for social feeds, blending rhythmic cuts, bold kinetic typography, and dynamic visual transitions to drive registrations.' },
+                    { title: 'Sito Stories', tag: 'Page Content', tools: ['After Effects', 'Figma', 'Sound Design'], duration: '00:15', colors: ['#6366f1', '#a855f7', '#0f172a'], video: 'Sito%20Stories.mp4', preview: '', description: 'Engaging animated Instagram Stories sequence designed for brand storytelling with clean modular layouts, smooth motion curves, and tactile micro-interactions.' },
+                    { title: 'Shakhtar Glitch', tag: 'Page Content', tools: ['After Effects', 'Premiere Pro', 'Sound Design'], duration: '00:15', colors: ['#f97316', '#7c3aed', '#160d0a'], video: 'Shahtar%20Glitch_1_1.mp4', preview: '', description: 'Matchday sports reel combining RGB glitch displacement, aggressive speed-ramps, and layered sound design to amplify stadium atmosphere on social media.' },
+                    { title: 'Police Stories', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#3b82f6', '#8b5cf6', '#0b1120'], video: 'Police%20Stories.mp4', preview: '', description: 'Narrative-driven vertical motion piece utilizing high-contrast framing, atmospheric lighting overlays, and punchy typographic callouts.' },
+                    { title: 'Design for Business', tag: 'Advertising', tools: ['After Effects', 'Figma', 'Illustrator'], duration: '00:15', colors: ['#7c3aed', '#d946ef', '#1e1b4b'], video: 'Design%20for%20bussiness.mp4', preview: '', description: 'Conversion-focused performance ad showcasing commercial design services through structured UI cards, crisp kinetic headlines, and clear value propositions.' },
+                    { title: 'TrendX', tag: 'Advertising', tools: ['After Effects', 'Cinema 4D', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#ec4899', '#18181b'], video: 'TrendX.mp4', preview: '', description: 'Fast-paced commercial promo built with modern 2.5D parallax layers, glowing accent gradients, and scroll-stopping hooks tailored for paid social campaigns.' },
+                    { title: 'NL Man. City — West Ham UZ', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#6366f1', '#110d1f'], video: 'NL%20541%20Man.%20City%20Westham%20UZ%209x16.mp4', preview: '', description: 'Pre-match football announcement reel featuring bold broadcast-inspired lower thirds, player cutout animations, and synced percussive transitions.' },
+                    { title: 'UFC 26 CA', tag: 'Advertising', tools: ['After Effects', 'Premiere Pro', 'Sound Design'], duration: '00:15', colors: ['#ef4444', '#7c3aed', '#190b10'], video: '127%20UFC26%20CA.mp4', preview: '', description: 'Adrenaline-charged fight night promo driven by heavy impact hits, camera shakes, metallic textures, and bold typographic countdowns.' },
+                    { title: 'NL APL UZ', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#6366f1', '#d946ef', '#100c1f'], video: 'NL%20624%20APL%20UZ%209x16_1.mp4', preview: '', description: 'Premier League social media highlight reel combining dynamic match graphics, sleek scoreboards, and fluid vertical camera motion.' },
+                    { title: 'NL UCL', tag: 'Page Content', tools: ['After Effects', 'Photoshop', 'Sound Design'], duration: '00:15', colors: ['#3b82f6', '#a855f7', '#0c1224'], video: 'NL%20213%20UCL%209x16.mp4', preview: '', description: 'Champions League social announcement crafted with nocturnal neon accents, crisp motion typography, and dramatic visual pacing.' }
                 ]
             },
             {
                 id: 1, name: 'Explainers & Infographics', desktopLabel: 'Explainers &amp;<br>Infographics', mobileLabel: 'Explainers', aspect: '16:9', stageClass: 'h-[36vh] sm:h-[48vh] lg:h-[60vh] min-h-[240px]',
                 items: [
-                    { title: 'AOK Explainer 2', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:45', colors: ['#6366f1', '#a855f7', '#0b0f19'], video: 'AOK%20EXPLAINER%202.mp4', description: 'Comprehensive 2D vector explainer simplifying complex service workflows through custom character rigging, clean iconography, and smooth scene morphing.' },
-                    { title: 'MAC25', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:30', colors: ['#7c3aed', '#d946ef', '#120c1a'], video: 'MAC25.mp4', description: 'Conference and event motion infographic combining data-driven visual callouts, modular grid transitions, and energetic audio synchronization.' },
-                    { title: 'Adena App Promo', tag: 'Explainer', tools: ['After Effects', 'Figma', 'Blender'], duration: '00:30', colors: ['#7c3aed', '#6366f1', '#0e0b1e'], video: 'Adena%20app%20promo.mp4', description: 'Product walkthrough and UI showcase highlighting core mobile application features with fluid 3D device perspectives and tactile gesture animations.' },
-                    { title: 'Lamp Stomp', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:25', colors: ['#f97316', '#eab308', '#19120b'], video: 'Lamp%20Stomp.mp4', description: 'Rhythmic stomp-style kinetic typography video built around beat-matched frame cuts, bold contrast palettes, and snappy geometric transitions.' }
+                    { title: 'AOK Explainer 2', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:45', colors: ['#6366f1', '#a855f7', '#0b0f19'], video: 'AOK%20EXPLAINER%202.mp4', preview: '', description: 'Comprehensive 2D vector explainer simplifying complex service workflows through custom character rigging, clean iconography, and smooth scene morphing.' },
+                    { title: 'MAC25', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:30', colors: ['#7c3aed', '#d946ef', '#120c1a'], video: 'MAC25.mp4', preview: '', description: 'Conference and event motion infographic combining data-driven visual callouts, modular grid transitions, and energetic audio synchronization.' },
+                    { title: 'Adena App Promo', tag: 'Explainer', tools: ['After Effects', 'Figma', 'Blender'], duration: '00:30', colors: ['#7c3aed', '#6366f1', '#0e0b1e'], video: 'Adena%20app%20promo.mp4', preview: '', description: 'Product walkthrough and UI showcase highlighting core mobile application features with fluid 3D device perspectives and tactile gesture animations.' },
+                    { title: 'Lamp Stomp', tag: 'Explainer', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:25', colors: ['#f97316', '#eab308', '#19120b'], video: 'Lamp%20Stomp.mp4', preview: '', description: 'Rhythmic stomp-style kinetic typography video built around beat-matched frame cuts, bold contrast palettes, and snappy geometric transitions.' }
                 ]
             },
             {
                 id: 2, name: 'Logo Reveals & UI/UX Animation', desktopLabel: 'Logo Reveals &amp;<br>UI/UX Animation', mobileLabel: 'Logo & UI/UX', aspect: '16:9', stageClass: 'h-[36vh] sm:h-[48vh] lg:h-[60vh] min-h-[240px]',
                 items: [
-                    { title: 'AOK Logo Reveal', tag: 'Logo Reveal', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#d946ef', '#120c1a'], video: 'AOK%20Logo%20Reveal.mp4', description: 'Sleek brand identity opener built with precision geometric path animations, elastic easing curves, and a custom-tailored sonic signature.' },
-                    { title: 'Hikka Logo Final', tag: 'Logo Reveal', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#f43f5e', '#8b5cf6', '#140b14'], video: 'Hikka%20logo%20Finall.mp4', description: 'Expressive logo animation merging fluid shape morphing, energetic particle accents, and crisp brand lockup choreography.' },
-                    { title: 'KROMAX Simple AL NS 04', tag: 'Logo Reveal', tools: ['After Effects', 'Cinema 4D', 'Sound Design'], duration: '00:30', colors: ['#9333ea', '#ec4899', '#16091c'], video: 'KROMAX%20Simple%20AL%20NS%2004.mp4', description: 'Clean architectural brand and product reveal emphasizing minimalist lines, smooth specular highlights, and refined motion timing.' }
+                    { title: 'AOK Logo Reveal', tag: 'Logo Reveal', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#8b5cf6', '#d946ef', '#120c1a'], video: 'AOK%20Logo%20Reveal.mp4', preview: '', description: 'Sleek brand identity opener built with precision geometric path animations, elastic easing curves, and a custom-tailored sonic signature.' },
+                    { title: 'Hikka Logo Final', tag: 'Logo Reveal', tools: ['After Effects', 'Illustrator', 'Sound Design'], duration: '00:15', colors: ['#f43f5e', '#8b5cf6', '#140b14'], video: 'Hikka%20logo%20Finall.mp4', preview: '', description: 'Expressive logo animation merging fluid shape morphing, energetic particle accents, and crisp brand lockup choreography.' },
+                    { title: 'KROMAX Simple AL NS 04', tag: 'Logo Reveal', tools: ['After Effects', 'Cinema 4D', 'Sound Design'], duration: '00:30', colors: ['#9333ea', '#ec4899', '#16091c'], video: 'KROMAX%20Simple%20AL%20NS%2004.mp4', preview: '', description: 'Clean architectural brand and product reveal emphasizing minimalist lines, smooth specular highlights, and refined motion timing.' }
                 ]
             }
         ];
 
+        let globalTags = [...defaultTags];
+        let globalSoftTags = [...defaultSoftTags];
         let portfolioCategories = structuredClone(defaultPortfolioCategories);
+
         const resolveVideoUrl = (v) => (!v ? '' : (/^https?:\/\//i.test(v) ? v : R2_BASE + v));
+        const resolvePreviewUrl = (item) => {
+            if (item.preview) {
+                return (/^https?:\/\//i.test(item.preview) || item.preview.startsWith('preview/')) ? item.preview : PREVIEW_DIR + item.preview;
+            }
+            if (!item.video) return '';
+            const baseFile = item.video.split('/').pop().replace(/\.[^/.]+$/, '');
+            return `${PREVIEW_DIR}${baseFile}.jpg`;
+        };
 
         const staticBannersData = [
             { title: 'Play Party — Controller', format: '1:1', colors: ['#22c55e', '#10b981', '#0d1117'], imageUrl: 'Banners/Broken%20bro%20Square.jpg' },
@@ -410,6 +453,8 @@
                 const res = await fetch(`./projects.json?t=${Date.now()}`, { cache: 'no-store' });
                 if (!res.ok) return;
                 const data = await res.json();
+                if (Array.isArray(data?.tags) && data.tags.length) globalTags = [...data.tags];
+                if (Array.isArray(data?.softTags) && data.softTags.length) globalSoftTags = [...data.softTags];
                 const incoming = Array.isArray(data) ? data : data?.categories;
                 if (Array.isArray(incoming) && incoming.length) {
                     portfolioCategories = defaultPortfolioCategories.map((defCat, idx) => ({
@@ -505,6 +550,7 @@
             init() {
                 this.data.items.forEach((item, idx) => {
                     const videoUrl = resolveVideoUrl(item.video);
+                    const previewUrl = resolvePreviewUrl(item);
                     const card = document.createElement('div');
                     card.className = 'carousel-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#121218] flex flex-col justify-between p-3.5 sm:p-5';
                     card.style.aspectRatio = this.isWide ? '16 / 9' : '9 / 16';
@@ -512,7 +558,8 @@
                     card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
 
                     card.innerHTML = `
-                        ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-contain bg-black/40" src="${videoUrl}" playsinline muted preload="metadata"></video>` : ''}
+                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300" src="${previewUrl}" alt="${item.title}" onerror="this.remove()">` : ''}
+                        ${videoUrl ? `<video class="carousel-video-el relative z-[1] absolute inset-0 w-full h-full object-contain bg-transparent" src="${videoUrl}" ${previewUrl ? `poster="${previewUrl}"` : ''} playsinline muted preload="metadata"></video>` : ''}
                         <div class="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-28 bg-gradient-to-b from-black/60 via-black/20 to-transparent z-[5]"></div>
                         <div class="relative z-10 w-full pt-0.5 flex flex-col gap-2">
                             <div class="carousel-progress-track group/bar w-full py-2 -my-2 cursor-pointer" role="progressbar">
@@ -554,12 +601,17 @@
                             this.render(true);
                         }
                     });
+                    vid?.addEventListener('playing', () => {
+                        const posterEl = card.querySelector('.carousel-poster-img');
+                        if (posterEl) posterEl.style.opacity = '0';
+                    });
 
                     const openFullscreen = () => {
                         const liveTime = (vid && vid.readyState >= 1) ? vid.currentTime : this.elapsed;
                         const galleryItems = this.data.items.map((entry, entryIdx) => ({
                             ...entry,
                             videoUrl: resolveVideoUrl(entry.video),
+                            posterUrl: resolvePreviewUrl(entry),
                             aspect: this.ratios[entryIdx] || this.data.aspect,
                             sourceEl: this.cards[entryIdx]
                         }));
@@ -628,12 +680,16 @@
                 });
                 this.videos.forEach((vid, idx) => {
                     if (!vid) return;
+                    const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
                     if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen) {
                         vid.volume = vol; vid.muted = mediaState.isMuted || vol === 0;
                         vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
                     } else {
                         vid.muted = true; vid.pause();
-                        if (idx !== this.activeIndex) vid.currentTime = 0;
+                        if (idx !== this.activeIndex) {
+                            vid.currentTime = 0;
+                            if (posterEl) posterEl.style.opacity = '1';
+                        }
                     }
                 });
             }
@@ -816,7 +872,7 @@
                    ${mobileSwipeOverlay}
                    ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-4 left-4 z-30 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
                    <button type="button" class="expanded-close-btn fullscreen-ui-fade absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>`
-                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" playsinline loop></video>
+                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} playsinline loop></video>
                    ${mobileSwipeOverlay}
                    ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-4 left-4 z-30 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
                    <button type="button" class="expanded-close-btn fullscreen-ui-fade absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>
@@ -964,6 +1020,8 @@
                         toolsEl.innerHTML = renderToolsBadges(nextItem.tools);
                         toolsEl.classList.toggle('hidden', !nextItem.tools?.length);
                     }
+                    if (nextItem.posterUrl) vid.setAttribute('poster', nextItem.posterUrl);
+                    else vid.removeAttribute('poster');
                     vid.src = nextItem.videoUrl;
                     vid.currentTime = 0;
                     sync();
@@ -1250,10 +1308,12 @@
             }, 2200);
         });
 
-        /* 8. ВІЗУАЛЬНИЙ РЕДАКТОР (?contentedit) */
+        /* 8. ВІЗУАЛЬНИЙ РЕДАКТОР (?contentedit / Ctrl+Alt+Shift+E) */
         const editorModal = document.getElementById('contentEditorModal');
         const editorCategoriesList = document.getElementById('editorCategoriesList');
         const editorStatusToast = document.getElementById('editorStatusToast');
+        const editorTagsPool = document.getElementById('editorTagsPool');
+        const editorSoftTagsPool = document.getElementById('editorSoftTagsPool');
         let editorDraft = [];
 
         const showEditorToast = (msg) => {
@@ -1262,25 +1322,83 @@
             setTimeout(() => editorStatusToast.classList.add('hidden'), 3000);
         };
 
+        const autoResizeTextarea = (el) => {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = `${Math.max(54, el.scrollHeight + 2)}px`;
+        };
+
         const buildCleanProjectsExport = () => JSON.stringify({
+            tags: globalTags,
+            softTags: globalSoftTags,
             categories: editorDraft.map(({ id, name, aspect, items }) => ({
                 id,
                 name,
                 aspect,
-                items: items.map(({ title, tag, tools, duration, colors, video, description }) => ({
+                items: items.map(({ title, tag, tools, duration, colors, video, preview, description }) => ({
                     title: title || '',
                     tag: tag || '',
                     tools: Array.isArray(tools) ? tools : [],
                     duration: duration || '00:15',
                     colors: colors || ['#7c3aed', '#d946ef', '#121218'],
                     video: video || '',
+                    preview: preview || '',
                     description: description || ''
                 }))
             }))
         }, null, 2);
 
+        function renderTagDictionaries() {
+            editorTagsPool.innerHTML = globalTags.map((t, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-500/35 text-xs font-bold text-violet-200">
+                    <span>${t}</span>
+                    <button type="button" data-del-tag="${idx}" class="text-violet-300/70 hover:text-rose-300 cursor-pointer" title="Видалити тег">✕</button>
+                </span>`).join('');
+
+            editorSoftTagsPool.innerHTML = globalSoftTags.map((t, idx) => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/35 text-xs font-bold text-fuchsia-200">
+                    <span>${t}</span>
+                    <button type="button" data-del-soft="${idx}" class="text-fuchsia-300/70 hover:text-rose-300 cursor-pointer" title="Видалити софт-тег">✕</button>
+                </span>`).join('');
+
+            editorTagsPool.querySelectorAll('[data-del-tag]').forEach((btn) => btn.addEventListener('click', () => {
+                if (globalTags.length <= 1) return showEditorToast('Має залишитись хоча б 1 тег');
+                globalTags.splice(Number(btn.dataset.delTag), 1);
+                renderTagDictionaries();
+                renderContentEditor();
+            }));
+
+            editorSoftTagsPool.querySelectorAll('[data-del-soft]').forEach((btn) => btn.addEventListener('click', () => {
+                globalSoftTags.splice(Number(btn.dataset.delSoft), 1);
+                renderTagDictionaries();
+                renderContentEditor();
+            }));
+        }
+
+        document.getElementById('addTagBtn').addEventListener('click', () => {
+            const inp = document.getElementById('newTagInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!globalTags.includes(val)) globalTags.push(val);
+            inp.value = '';
+            renderTagDictionaries();
+            renderContentEditor();
+        });
+
+        document.getElementById('addSoftTagBtn').addEventListener('click', () => {
+            const inp = document.getElementById('newSoftTagInput');
+            const val = inp.value.trim();
+            if (!val) return;
+            if (!globalSoftTags.includes(val)) globalSoftTags.push(val);
+            inp.value = '';
+            renderTagDictionaries();
+            renderContentEditor();
+        });
+
         function renderContentEditor() {
+            renderTagDictionaries();
             editorCategoriesList.innerHTML = '';
+
             editorDraft.forEach((cat, cIdx) => {
                 const section = document.createElement('div');
                 section.className = 'p-5 sm:p-6 rounded-3xl bg-[#11111a] border border-white/10';
@@ -1292,10 +1410,28 @@
                         </div>
                         <button type="button" data-add-item="${cIdx}" class="px-3.5 py-2 rounded-xl bg-violet-600/20 hover:bg-violet-600 border border-violet-500/40 text-xs font-bold text-violet-200 hover:text-white transition-colors cursor-pointer">+ Додати відео</button>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" data-cat-items="${cIdx}"></div>`;
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start" data-cat-items="${cIdx}"></div>`;
 
                 const gridEl = section.querySelector(`[data-cat-items="${cIdx}"]`);
                 cat.items.forEach((item, iIdx) => {
+                    const tagOptions = [...new Set([...globalTags, item.tag].filter(Boolean))]
+                        .map((t) => `<option value="${t.replace(/"/g, '&quot;')}" ${t === item.tag ? 'selected' : ''} class="bg-[#12121b] text-white">${t}</option>`)
+                        .join('');
+
+                    const selectedTools = Array.isArray(item.tools) ? item.tools : [];
+                    const availableSoft = globalSoftTags.filter((st) => !selectedTools.includes(st));
+
+                    const selectedChips = selectedTools.map((st) => `
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-violet-500/20 border border-violet-500/40 text-[11px] font-bold text-violet-200">
+                            <span>${st}</span>
+                            <button type="button" data-remove-tool="${cIdx}:${iIdx}:${st.replace(/"/g, '&quot;')}" class="hover:text-rose-300 cursor-pointer">✕</button>
+                        </span>`).join('');
+
+                    const softDropdownOptions = `<option value="" class="bg-[#12121b] text-zinc-400">+ Обрати софт-тег...</option>` +
+                        availableSoft.map((st) => `<option value="${st.replace(/"/g, '&quot;')}" class="bg-[#12121b] text-white">${st}</option>`).join('');
+
+                    const autoPreviewHint = item.video ? `preview/${item.video.split('/').pop().replace(/\.[^/.]+$/, '')}.jpg` : 'preview/file.jpg';
+
                     const cardEl = document.createElement('div');
                     cardEl.className = 'p-4 rounded-2xl bg-[#0a0a11] border border-white/10 flex flex-col gap-3';
                     cardEl.innerHTML = `
@@ -1311,35 +1447,66 @@
                             <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Назва відео
                                 <input type="text" data-field="${cIdx}:${iIdx}:title" value="${(item.title || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
                             </label>
-                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Тег (Advertising / Explainer...)
-                                <input type="text" data-field="${cIdx}:${iIdx}:tag" value="${(item.tag || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
+                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Тег (зі списку)
+                                <select data-field="${cIdx}:${iIdx}:tag" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none cursor-pointer">${tagOptions}</select>
                             </label>
                         </div>
-                        <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Софт-теги (через кому)
-                            <input type="text" data-field="${cIdx}:${iIdx}:tools" value="${(item.tools || []).join(', ').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none">
-                        </label>
-                        <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Файл відео на R2 або повний URL
-                            <input type="text" data-field="${cIdx}:${iIdx}:video" value="${(item.video || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none">
-                        </label>
+                        <div class="flex flex-col gap-1.5 text-[11px] text-zinc-400">
+                            <span>Софт-теги</span>
+                            <div class="flex flex-wrap gap-1.5">${selectedChips || '<span class="text-[11px] text-zinc-500">Не обрано</span>'}</div>
+                            <select data-add-tool="${cIdx}:${iIdx}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-200 focus:border-violet-500 focus:outline-none cursor-pointer">${softDropdownOptions}</select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Відео на R2 або URL
+                                <input type="text" data-field="${cIdx}:${iIdx}:video" value="${(item.video || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none">
+                            </label>
+                            <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Прев'ю в preview/ (опційно)
+                                <input type="text" data-field="${cIdx}:${iIdx}:preview" placeholder="Авто: ${autoPreviewHint}" value="${(item.preview || '').replace(/"/g, '&quot;')}" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-zinc-300 focus:border-violet-500 focus:outline-none">
+                            </label>
+                        </div>
                         <label class="flex flex-col gap-1 text-[11px] text-zinc-400">Опис проєкту
-                            <textarea rows="2" data-field="${cIdx}:${iIdx}:description" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white focus:border-violet-500 focus:outline-none resize-y">${item.description || ''}</textarea>
+                            <textarea rows="2" data-field="${cIdx}:${iIdx}:description" class="px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-white leading-relaxed focus:border-violet-500 focus:outline-none overflow-hidden resize-none">${item.description || ''}</textarea>
                         </label>`;
                     gridEl.appendChild(cardEl);
                 });
                 editorCategoriesList.appendChild(section);
             });
 
+            editorCategoriesList.querySelectorAll('textarea[data-field]').forEach((ta) => autoResizeTextarea(ta));
+
             editorCategoriesList.querySelectorAll('[data-field]').forEach((input) => {
-                input.addEventListener('input', (e) => {
+                const eventName = input.tagName === 'SELECT' ? 'change' : 'input';
+                input.addEventListener(eventName, (e) => {
                     const [cIdx, iIdx, key] = e.target.dataset.field.split(':');
-                    const val = e.target.value;
-                    if (key === 'tools') {
-                        editorDraft[cIdx].items[iIdx].tools = val.split(',').map((s) => s.trim()).filter(Boolean);
-                    } else {
-                        editorDraft[cIdx].items[iIdx][key] = val;
-                    }
+                    editorDraft[cIdx].items[iIdx][key] = e.target.value;
+                    if (e.target.tagName === 'TEXTAREA') autoResizeTextarea(e.target);
                     portfolioCategories = structuredClone(editorDraft);
                     renderPortfolioCarousels();
+                });
+            });
+
+            editorCategoriesList.querySelectorAll('[data-add-tool]').forEach((sel) => {
+                sel.addEventListener('change', (e) => {
+                    const val = e.target.value;
+                    if (!val) return;
+                    const [cIdx, iIdx] = e.target.dataset.addTool.split(':').map(Number);
+                    const tools = editorDraft[cIdx].items[iIdx].tools || [];
+                    if (!tools.includes(val)) tools.push(val);
+                    editorDraft[cIdx].items[iIdx].tools = tools;
+                    portfolioCategories = structuredClone(editorDraft);
+                    renderPortfolioCarousels();
+                    renderContentEditor();
+                });
+            });
+
+            editorCategoriesList.querySelectorAll('[data-remove-tool]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const [cIdx, iIdx, ...toolParts] = btn.dataset.removeTool.split(':');
+                    const toolName = toolParts.join(':');
+                    editorDraft[cIdx].items[iIdx].tools = (editorDraft[cIdx].items[iIdx].tools || []).filter((t) => t !== toolName);
+                    portfolioCategories = structuredClone(editorDraft);
+                    renderPortfolioCarousels();
+                    renderContentEditor();
                 });
             });
 
@@ -1348,11 +1515,12 @@
                     const cIdx = Number(btn.dataset.addItem);
                     editorDraft[cIdx].items.push({
                         title: 'New Motion Project',
-                        tag: cIdx === 0 ? 'Advertising' : (cIdx === 1 ? 'Explainer' : 'Logo Reveal'),
+                        tag: globalTags[0] || 'Advertising',
                         tools: ['After Effects', 'Sound Design'],
                         duration: '00:15',
                         colors: ['#7c3aed', '#d946ef', '#121218'],
                         video: '',
+                        preview: '',
                         description: 'Project description...'
                     });
                     portfolioCategories = structuredClone(editorDraft);
