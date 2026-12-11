@@ -558,8 +558,8 @@
                     card.setAttribute('role', 'button'); card.setAttribute('tabindex', '0');
 
                     card.innerHTML = `
-                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300" src="${previewUrl}" alt="${item.title}" onerror="this.remove()">` : ''}
-                        ${videoUrl ? `<video class="carousel-video-el relative z-[1] absolute inset-0 w-full h-full object-contain bg-transparent" src="${videoUrl}" ${previewUrl ? `poster="${previewUrl}"` : ''} playsinline muted preload="metadata"></video>` : ''}
+                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" onerror="this.remove()">` : ''}
+                        ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" src="${videoUrl}" playsinline muted preload="metadata"></video>` : ''}
                         <div class="pointer-events-none absolute inset-x-0 top-0 h-24 sm:h-28 bg-gradient-to-b from-black/60 via-black/20 to-transparent z-[5]"></div>
                         <div class="relative z-10 w-full pt-0.5 flex flex-col gap-2">
                             <div class="carousel-progress-track group/bar w-full py-2 -my-2 cursor-pointer" role="progressbar">
