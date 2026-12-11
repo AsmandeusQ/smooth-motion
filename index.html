@@ -73,6 +73,68 @@
         .carousel-card-controls { opacity: 0; transform: translateY(6px); pointer-events: none; transition: opacity .25s ease, transform .25s ease; }
         .carousel-card.is-active:hover .carousel-card-controls, .carousel-card.is-active:focus-within .carousel-card-controls { opacity: 1; transform: translateY(0); pointer-events: auto; }
 
+        @media (max-width: 639px) {
+            .carousel-card.is-active .carousel-card-controls {
+                opacity: 1;
+                transform: translateY(0);
+                background: none !important;
+                pointer-events: none;
+            }
+            .carousel-card.is-active .card-play-btn {
+                pointer-events: auto;
+            }
+            .carousel-card.is-active .card-right-controls {
+                opacity: 0;
+                transform: translateY(6px);
+                pointer-events: none;
+                transition: opacity .25s ease, transform .25s ease;
+            }
+            .carousel-card.is-active.mobile-controls-revealed .carousel-card-controls {
+                background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.45) 55%, transparent 100%) !important;
+            }
+            .carousel-card.is-active.mobile-controls-revealed .card-right-controls {
+                opacity: 1;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
+            .studio-btn-tap:hover {
+                background-color: rgba(255, 255, 255, 0.15) !important;
+                border-color: rgba(255, 255, 255, 0.2) !important;
+            }
+            .studio-btn-tap:active, .studio-btn-tap.is-tapped {
+                background-color: #7c3aed !important;
+                border-color: #a78bfa !important;
+                transform: scale(0.92);
+            }
+            .mobile-nav-pill:hover {
+                background-color: rgba(0, 0, 0, 0.55) !important;
+                border-color: rgba(255, 255, 255, 0.15) !important;
+            }
+            .mobile-nav-pill:active, .mobile-nav-pill.is-tapped {
+                background-color: rgba(124, 58, 237, 0.85) !important;
+                border-color: #a78bfa !important;
+                opacity: 1 !important;
+                transform: translateY(-50%) scale(0.9);
+            }
+            .fullscreen-ext-nav.is-visible {
+                opacity: 0.4 !important;
+                pointer-events: auto;
+                top: 50%;
+                transform: translateY(-50%) scale(1);
+            }
+            .fullscreen-ext-nav.is-visible:hover {
+                background-color: rgba(0, 0, 0, 0.65) !important;
+                border-color: rgba(255, 255, 255, 0.2) !important;
+                opacity: 0.4 !important;
+            }
+            .fullscreen-ext-nav.is-visible:active, .fullscreen-ext-nav.is-visible.is-tapped {
+                opacity: 1 !important;
+                background-color: rgba(124, 58, 237, 0.9) !important;
+                border-color: #a78bfa !important;
+                transform: translateY(-50%) scale(0.9);
+            }
+        }
+
         .volume-popover { opacity: 0; visibility: hidden; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
         .volume-control-group:hover .volume-popover, .volume-control-group:focus-within .volume-popover, .volume-control-group.is-volume-open .volume-popover { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
@@ -117,9 +179,9 @@
             .fullscreen-ext-nav.is-visible:active { transform: translateY(-50%) scale(.92); }
         }
         @media (max-width: 639px) {
-            .fullscreen-ext-nav { transform: scale(.88); }
-            .fullscreen-ext-nav.is-visible { opacity: 1; pointer-events: auto; transform: scale(1); }
-            .fullscreen-ext-nav.is-visible:active { transform: scale(.92); }
+            .fullscreen-ext-nav { top: 50%; transform: translateY(-50%) scale(.88); }
+            .fullscreen-ext-nav.is-visible { opacity: 0.4; pointer-events: auto; transform: translateY(-50%) scale(1); }
+            .fullscreen-ext-nav.is-visible:active { transform: translateY(-50%) scale(.92); }
         }
 
         ::-webkit-scrollbar { width: 6px; }
@@ -131,29 +193,29 @@
 <body class="antialiased selection:bg-violet-600 selection:text-white">
 
     <!-- HEADER -->
-    <header class="fixed top-0 left-0 w-full z-50 h-16 sm:h-20 border-b border-white/10 bg-[#08080e]/85 backdrop-blur-xl">
-        <div class="max-w-[1600px] mx-auto h-full px-5 sm:px-10 flex items-center justify-between">
-            <a href="#home" aria-label="Smooth.Motion" class="flex items-center gap-2.5 group">
-                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-violet-700 via-purple-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-600/30 group-hover:scale-105 transition-transform">
-                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
+    <header class="fixed top-0 left-0 w-full z-50 h-12 sm:h-20 border-b border-white/10 bg-[#08080e]/85 backdrop-blur-xl">
+        <div class="max-w-[1600px] mx-auto h-full px-4 sm:px-10 flex items-center justify-between gap-6">
+            <a href="#home" aria-label="Smooth.Motion" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gradient-to-tr from-violet-700 via-purple-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-600/30 group-hover:scale-105 transition-transform">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" viewBox="0 0 24 24" fill="none">
                         <path d="M16.2 7.8C16.2 6.25 14.35 5.2 12 5.2C9.45 5.2 7.8 6.4 7.8 8.25C7.8 10.25 9.7 11.15 12.1 11.8C14.65 12.5 16.4 13.45 16.4 15.65C16.4 17.65 14.55 18.8 11.95 18.8C9.35 18.8 7.6 17.65 7.6 15.95" stroke="currentColor" stroke-width="2.35" stroke-linecap="round"/>
                         <circle cx="16.2" cy="7.8" r="1.35" fill="currentColor"/><circle cx="7.6" cy="15.95" r="1.35" fill="currentColor"/>
                     </svg>
                 </div>
                 <span class="hidden sm:inline font-display font-black text-sm sm:text-base tracking-wide text-white">Smooth<span class="text-violet-400">.Motion</span></span>
             </a>
-            <nav class="flex items-center gap-6 sm:gap-9">
-                <a href="#home" data-nav="home" class="nav-link font-display py-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-extrabold nav-link-gradient-active">Showreel</a>
-                <a href="#content" data-nav="content" class="nav-link font-display py-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-extrabold">Content</a>
-                <a href="#about" data-nav="about" class="nav-link font-display py-1.5 text-[11px] sm:text-xs uppercase tracking-wider font-extrabold">Contact</a>
+            <nav class="flex items-center gap-4 sm:gap-9 ml-auto">
+                <a href="#home" data-nav="home" class="nav-link font-display py-1 text-[10px] sm:text-xs uppercase tracking-wider font-extrabold nav-link-gradient-active">Showreel</a>
+                <a href="#content" data-nav="content" class="nav-link font-display py-1 text-[10px] sm:text-xs uppercase tracking-wider font-extrabold">Content</a>
+                <a href="#about" data-nav="about" class="nav-link font-display py-1 text-[10px] sm:text-xs uppercase tracking-wider font-extrabold">Contact</a>
             </nav>
         </div>
     </header>
 
     <!-- MOBILE TIMELINE HEADER -->
-    <div id="mobileTimelineHeader" class="lg:hidden fixed top-16 left-0 w-full z-40 h-14 bg-[#08080e]/92 backdrop-blur-xl border-b border-white/10 px-2 sm:px-6 flex items-center transition-all duration-300 opacity-0 pointer-events-none -translate-y-2">
-        <div id="mobileTimelineContainer" class="relative w-full max-w-2xl mx-auto h-full flex items-end pb-2.5">
-            <div class="timeline-fade-horizontal absolute left-0 right-0 bottom-[13px] h-[2px] bg-zinc-800 pointer-events-none">
+    <div id="mobileTimelineHeader" class="lg:hidden fixed top-12 left-0 w-full z-40 h-11 bg-[#08080e]/92 backdrop-blur-xl border-b border-white/10 px-2 sm:px-6 flex items-center transition-all duration-300 opacity-0 pointer-events-none -translate-y-2">
+        <div id="mobileTimelineContainer" class="relative w-full max-w-2xl mx-auto h-full flex items-end pb-1.5">
+            <div class="timeline-fade-horizontal absolute left-0 right-0 bottom-[9px] h-[2px] bg-zinc-800 pointer-events-none">
                 <div id="mobileTimelineProgress" class="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 transition-all duration-300 ease-out" style="width: 0px;"></div>
             </div>
             <div id="mobileTimelineList" class="relative z-10 w-full grid grid-cols-4 items-end"></div>
@@ -185,14 +247,14 @@
     <section id="content" class="studio-section-backdrop relative w-full border-t border-white/10">
         <div id="contentAmbientBg" class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
             <div class="studio-motion-grid absolute inset-0 opacity-75"></div>
-            <div class="animate-aura-slow absolute top-[3%] -left-28 w-[460px] h-[460px] bg-violet-400/10 rounded-full blur-[140px]"></div>
-            <div class="animate-aura-slower absolute top-[15%] -right-20 w-[400px] h-[400px] bg-fuchsia-300/10 rounded-full blur-[130px]"></div>
-            <div class="animate-aura-slow absolute top-[33%] left-[14%] w-[440px] h-[440px] bg-sky-300/10 rounded-full blur-[140px]"></div>
-            <div class="animate-aura-slower absolute top-[50%] -right-24 w-[480px] h-[480px] bg-indigo-400/10 rounded-full blur-[150px]"></div>
-            <div class="animate-aura-slow absolute top-[68%] -left-24 w-[440px] h-[440px] bg-purple-300/10 rounded-full blur-[140px]"></div>
-            <div class="animate-aura-slower absolute bottom-[5%] right-[8%] w-[420px] h-[420px] bg-slate-400/10 rounded-full blur-[135px]"></div>
+            <div class="animate-aura-slow absolute top-[120px] -left-28 w-[460px] h-[460px] bg-violet-400/10 rounded-full blur-[140px]"></div>
+            <div class="animate-aura-slower absolute top-[540px] -right-20 w-[400px] h-[400px] bg-fuchsia-300/10 rounded-full blur-[130px]"></div>
+            <div class="animate-aura-slow absolute top-[1180px] left-[14%] w-[440px] h-[440px] bg-sky-300/10 rounded-full blur-[140px]"></div>
+            <div class="animate-aura-slower absolute top-[1800px] -right-24 w-[480px] h-[480px] bg-indigo-400/10 rounded-full blur-[150px]"></div>
+            <div class="animate-aura-slow absolute top-[2450px] -left-24 w-[440px] h-[440px] bg-purple-300/10 rounded-full blur-[140px]"></div>
+            <div class="animate-aura-slower absolute top-[3100px] right-[8%] w-[420px] h-[420px] bg-slate-400/10 rounded-full blur-[135px]"></div>
 
-            <svg class="absolute inset-0 w-full h-full opacity-[0.095]" viewBox="0 0 1440 3600" preserveAspectRatio="none" fill="none">
+            <svg class="absolute top-0 left-0 w-full h-[3600px] opacity-[0.095]" viewBox="0 0 1440 3600" preserveAspectRatio="none" fill="none">
                 <path d="M -80 280 C 360 120, 640 620, 1520 440" stroke="url(#bezierGrad1)" stroke-width="1.35" stroke-dasharray="10 8"/>
                 <path d="M 1520 1180 C 980 960, 520 1480, -80 1320" stroke="url(#bezierGrad2)" stroke-width="1.35"/>
                 <path d="M -80 2120 C 440 1920, 960 2420, 1520 2200" stroke="url(#bezierGrad1)" stroke-width="1.35" stroke-dasharray="12 10"/>
@@ -226,7 +288,7 @@
                 <!-- Каруселі cat-0, cat-1, cat-2 рендеряться через JS -->
 
                 <!-- БЛОК 4: Banners -->
-                <div id="cat-3" data-cat-index="3" class="category-section min-h-screen w-full flex flex-col justify-start lg:justify-center relative overflow-hidden pt-[124px] pb-16 lg:pt-24 lg:pb-20 px-[8%]">
+                <div id="cat-3" data-cat-index="3" class="category-section min-h-screen w-full flex flex-col justify-start lg:justify-center relative overflow-hidden pt-[104px] pb-16 lg:pt-24 lg:pb-20 px-[8%]">
                     <div class="relative z-20 w-full text-center mt-1 mb-7 sm:mb-9 shrink-0 pointer-events-none">
                         <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">Banners</h2>
                     </div>
@@ -468,54 +530,44 @@
 
         /* 1. ДЕКОР, ТАЙМЛАЙН ТА ГЛОБАЛЬНИЙ МЕДІА-СТАН */
         const ambientShapes = [
-            { parent: 'contentAmbientBg', pos: 'top-[6%] right-[9%]', op: 'opacity-[0.08]', drift: 'a', spin: 'cw', size: 'w-32 h-32', color: 'text-violet-200', svg: '<polygon points="50,8 92,82 8,82" stroke="currentColor" stroke-width="1.35" stroke-dasharray="6 4"/><circle cx="50" cy="57" r="14" stroke="currentColor" stroke-width="1.1"/>' },
-            { parent: 'contentAmbientBg', pos: 'top-[18%] left-[14%]', op: 'opacity-[0.075]', drift: 'b', spin: 'ccw', size: 'w-28 h-28', color: 'text-purple-200', svg: '<rect x="20" y="20" width="60" height="60" rx="8" stroke="currentColor" stroke-width="1.35"/><line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/><line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/>' },
-            { parent: 'contentAmbientBg', pos: 'top-[32%] right-[14%]', op: 'opacity-[0.08]', drift: 'c', spin: 'cw', size: 'w-36 h-36', color: 'text-slate-300', svg: '<polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="currentColor" stroke-width="1.3"/><polygon points="50,24 72,50 50,76 28,50" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>' },
-            { parent: 'contentAmbientBg', pos: 'top-[48%] left-[22%]', op: 'opacity-[0.075]', drift: 'a', spin: 'ccw', size: 'w-28 h-28', color: 'text-violet-200', svg: '<circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1.3" stroke-dasharray="16 8 4 8"/><polygon points="50,30 68,62 32,62" stroke="currentColor" stroke-width="1.1"/>' },
-            { parent: 'contentAmbientBg', pos: 'top-[63%] right-[11%]', op: 'opacity-[0.075]', drift: 'b', spin: 'cw', size: 'w-32 h-32', color: 'text-purple-200', svg: '<polygon points="50,10 90,50 50,90 10,50" stroke="currentColor" stroke-width="1.35"/><circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/>' },
-            { parent: 'contentAmbientBg', pos: 'top-[79%] left-[12%]', op: 'opacity-[0.08]', drift: 'c', spin: 'ccw', size: 'w-32 h-32', color: 'text-indigo-200', svg: '<path d="M50 14V86M14 50H86" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><circle cx="50" cy="50" r="26" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 6"/>' },
-            { parent: 'contentAmbientBg', pos: 'bottom-[6%] right-[18%]', op: 'opacity-[0.075]', drift: 'a', spin: 'cw', size: 'w-28 h-28', color: 'text-slate-300', svg: '<polygon points="50,10 86,30 86,70 50,90 14,70 14,30" stroke="currentColor" stroke-width="1.25" stroke-dasharray="10 5"/><circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="1.2"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[220px] right-[9%]', op: 'opacity-[0.08]', drift: 'a', spin: 'cw', size: 'w-32 h-32', color: 'text-violet-200', svg: '<polygon points="50,8 92,82 8,82" stroke="currentColor" stroke-width="1.35" stroke-dasharray="6 4"/><circle cx="50" cy="57" r="14" stroke="currentColor" stroke-width="1.1"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[650px] left-[14%]', op: 'opacity-[0.075]', drift: 'b', spin: 'ccw', size: 'w-28 h-28', color: 'text-purple-200', svg: '<rect x="20" y="20" width="60" height="60" rx="8" stroke="currentColor" stroke-width="1.35"/><line x1="50" y1="8" x2="50" y2="92" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/><line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 5"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[1150px] right-[14%]', op: 'opacity-[0.08]', drift: 'c', spin: 'cw', size: 'w-36 h-36', color: 'text-slate-300', svg: '<polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="currentColor" stroke-width="1.3"/><polygon points="50,24 72,50 50,76 28,50" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[1720px] left-[22%]', op: 'opacity-[0.075]', drift: 'a', spin: 'ccw', size: 'w-28 h-28', color: 'text-violet-200', svg: '<circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width="1.3" stroke-dasharray="16 8 4 8"/><polygon points="50,30 68,62 32,62" stroke="currentColor" stroke-width="1.1"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[2260px] right-[11%]', op: 'opacity-[0.075]', drift: 'b', spin: 'cw', size: 'w-32 h-32', color: 'text-purple-200', svg: '<polygon points="50,10 90,50 50,90 10,50" stroke="currentColor" stroke-width="1.35"/><circle cx="50" cy="50" r="22" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[2840px] left-[12%]', op: 'opacity-[0.08]', drift: 'c', spin: 'ccw', size: 'w-32 h-32', color: 'text-indigo-200', svg: '<path d="M50 14V86M14 50H86" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/><circle cx="50" cy="50" r="26" stroke="currentColor" stroke-width="1.1" stroke-dasharray="8 6"/>' },
+            { parent: 'contentAmbientBg', pos: 'top-[3340px] right-[18%]', op: 'opacity-[0.075]', drift: 'a', spin: 'cw', size: 'w-28 h-28', color: 'text-slate-300', svg: '<polygon points="50,10 86,30 86,70 50,90 14,70 14,30" stroke="currentColor" stroke-width="1.25" stroke-dasharray="10 5"/><circle cx="50" cy="50" r="10" stroke="currentColor" stroke-width="1.2"/>' },
             { parent: 'aboutAmbientBg', pos: 'top-14 left-[8%]', op: 'opacity-[0.08]', drift: 'b', spin: 'cw', size: 'w-28 h-28', color: 'text-violet-200', svg: '<polygon points="50,8 90,31 90,69 50,92 10,69 10,31" stroke="currentColor" stroke-width="1.3"/><circle cx="50" cy="50" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>' },
             { parent: 'aboutAmbientBg', pos: 'bottom-16 right-[10%]', op: 'opacity-[0.08]', drift: 'a', spin: 'ccw', size: 'w-28 h-28', color: 'text-purple-200', svg: '<polygon points="50,10 90,82 10,82" stroke="currentColor" stroke-width="1.3" stroke-dasharray="7 5"/>' }
         ];
         ambientShapes.forEach((s) => document.getElementById(s.parent)?.insertAdjacentHTML('beforeend', `<div class="bg-geo-drift-${s.drift} absolute ${s.pos} ${s.op}"><svg class="bg-geo-spin-${s.spin} ${s.size} ${s.color}" viewBox="0 0 100 100" fill="none">${s.svg}</svg></div>`));
 
-        ['After Effects', 'Cinema 4D / Blender', 'Premiere Pro', 'Illustrator & Figma', 'Sound Design'].forEach((skill) =>
-            document.getElementById('skillsList').insertAdjacentHTML('beforeend', `<span class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs font-bold text-zinc-200">${skill}</span>`)
-        );
+        ['After Effects', 'Cinema 4D', 'Blender', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma', 'Sound Design']
+            .forEach((skill) => document.getElementById('skillsList')?.insertAdjacentHTML('beforeend', `<span class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200">${skill}</span>`));
 
-        const timelineSections = [
-            ...portfolioCategories.map((c) => ({ target: `cat-${c.id}`, desktop: c.desktopLabel, mobile: c.mobileLabel })),
-            { target: 'cat-3', desktop: 'Banners', mobile: 'Banners' }
-        ];
         const timelineContainer = document.getElementById('timelineContainer');
         const mobileTimelineList = document.getElementById('mobileTimelineList');
         const bannersSectionEl = document.getElementById('cat-3');
 
-        timelineSections.forEach((sec, i) => {
-            const first = i === 0;
-            timelineContainer.insertAdjacentHTML('beforeend', `
-                <button type="button" data-target="${sec.target}" class="timeline-item group relative flex items-center justify-end w-full pr-9 text-right focus:outline-none cursor-pointer">
-                    <span class="timeline-label font-display text-[12px] xl:text-[13px] leading-snug transition-all duration-300 ${first ? 'font-extrabold text-white' : 'font-bold text-zinc-500 group-hover:text-zinc-200'}">${sec.desktop}</span>
-                    <span class="timeline-dot absolute z-10 transition-all duration-300 rounded-full ${first ? 'right-[7px] w-3.5 h-3.5 bg-violet-500 ring-4 ring-violet-500/30' : 'right-[9px] w-2.5 h-2.5 bg-zinc-700 group-hover:bg-zinc-400'}"></span>
-                </button>`);
-            mobileTimelineList.insertAdjacentHTML('beforeend', `
-                <button type="button" data-target="${sec.target}" class="mobile-timeline-item group flex flex-col items-center gap-1.5 text-center focus:outline-none cursor-pointer">
-                    <span class="mobile-timeline-label font-display text-[8px] sm:text-[10px] truncate max-w-[95%] leading-none transition-colors ${first ? 'font-extrabold text-white' : 'font-bold text-zinc-400 group-hover:text-zinc-200'}">${sec.mobile}</span>
-                    <span class="mobile-timeline-dot rounded-full transition-all duration-300 ${first ? 'w-3 h-3 bg-violet-500 ring-4 ring-violet-500/30' : 'w-2.5 h-2.5 bg-zinc-700 group-hover:bg-zinc-400'}"></span>
-                </button>`);
+        [...defaultPortfolioCategories, { id: 3, desktopLabel: 'Banners', mobileLabel: 'Banners' }].forEach((c) => {
+            timelineContainer.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="timeline-item group relative z-10 w-full flex items-center justify-end pr-8 text-right cursor-pointer"><span class="timeline-label font-display text-[12px] xl:text-[13px] font-bold text-zinc-500 group-hover:text-zinc-200 leading-snug transition-all duration-300">${c.desktopLabel}</span><span class="timeline-dot absolute right-[9px] w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
+            mobileTimelineList.insertAdjacentHTML('beforeend', `<button type="button" data-target="cat-${c.id}" class="mobile-timeline-item group flex flex-col items-center justify-end gap-1.5 cursor-pointer py-1"><span class="mobile-timeline-label font-display text-[8px] sm:text-[10px] font-bold text-zinc-400 group-hover:text-zinc-200 truncate max-w-[95%] leading-none transition-colors">${c.mobileLabel}</span><span class="mobile-timeline-dot w-2.5 h-2.5 rounded-full bg-zinc-700 group-hover:bg-zinc-400 transition-all duration-300"></span></button>`);
         });
 
-        /* 2. ГЛОБАЛЬНИЙ СТАН МЕДІА ТА КАРУСЕЛЬ */
         const mediaState = { volume: 0.2, lastVol: 0.2, isMuted: false };
         let isModalOpen = false, activeExpanded = null;
 
         const updateVolumeUI = (btn, slider) => {
             const vol = mediaState.isMuted ? 0 : mediaState.volume;
-            const pct = Math.round(vol * 100);
             btn.innerHTML = (mediaState.isMuted || vol === 0) ? ICONS.volOff : ICONS.volOn;
-            slider.value = String(pct);
-            slider.style.background = `linear-gradient(to top, #c084fc ${pct}%, rgba(255,255,255,0.22) ${pct}%)`;
+            slider.value = Math.round(vol * 100);
+        };
+
+        const flashTapFeedback = (el) => {
+            if (!el) return;
+            el.classList.add('is-tapped');
+            el.blur?.();
+            setTimeout(() => el.classList.remove('is-tapped'), 180);
         };
         const syncAllMedia = () => { carousels.forEach((c) => c.syncMedia()); activeExpanded?.sync?.(); };
         const setGlobalVolume = (v) => {
@@ -572,15 +624,15 @@
                             </span>
                         </div>
                         <div class="carousel-card-controls relative z-20 -mx-3.5 -mb-3.5 sm:-mx-5 sm:-mb-5 p-3.5 sm:p-4 bg-gradient-to-t from-black/85 via-black/45 to-transparent flex items-center justify-between gap-2">
-                            <button type="button" class="card-play-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-colors cursor-pointer">${ICONS.pause}</button>
-                            <div class="flex items-center gap-2">
+                            <button type="button" class="card-play-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.pause}</button>
+                            <div class="card-right-controls flex items-center gap-2">
                                 <div class="volume-control-group relative flex items-center justify-end">
                                     <div class="volume-popover absolute bottom-full left-1/2 mb-2 px-2 py-2.5 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex flex-col items-center">
                                         <input type="range" class="card-volume-slider volume-slider-vertical" min="0" max="100" value="20">
                                     </div>
-                                    <button type="button" class="card-mute-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-colors cursor-pointer">${ICONS.volOn}</button>
+                                    <button type="button" class="card-mute-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.volOn}</button>
                                 </div>
-                                <button type="button" class="card-fullscreen-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-colors cursor-pointer">${ICONS.full}</button>
+                                <button type="button" class="card-fullscreen-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white/15 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.full}</button>
                             </div>
                         </div>`;
 
@@ -638,9 +690,22 @@
                     };
 
                     card.querySelector('.carousel-card-controls').addEventListener('click', (e) => e.stopPropagation());
-                    card.querySelector('.card-fullscreen-btn').addEventListener('click', () => { if (this.activeIndex === idx) openFullscreen(); });
-                    playBtn.addEventListener('click', () => { if (this.activeIndex === idx) { this.isPaused = !this.isPaused; this.lastTime = performance.now(); this.syncMedia(); } });
-                    muteBtn.addEventListener('click', () => { if (this.activeIndex === idx) toggleGlobalMute(); });
+                    card.querySelector('.card-fullscreen-btn').addEventListener('click', (e) => {
+                        flashTapFeedback(e.currentTarget);
+                        if (this.activeIndex === idx) openFullscreen();
+                    });
+                    playBtn.addEventListener('click', (e) => {
+                        flashTapFeedback(e.currentTarget);
+                        if (this.activeIndex === idx) {
+                            this.isPaused = !this.isPaused;
+                            this.lastTime = performance.now();
+                            this.syncMedia();
+                        }
+                    });
+                    muteBtn.addEventListener('click', (e) => {
+                        flashTapFeedback(e.currentTarget);
+                        if (this.activeIndex === idx) toggleGlobalMute();
+                    });
                     volSlider.addEventListener('input', (e) => { if (this.activeIndex === idx) setGlobalVolume(Number(e.target.value) / 100); });
                     track.addEventListener('click', (e) => {
                         e.stopPropagation();
@@ -650,7 +715,14 @@
                         if (vid && vid.duration) vid.currentTime = this.elapsed;
                         this.syncBars();
                     });
-                    card.addEventListener('click', () => (this.activeIndex === idx ? openFullscreen() : this.goTo(idx)));
+                    card.addEventListener('click', () => {
+                        if (this.activeIndex !== idx) return this.goTo(idx);
+                        if (innerWidth < 640 && !card.classList.contains('mobile-controls-revealed')) {
+                            card.classList.add('mobile-controls-revealed');
+                            return;
+                        }
+                        openFullscreen();
+                    });
                     card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); } });
 
                     this.container.appendChild(card); this.cards.push(card);
@@ -754,7 +826,7 @@
                     let rel = (i - this.activeIndex + total) % total;
                     if (rel === total - 1) rel = -1;
                     card.classList.toggle('is-active', rel === 0);
-
+                    if (rel !== 0) card.classList.remove('mobile-controls-revealed');
                     if (this.isWide) {
                         const centerLeft = (sw - w) / 2, sideScale = isMob ? 0.76 : 0.80;
                         const margin = isMob ? Math.max(12, sw * 0.03) : Math.max(28, sw * 0.045);
@@ -790,23 +862,28 @@
 
             portfolioCategories.forEach((cat) => {
                 bannersSectionEl.insertAdjacentHTML('beforebegin', `
-                    <div id="cat-${cat.id}" data-cat-index="${cat.id}" data-carousel-section="true" class="category-section h-screen min-h-[600px] w-full flex flex-col items-center justify-center border-b border-white/5 relative overflow-hidden pt-[124px] pb-5 lg:py-0 lg:pt-16">
-                        <button type="button" data-prev="${cat.id}" class="pointer-events-auto absolute left-3 sm:left-5 xl:left-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Previous">${ICONS.prev}</button>
-                        <button type="button" data-next="${cat.id}" class="pointer-events-auto absolute right-3 sm:right-5 xl:right-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Next">${ICONS.next}</button>
+                    <div id="cat-${cat.id}" data-cat-index="${cat.id}" data-carousel-section="true" class="category-section h-screen min-h-[600px] w-full flex flex-col items-center justify-center border-b border-white/5 relative overflow-hidden pt-[104px] pb-5 lg:py-0 lg:pt-16">
+                        <button type="button" data-prev="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute left-3 sm:left-5 xl:left-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Previous">${ICONS.prev}</button>
+                        <button type="button" data-next="${cat.id}" class="mobile-nav-pill pointer-events-auto absolute right-3 sm:right-5 xl:right-7 top-[58%] lg:top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/55 hover:bg-violet-600/85 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/75 hover:text-white opacity-70 hover:opacity-100 transition-all active:scale-90 cursor-pointer" aria-label="Next">${ICONS.next}</button>
                         <div class="w-full flex flex-col items-center justify-center my-auto">
                             <div class="relative z-20 w-full px-6 text-center mb-3 sm:mb-4 shrink-0 pointer-events-none flex flex-col items-center gap-1.5">
                                 <h2 class="font-display text-base sm:text-xl lg:text-2xl font-black uppercase tracking-wide text-white">${cat.name}</h2>
                                 <span id="carousel-counter-${cat.id}" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-display text-[10px] sm:text-[11px] font-bold tracking-widest text-violet-300">${formatCounter(0, cat.items.length)}</span>
                             </div>
-                            <div id="carousel-${cat.id}" class="carousel-stage relative w-full ${cat.stageClass} flex items-center"></div>
+                            <div id="carousel-stage-${cat.id}" class="carousel-stage w-full ${cat.stageClass}"></div>
                         </div>
                     </div>`);
-                const instance = new StackedDeckCarousel(cat, document.getElementById(`carousel-${cat.id}`));
-                carousels.push(instance);
+                carousels.push(new StackedDeckCarousel(cat, document.getElementById(`carousel-stage-${cat.id}`)));
             });
 
-            document.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', () => carousels[b.dataset.prev]?.prev()));
-            document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', () => carousels[b.dataset.next]?.next()));
+            document.querySelectorAll('[data-prev]').forEach((b) => b.addEventListener('click', (e) => {
+                flashTapFeedback(e.currentTarget);
+                carousels[b.dataset.prev]?.prev();
+            }));
+            document.querySelectorAll('[data-next]').forEach((b) => b.addEventListener('click', (e) => {
+                flashTapFeedback(e.currentTarget);
+                carousels[b.dataset.next]?.next();
+            }));
         }
 
         /* 3. УНІВЕРСАЛЬНИЙ FULLSCREEN ПЕРЕГЛЯД (ВІДЕО + ШОУРІЛ + БАНЕРИ) */
@@ -815,11 +892,11 @@
 
         function getFullscreenRect(aspect) {
             const vw = innerWidth, vh = innerHeight, ratio = parseRatio(aspect), isMob = vw < 640;
-            const padX = isMob ? 16 : 96, padTop = isMob ? 24 : 56, padBottom = isMob ? 84 : 56;
+            const padX = isMob ? 24 : 96, padTop = isMob ? 36 : 56, padBottom = isMob ? 48 : 56;
             const maxW = Math.max(240, vw - padX * 2), maxH = Math.max(220, vh - padTop - padBottom);
             const w = maxW / maxH > ratio ? maxH * ratio : maxW;
             const h = w / ratio;
-            const top = isMob ? Math.max(padTop, (vh - padBottom - h) / 2 + padTop * 0.35) : (vh - h) / 2;
+            const top = (vh - h) / 2;
             return { left: (vw - w) / 2, top, width: w, height: h };
         }
 
@@ -837,12 +914,13 @@
 
             const positionExternalNav = (rect) => {
                 if (!extPrevBtn || !extNextBtn) return;
-                const vw = innerWidth, vh = innerHeight, isMob = vw < 640;
+                const vw = innerWidth, isMob = vw < 640;
                 if (isMob) {
-                    const btnSize = 46, gap = 22;
-                    const topPos = Math.min(vh - btnSize - 16, rect.top + rect.height + 16);
-                    Object.assign(extPrevBtn.style, { top: `${topPos}px`, left: `${vw / 2 - btnSize - gap / 2}px`, right: 'auto' });
-                    Object.assign(extNextBtn.style, { top: `${topPos}px`, left: `${vw / 2 + gap / 2}px`, right: 'auto' });
+                    const btnSize = 42, edgeSafe = 4;
+                    const leftPos = Math.max(edgeSafe, rect.left - btnSize / 2);
+                    const rightPos = Math.min(vw - btnSize - edgeSafe, rect.left + rect.width - btnSize / 2);
+                    Object.assign(extPrevBtn.style, { top: '50%', left: `${leftPos}px`, right: 'auto' });
+                    Object.assign(extNextBtn.style, { top: '50%', left: `${rightPos}px`, right: 'auto' });
                 } else {
                     const btnSize = 48, sideGap = 20, edgeSafe = 16;
                     Object.assign(extPrevBtn.style, { top: '50%', left: `${Math.max(edgeSafe, rect.left - sideGap - btnSize)}px`, right: 'auto' });
@@ -870,27 +948,27 @@
             clone.innerHTML = isImage
                 ? `<img class="expanded-img-el absolute inset-0 w-full h-full object-cover" src="${currentItem.imageUrl}" alt="${currentItem.title}">
                    ${mobileSwipeOverlay}
-                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-4 left-4 z-30 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
-                   <button type="button" class="expanded-close-btn fullscreen-ui-fade absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>`
+                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-3 left-3 sm:top-4 sm:left-4 z-30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
+                   <button type="button" class="expanded-close-btn studio-btn-tap fullscreen-ui-fade absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>`
                 : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} playsinline loop></video>
                    ${mobileSwipeOverlay}
-                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-4 left-4 z-30 px-3 py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
-                   <button type="button" class="expanded-close-btn fullscreen-ui-fade absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>
-                   <div class="expanded-bottom-bar fullscreen-ui-fade absolute bottom-0 inset-x-0 p-4 sm:p-6 pt-12 bg-gradient-to-t from-black/95 via-black/75 to-transparent z-20 flex flex-col gap-3">
-                       <div class="flex flex-col gap-1.5 max-w-3xl pointer-events-none">
-                           <div class="flex flex-wrap items-center gap-2">
-                               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="expanded-tag-text">${currentItem.tag || 'Showreel'}</span></span>
-                               <h3 class="expanded-title-text font-display text-xs sm:text-base font-extrabold uppercase tracking-wide text-white truncate">${currentItem.title}</h3>
+                   ${hasGallery ? `<span class="expanded-counter-badge fullscreen-ui-fade absolute top-3 left-3 sm:top-4 sm:left-4 z-30 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-black/60 border border-white/20 backdrop-blur-md font-display text-[10px] sm:text-xs font-bold tracking-widest text-zinc-100 pointer-events-none">${formatCounter(galleryIndex, gallery.items.length)}</span>` : ''}
+                   <button type="button" class="expanded-close-btn studio-btn-tap fullscreen-ui-fade absolute top-3 right-3 sm:top-4 sm:right-4 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/60 hover:bg-violet-600 border border-white/20 backdrop-blur-md flex items-center justify-center text-white cursor-pointer">${ICONS.close}</button>
+                   <div class="expanded-bottom-bar fullscreen-ui-fade absolute bottom-0 inset-x-0 p-3 sm:p-6 pt-8 sm:pt-12 bg-gradient-to-t from-black/95 via-black/75 to-transparent z-20 flex flex-col gap-2 sm:gap-3">
+                       <div class="flex flex-col gap-1 sm:gap-1.5 max-w-3xl pointer-events-none">
+                           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="expanded-tag-text">${currentItem.tag || 'Showreel'}</span></span>
+                               <h3 class="expanded-title-text font-display text-[11px] sm:text-base font-extrabold uppercase tracking-wide text-white truncate">${currentItem.title}</h3>
                            </div>
-                           <p class="expanded-desc-text text-xs sm:text-sm text-zinc-300/90 leading-relaxed line-clamp-3 ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
-                           <div class="expanded-tools-list flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>
+                           <p class="expanded-desc-text text-[11px] sm:text-sm text-zinc-300/90 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3 ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
+                           <div class="expanded-tools-list hidden sm:flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>
                        </div>
-                       <div class="expanded-progress-track group/bar w-full py-2 -my-2 cursor-pointer"><div class="w-full h-1.5 sm:h-2 bg-white/20 rounded-full overflow-hidden"><div class="expanded-progress-bar h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 w-0"></div></div></div>
+                       <div class="expanded-progress-track group/bar w-full py-1.5 sm:py-2 -my-1.5 sm:-my-2 cursor-pointer"><div class="w-full h-1 sm:h-2 bg-white/20 rounded-full overflow-hidden"><div class="expanded-progress-bar h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 w-0"></div></div></div>
                        <div class="flex items-center justify-between gap-3">
-                           <button type="button" class="expanded-play-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center cursor-pointer">${paused ? ICONS.play : ICONS.pause}</button>
+                           <button type="button" class="expanded-play-btn studio-btn-tap w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${paused ? ICONS.play : ICONS.pause}</button>
                            <div class="volume-control-group relative flex items-center justify-end">
                                <div class="volume-popover absolute bottom-full left-1/2 mb-2.5 px-2.5 py-3 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex flex-col items-center"><input type="range" class="expanded-volume-slider volume-slider-vertical" min="0" max="100" value="20"></div>
-                               <button type="button" class="expanded-mute-btn w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center cursor-pointer">${ICONS.volOn}</button>
+                               <button type="button" class="expanded-mute-btn studio-btn-tap w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.volOn}</button>
                            </div>
                        </div>
                    </div>`;
@@ -910,7 +988,7 @@
             requestAnimationFrame(() => applyRect(initialTargetRect));
 
             if (hasGallery) {
-                const navBtnClass = 'fullscreen-ext-nav w-[46px] h-[46px] sm:w-12 sm:h-12 rounded-full border border-white/20 bg-black/65 hover:bg-violet-600/90 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/85 hover:text-white shadow-2xl shadow-black/70 cursor-pointer';
+                const navBtnClass = 'fullscreen-ext-nav w-[42px] h-[42px] sm:w-12 sm:h-12 rounded-full border border-white/20 bg-black/65 hover:bg-violet-600/90 hover:border-violet-400 backdrop-blur-md flex items-center justify-center text-white/85 hover:text-white shadow-2xl shadow-black/70 cursor-pointer';
                 extPrevBtn = Object.assign(document.createElement('button'), { type: 'button', className: navBtnClass, innerHTML: ICONS.prev });
                 extNextBtn = Object.assign(document.createElement('button'), { type: 'button', className: navBtnClass, innerHTML: ICONS.next });
                 extPrevBtn.setAttribute('aria-label', 'Попередній елемент');
@@ -925,13 +1003,25 @@
                 }, 1000);
             }
 
+            const getAutoHideDelay = () => (innerWidth < 640 ? 5000 : 1100);
             const showUI = () => {
                 clone.classList.remove('controls-hidden');
                 clearTimeout(hideTimer);
-                hideTimer = setTimeout(() => { if (!overControls && !paused) clone.classList.add('controls-hidden'); }, 1100);
+                hideTimer = setTimeout(() => { if (!overControls && !paused) clone.classList.add('controls-hidden'); }, getAutoHideDelay());
             };
+            const hideUI = () => {
+                clearTimeout(hideTimer);
+                clone.classList.add('controls-hidden');
+            };
+
             clone.addEventListener('mousemove', showUI, { passive: true });
-            clone.addEventListener('touchstart', showUI, { passive: true });
+            clone.addEventListener('click', () => {
+                if (innerWidth < 640) {
+                    clone.classList.contains('controls-hidden') ? showUI() : hideUI();
+                } else {
+                    showUI();
+                }
+            });
             showUI();
 
             let vid = null, img = null, animId = null, sync = null;
@@ -967,8 +1057,8 @@
                 });
                 sync();
 
-                playBtn.addEventListener('click', () => { paused = !paused; sync(); showUI(); });
-                muteBtn.addEventListener('click', () => { toggleGlobalMute(); showUI(); });
+                playBtn.addEventListener('click', (e) => { flashTapFeedback(e.currentTarget); paused = !paused; sync(); showUI(); });
+                muteBtn.addEventListener('click', (e) => { flashTapFeedback(e.currentTarget); toggleGlobalMute(); showUI(); });
                 slider.addEventListener('input', (e) => { setGlobalVolume(Number(e.target.value) / 100); showUI(); });
                 track.addEventListener('click', (e) => {
                     const r = track.getBoundingClientRect();
@@ -1037,8 +1127,8 @@
             };
 
             if (hasGallery && extPrevBtn && extNextBtn) {
-                extPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateGallery(-1); });
-                extNextBtn.addEventListener('click', (e) => { e.stopPropagation(); navigateGallery(1); });
+                extPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); flashTapFeedback(e.currentTarget); navigateGallery(-1); });
+                extNextBtn.addEventListener('click', (e) => { e.stopPropagation(); flashTapFeedback(e.currentTarget); navigateGallery(1); });
 
                 let touchStartX = 0, touchStartY = 0;
                 clone.addEventListener('touchstart', (e) => {
