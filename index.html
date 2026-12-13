@@ -48,6 +48,7 @@
         @keyframes pulse-ring { 0% { transform: scale(.95); opacity: .75; } 70%, 100% { transform: scale(1.36); opacity: 0; } }
         @keyframes swipe-hint-motion { 0%, 100% { transform: translateX(0) rotate(0deg); opacity: .45; } 25% { transform: translateX(-18px) rotate(-8deg); opacity: .95; } 75% { transform: translateX(18px) rotate(8deg); opacity: .95; } }
         @keyframes swipe-hint-fadeout { 0% { opacity: 0; transform: scale(.92); } 15%, 80% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(.96); } }
+        @keyframes details-callout-bob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(2px, 3px); } }
 
         .animate-aura-slow { animation: aura-breathe 16s ease-in-out infinite alternate; will-change: transform, opacity; }
         .animate-aura-slower { animation: aura-breathe 22s ease-in-out infinite alternate-reverse; will-change: transform, opacity; }
@@ -58,6 +59,8 @@
         .bg-geo-spin-ccw { animation: geo-spin 42s linear infinite reverse; transform-origin: center; }
         .mobile-swipe-hint { animation: swipe-hint-fadeout 3.6s cubic-bezier(.22,1,.36,1) forwards; }
         .mobile-swipe-hand { animation: swipe-hint-motion 1.5s ease-in-out infinite; }
+        .details-callout-hint { animation: swipe-hint-fadeout 4.2s cubic-bezier(.22,1,.36,1) forwards; }
+        .details-callout-bob { animation: details-callout-bob 1.5s ease-in-out infinite; }
 
         /* TIMELINES & PLAY RING */
         .timeline-fade-vertical { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 16%, black 84%, transparent 100%); }
@@ -197,7 +200,7 @@
 
     <!-- HERO SECTION -->
     <section id="home" class="relative w-full h-screen min-h-[620px] flex items-center justify-center overflow-hidden bg-[#07070c]">
-        <video id="heroShowreelVideo" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 transition-opacity duration-700 blur-[1px] saturate-90 scale-[1.02]" src="https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/AE%20edition%20shworeal.mp4" autoplay muted loop playsinline preload="auto"></video>
+        <video id="heroShowreelVideo" class="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-0 transition-opacity duration-700 blur-[1px] saturate-90 scale-[1.02]" src="https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/AE%20edition%20shworeal.mp4" autoplay muted loop playsinline preload="metadata"></video>
         <div class="absolute inset-0 pointer-events-none opacity-[0.89]" aria-hidden="true">
             <div class="hero-grid-overlay absolute inset-0 pointer-events-none"></div>
         </div>
@@ -396,7 +399,8 @@
             pause: `<svg class="w-4 h-4 pointer-events-none" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>`,
             volOn: `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>`,
             volOff: `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/></svg>`,
-            full: `<svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`,
+            full: `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>`,
+            exitFull: `<svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>`,
             close: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`,
             prev: `<svg class="w-5 h-5 sm:w-6 sm:h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>`,
             next: `<svg class="w-5 h-5 sm:w-6 sm:h-6 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`
@@ -495,10 +499,11 @@
         const aboutSectionEl = $('about');
         let cachedCategorySections = [];
 
-        /* 2. GLOBAL AUDIO & CAROUSEL DECK */
+        /* 2. GLOBAL AUDIO & CAROUSEL DECK WITH SMART R2 BANDWIDTH / DECODER POOLING */
         const mediaState = { volume: 0.2, lastVol: 0.2, isMuted: false };
         let isModalOpen = false, activeExpanded = null, isHeroInView = true;
         const heroVid = $('heroShowreelVideo');
+        const HERO_SHOWREEL_SRC = heroVid?.getAttribute('src') || '';
         const carousels = [];
 
         const updateVolumeUI = (btn, slider) => {
@@ -517,8 +522,20 @@
         };
         const syncAllMedia = () => {
             if (heroVid) {
-                if (isHeroInView && !isModalOpen && !document.hidden) heroVid.play().catch(() => {});
-                else heroVid.pause();
+                if (isHeroInView && !isModalOpen && !document.hidden) {
+                    if (!heroVid.getAttribute('src') && HERO_SHOWREEL_SRC) {
+                        heroVid.setAttribute('src', HERO_SHOWREEL_SRC);
+                        heroVid.load();
+                    }
+                    heroVid.play().catch(() => {});
+                } else {
+                    heroVid.pause();
+                    // Release R2 connection when fullscreen modal opens so 100% bandwidth goes to selected video
+                    if (isModalOpen && heroVid.getAttribute('src')) {
+                        heroVid.removeAttribute('src');
+                        heroVid.load();
+                    }
+                }
             }
             carousels.forEach((c) => c.syncMedia());
             activeExpanded?.sync?.();
@@ -546,51 +563,103 @@
                 this.container = container;
                 this.counterEl = $(`carousel-counter-${cat.id}`);
                 this.activeIndex = 0;
-                this.cards = []; this.bars = []; this.videos = []; this.ctrls = [];
+                this.cards = []; this.bars = []; this.videos = []; this.ctrls = []; this.videoUrls = [];
+                this.retryCounts = new Map();
                 this.durations = cat.items.map((i) => parseDuration(i.duration));
                 this.ratios = cat.items.map((i) => parseRatio(i.aspect || cat.aspect));
                 this.isWide = cat.aspect === '16:9';
-                this.isInView = false; this.isPaused = false; this.elapsed = 0; this.lastTime = null; this.rafId = null;
-                this.io = null; this.ro = null;
+                this.isInView = false;
+                this.isNearView = false;
+                this.isPaused = false; this.elapsed = 0; this.lastTime = null; this.rafId = null;
+                this.io = null; this.prefetchIo = null; this.ro = null;
                 this.init();
+            }
+
+            // Determine if slide index is within active window (activeIndex and immediate neighbors -1 / +1)
+            isIndexInActiveWindow(idx) {
+                const total = this.cards.length;
+                if (total <= 3) return true;
+                const prevIdx = (this.activeIndex - 1 + total) % total;
+                const nextIdx = (this.activeIndex + 1) % total;
+                return idx === this.activeIndex || idx === prevIdx || idx === nextIdx;
+            }
+
+            // Attach or detach video src dynamically to stay strictly within browser HTTP connection & decoder limits
+            manageVideoSource(idx) {
+                const vid = this.videos[idx];
+                const url = this.videoUrls[idx];
+                if (!vid || !url) return;
+
+                const shouldKeepLoaded = !isModalOpen && (this.isInView || this.isNearView) && this.isIndexInActiveWindow(idx);
+                const currentSrc = vid.getAttribute('src');
+
+                if (shouldKeepLoaded) {
+                    const desiredPreload = (idx === this.activeIndex && this.isInView) ? 'auto' : 'metadata';
+                    if (vid.preload !== desiredPreload) vid.preload = desiredPreload;
+                    if (currentSrc !== url) {
+                        vid.setAttribute('src', url);
+                        vid.load();
+                    }
+                } else if (currentSrc) {
+                    vid.pause();
+                    vid.removeAttribute('src');
+                    vid.load();
+                    const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
+                    if (posterEl) posterEl.style.opacity = '1';
+                }
             }
 
             init() {
                 this.data.items.forEach((item, idx) => {
                     const videoUrl = resolveVideoUrl(item.video);
                     const previewUrl = resolvePreviewUrl(item);
+                    this.videoUrls.push(videoUrl);
+
                     const card = document.createElement('div');
-                    card.className = 'carousel-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#121218] flex flex-col justify-between p-3 sm:p-5';
+                    card.className = `carousel-card rounded-2xl sm:rounded-3xl overflow-hidden border border-white/15 bg-[#121218] flex flex-col justify-between ${this.isWide ? 'p-2.5 sm:p-5' : 'p-3 sm:p-5'}`;
                     card.style.aspectRatio = this.isWide ? '16 / 9' : '9 / 16';
                     card.style.background = cardGradient(item.colors);
                     card.setAttribute('role', 'button');
                     card.setAttribute('tabindex', '0');
 
+                    const topGradClass = this.isWide ? 'h-11 sm:h-28' : 'h-16 sm:h-28';
+                    const bottomGradClass = this.isWide ? 'h-14 sm:h-36' : 'h-24 sm:h-36';
+                    const metaHideWideMobile = this.isWide ? 'hidden sm:inline-flex' : 'inline-flex';
+                    const titleHideWideMobile = this.isWide ? 'hidden sm:block' : 'block';
+                    const btnSizeClass = this.isWide ? 'w-7 h-7 sm:w-9 sm:h-9' : 'w-8 h-8 sm:w-9 sm:h-9';
+                    const inlineWideTitleHtml = this.isWide
+                        ? `<span class="sm:hidden flex-1 min-w-0 px-1.5 text-center font-display text-[10px] font-extrabold uppercase tracking-wide text-white truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] pointer-events-none">${item.title}</span>`
+                        : '';
+
+                    // CRITICAL: Never set src in initial HTML and always default to preload="none"
                     card.innerHTML = `
                         ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
-                        ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" src="${videoUrl}" playsinline muted preload="metadata"></video>` : ''}
-                        <div class="carousel-hover-meta pointer-events-none absolute inset-x-0 top-0 h-20 sm:h-28 bg-gradient-to-b from-black/65 via-black/20 to-transparent z-[5]"></div>
-                        <div class="carousel-bottom-fade carousel-hover-meta pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-black/90 via-black/45 to-transparent z-[5] opacity-0 transition-opacity duration-300"></div>
-                        <div class="relative z-10 w-full pt-0.5 flex flex-col gap-1.5 sm:gap-2">
+                        ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" playsinline muted preload="none"></video>` : ''}
+                        <div class="carousel-hover-meta pointer-events-none absolute inset-x-0 top-0 ${topGradClass} bg-gradient-to-b from-black/60 via-black/15 to-transparent z-[5]"></div>
+                        <div class="carousel-bottom-fade carousel-hover-meta pointer-events-none absolute inset-x-0 bottom-0 ${bottomGradClass} bg-gradient-to-t from-black/85 via-black/40 to-transparent z-[5] opacity-0 transition-opacity duration-300"></div>
+                        <div class="relative z-10 w-full pt-0.5 flex flex-col gap-1 sm:gap-2">
                             <div class="carousel-progress-track group/bar w-full py-2 -my-2 cursor-pointer" role="progressbar">
-                                <div class="w-full h-1 sm:h-1.5 rounded-full bg-white/25 overflow-hidden backdrop-blur-sm group-hover/bar:h-2 transition-all">
+                                <div class="w-full h-[2px] sm:h-1 rounded-full bg-white/25 overflow-hidden backdrop-blur-sm group-hover/bar:h-1.5 transition-all">
                                     <div class="carousel-progress-fill h-full w-0 rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400"></div>
                                 </div>
                             </div>
-                            <span class="carousel-hover-meta self-start inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100 pointer-events-none">
+                            <span class="carousel-hover-meta ${metaHideWideMobile} self-start items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100 pointer-events-none">
                                 <span class="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-violet-400"></span><span>${item.tag}</span>
                             </span>
                         </div>
-                        <div class="relative z-10 w-full flex flex-col gap-2">
-                            <h3 class="carousel-hover-meta font-display text-xs sm:text-sm lg:text-base font-extrabold uppercase tracking-wide text-white line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] pointer-events-none">${item.title}</h3>
-                            <div class="carousel-controls flex items-center justify-between gap-2">
-                                <button type="button" class="carousel-play-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Play or Pause">${ICONS.pause}</button>
-                                <div class="carousel-extra-controls flex items-center gap-1.5 sm:opacity-100 opacity-0 pointer-events-none sm:pointer-events-auto transition-opacity duration-300">
+                        <div class="relative z-10 w-full flex flex-col gap-1.5 sm:gap-2">
+                            <h3 class="carousel-hover-meta ${titleHideWideMobile} font-display text-[10px] leading-tight sm:text-sm lg:text-base font-extrabold uppercase tracking-wide text-white line-clamp-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] pointer-events-none">${item.title}</h3>
+                            <div class="carousel-controls flex items-center justify-between gap-1.5 sm:gap-2">
+                                <button type="button" class="carousel-play-btn studio-btn-tap shrink-0 ${btnSizeClass} rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Play or Pause">${ICONS.pause}</button>
+                                ${inlineWideTitleHtml}
+                                <div class="carousel-extra-controls shrink-0 flex items-center gap-1.5 sm:opacity-100 opacity-0 pointer-events-none sm:pointer-events-auto transition-opacity duration-300">
                                     <div class="volume-control-group relative flex items-center">
                                         <div class="volume-popover hidden sm:flex absolute bottom-full left-1/2 mb-2 px-2 py-2.5 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex-col items-center"><input type="range" class="carousel-volume-slider volume-slider-vertical" min="0" max="100" value="20"></div>
-                                        <button type="button" class="carousel-mute-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Mute or Unmute">${ICONS.volOn}</button>
+                                        <button type="button" class="carousel-mute-btn studio-btn-tap ${btnSizeClass} rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Mute or Unmute">${ICONS.volOn}</button>
                                     </div>
-                                    <button type="button" class="carousel-full-btn studio-btn-tap w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Fullscreen">${ICONS.full}</button>
+                                    <div class="carousel-full-anchor relative flex items-center">
+                                        <button type="button" class="carousel-full-btn studio-btn-tap ${btnSizeClass} rounded-full bg-black/55 hover:bg-violet-600 border border-white/20 backdrop-blur-md text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Fullscreen and project details">${ICONS.full}</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>`;
@@ -629,9 +698,34 @@
                             this.render(true);
                         }
                     });
+                    // Only hide poster when the video genuinely begins rendering frames
                     vid?.addEventListener('playing', () => {
+                        this.retryCounts.set(idx, 0);
+                        if (vid.readyState >= 2) {
+                            const posterEl = card.querySelector('.carousel-poster-img');
+                            if (posterEl) posterEl.style.opacity = '0';
+                        }
+                    });
+                    // Clean recovery if R2 range request stalls or drops
+                    const recoverStream = () => {
                         const posterEl = card.querySelector('.carousel-poster-img');
-                        if (posterEl) posterEl.style.opacity = '0';
+                        if (posterEl) posterEl.style.opacity = '1';
+                        if (!vid.getAttribute('src') || idx !== this.activeIndex || !this.isInView || this.isPaused || isModalOpen) return;
+                        const attempts = this.retryCounts.get(idx) || 0;
+                        if (attempts >= 3) return;
+                        this.retryCounts.set(idx, attempts + 1);
+                        setTimeout(() => {
+                            if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen && vid.getAttribute('src')) {
+                                const resumeAt = vid.currentTime || 0;
+                                vid.load();
+                                if (resumeAt > 0.2) vid.currentTime = resumeAt;
+                                vid.play().catch(() => {});
+                            }
+                        }, 900 * (attempts + 1));
+                    };
+                    vid?.addEventListener('error', recoverStream);
+                    vid?.addEventListener('stalled', () => {
+                        if (vid.readyState < 3) recoverStream();
                     });
 
                     const openFullscreen = () => {
@@ -653,9 +747,10 @@
                             onCollapse: ({ elapsed, paused }) => {
                                 const dur = this.durations[this.activeIndex] || 15;
                                 this.elapsed = elapsed % dur; this.isPaused = paused; this.lastTime = performance.now();
+                                this.syncMedia();
                                 const activeVid = this.videos[this.activeIndex];
                                 if (activeVid && activeVid.duration > 0) activeVid.currentTime = this.elapsed % activeVid.duration;
-                                this.syncMedia(); this.syncBars();
+                                this.syncBars();
                             }
                         });
                     };
@@ -718,10 +813,24 @@
                     if (Math.abs(diff) > 40) diff < 0 ? this.next() : this.prev();
                 }, { passive: true });
 
+                const sectionEl = this.container.closest('.category-section');
+
+                // Prefetch observer: prepares active + neighbor metadata when section approaches viewport
+                this.prefetchIo = new IntersectionObserver((entries) => {
+                    entries.forEach((e) => {
+                        if (this.isNearView !== e.isIntersecting) {
+                            this.isNearView = e.isIntersecting;
+                            this.syncMedia();
+                        }
+                    });
+                }, { rootMargin: '450px 0px', threshold: 0 });
+                this.prefetchIo.observe(sectionEl);
+
+                // Active playback observer: plays active card only when section is actually visible
                 this.io = new IntersectionObserver((entries) => {
                     entries.forEach((e) => this.setInView(e.isIntersecting && e.intersectionRatio >= 0.45));
                 }, { threshold: [0, 0.45] });
-                this.io.observe(this.container.closest('.category-section'));
+                this.io.observe(sectionEl);
 
                 this.ro = new ResizeObserver(() => this.render(true));
                 this.ro.observe(this.container);
@@ -731,6 +840,7 @@
 
             destroy() {
                 this.io?.disconnect();
+                this.prefetchIo?.disconnect();
                 this.ro?.disconnect();
                 cancelAnimationFrame(this.rafId);
                 this.rafId = null;
@@ -744,14 +854,17 @@
                     if (ctrl?.playBtn) ctrl.playBtn.innerHTML = (idx === this.activeIndex && !this.isPaused) ? ICONS.pause : ICONS.play;
                     if (ctrl?.muteBtn && ctrl?.volSlider) updateVolumeUI(ctrl.muteBtn, ctrl.volSlider);
                     if (!vid) return;
+
+                    this.manageVideoSource(idx);
+
                     const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
-                    if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen) {
+                    if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen && vid.getAttribute('src')) {
                         vid.volume = vol; vid.muted = mediaState.isMuted || vol === 0;
                         vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
                     } else {
                         vid.muted = true; vid.pause();
                         if (idx !== this.activeIndex) {
-                            vid.currentTime = 0;
+                            if (vid.readyState >= 1) vid.currentTime = 0;
                             if (posterEl) posterEl.style.opacity = '1';
                             if (ctrl?.bottomFade && ctrl?.extraCtrls) {
                                 ctrl.bottomFade.classList.replace('opacity-100', 'opacity-0');
@@ -767,8 +880,55 @@
                 if (this.isInView === visible) return;
                 this.isInView = visible;
                 this.syncMedia();
-                if (visible) { this.lastTime = performance.now(); this.loop(); }
-                else { cancelAnimationFrame(this.rafId); this.rafId = null; }
+                if (visible) {
+                    this.maybeShowDetailsHint();
+                    this.lastTime = performance.now();
+                    this.loop();
+                } else {
+                    cancelAnimationFrame(this.rafId);
+                    this.rafId = null;
+                }
+            }
+
+            maybeShowDetailsHint() {
+                if (this.data.id !== 0) return;
+                try {
+                    if (sessionStorage.getItem('sm_details_hint_shown')) return;
+                    sessionStorage.setItem('sm_details_hint_shown', '1');
+                } catch (_) {}
+
+                const activeCard = this.cards[this.activeIndex];
+                const fullAnchor = activeCard?.querySelector('.carousel-full-anchor');
+                const extraCtrls = activeCard?.querySelector('.carousel-extra-controls');
+                const bottomFade = activeCard?.querySelector('.carousel-bottom-fade');
+                if (!activeCard || !fullAnchor) return;
+
+                // Reveal controls briefly on mobile so the arrow points to the visible fullscreen button
+                if (isMobile() && extraCtrls && bottomFade) {
+                    bottomFade.classList.replace('opacity-0', 'opacity-100');
+                    extraCtrls.classList.replace('opacity-0', 'opacity-100');
+                    extraCtrls.classList.replace('pointer-events-none', 'pointer-events-auto');
+                    setTimeout(() => {
+                        if (!activeCard.matches(':hover')) {
+                            bottomFade.classList.replace('opacity-100', 'opacity-0');
+                            extraCtrls.classList.replace('opacity-100', 'opacity-0');
+                            extraCtrls.classList.replace('pointer-events-auto', 'pointer-events-none');
+                        }
+                    }, 4200);
+                }
+
+                const hintEl = document.createElement('div');
+                hintEl.className = 'details-callout-hint absolute bottom-full right-1 mb-1.5 z-30 pointer-events-none select-none flex flex-col items-end';
+                hintEl.innerHTML = `
+                    <div class="details-callout-bob flex flex-col items-end">
+                        <span class="px-2 py-0.5 rounded-full bg-black/75 border border-violet-400/50 backdrop-blur-md font-display text-[9px] sm:text-[10px] font-bold tracking-wider text-white shadow-[0_4px_16px_rgba(124,58,237,0.45)] mr-3">Details</span>
+                        <svg class="w-7 h-6 sm:w-8 sm:h-7 text-violet-300 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] mr-2.5 -mt-0.5" viewBox="0 0 36 30" fill="none">
+                            <path d="M4 3 C14 4, 23 11, 27 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M21 20 L27.3 25 L31 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>`;
+                fullAnchor.appendChild(hintEl);
+                setTimeout(() => hintEl.remove(), 4300);
             }
 
             loop() {
@@ -952,22 +1112,26 @@
 
             clone.innerHTML = isImage
                 ? `<img class="expanded-img-el absolute inset-0 w-full h-full object-cover" src="${currentItem.imageUrl}" alt="${escAttr(currentItem.title)}">${topControlsHtml}`
-                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} playsinline loop></video>${topControlsHtml}
-                   <div class="expanded-bottom-bar fullscreen-ui-fade absolute bottom-0 inset-x-0 p-3 sm:p-6 pt-8 sm:pt-12 bg-gradient-to-t from-black/95 via-black/75 to-transparent z-20 flex flex-col gap-2 sm:gap-3">
+                : `<video class="expanded-video-el absolute inset-0 w-full h-full object-contain bg-black" src="${currentItem.videoUrl}" ${currentItem.posterUrl ? `poster="${currentItem.posterUrl}"` : ''} preload="auto" playsinline loop></video>${topControlsHtml}
+                   <div class="expanded-bottom-bar fullscreen-ui-fade absolute bottom-0 inset-x-0 p-2.5 sm:p-6 pt-6 sm:pt-12 bg-gradient-to-t from-black/90 via-black/65 to-transparent z-20 flex flex-col gap-1.5 sm:gap-3">
                        <div class="expanded-inline-info flex flex-col gap-1 sm:gap-1.5 max-w-3xl pointer-events-none">
                            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="expanded-tag-text">${currentItem.tag || 'Showreel'}</span></span>
-                               <h3 class="expanded-title-text font-display text-[11px] sm:text-base font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
+                               <span class="inline-flex items-center gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/55 border border-white/20 backdrop-blur-md font-display text-[7px] sm:text-[10px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="expanded-tag-text">${currentItem.tag || 'Showreel'}</span></span>
+                               <h3 class="expanded-title-text font-display text-[10px] leading-tight sm:text-base font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
                            </div>
                            <p class="expanded-desc-text text-[11px] sm:text-sm text-zinc-300/90 leading-snug sm:leading-relaxed line-clamp-3 sm:line-clamp-4 ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
                            <div class="expanded-tools-list flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>
                        </div>
-                       <div class="expanded-progress-track group/bar w-full py-1.5 sm:py-2 -my-1.5 sm:-my-2 cursor-pointer"><div class="w-full h-1 sm:h-2 bg-white/20 rounded-full overflow-hidden"><div class="expanded-progress-bar h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 w-0"></div></div></div>
-                       <div class="flex items-center justify-between gap-3">
-                           <button type="button" class="expanded-play-btn studio-btn-tap w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${paused ? ICONS.play : ICONS.pause}</button>
-                           <div class="volume-control-group relative flex items-center justify-end">
-                               <div class="volume-popover absolute bottom-full left-1/2 mb-2.5 px-2.5 py-3 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex flex-col items-center"><input type="range" class="expanded-volume-slider volume-slider-vertical" min="0" max="100" value="20"></div>
-                               <button type="button" class="expanded-mute-btn studio-btn-tap w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.volOn}</button>
+                       <div class="expanded-progress-track group/bar w-full py-2 -my-2 cursor-pointer"><div class="w-full h-[2px] sm:h-[3px] group-hover/bar:h-1.5 bg-white/20 rounded-full overflow-hidden transition-all"><div class="expanded-progress-bar h-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 w-0"></div></div></div>
+                       <div class="flex items-center justify-between gap-2 sm:gap-3">
+                           <button type="button" class="expanded-play-btn studio-btn-tap shrink-0 w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${paused ? ICONS.play : ICONS.pause}</button>
+                           <span class="expanded-bar-title hidden flex-1 min-w-0 px-2 text-center font-display text-[10px] font-extrabold uppercase tracking-wide text-white truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] pointer-events-none">${currentItem.title}</span>
+                           <div class="shrink-0 flex items-center justify-end gap-1.5 sm:gap-2">
+                               <div class="volume-control-group relative flex items-center">
+                                   <div class="volume-popover absolute bottom-full left-1/2 mb-2.5 px-2.5 py-3 rounded-2xl bg-black/85 border border-white/15 backdrop-blur-xl shadow-xl flex flex-col items-center"><input type="range" class="expanded-volume-slider volume-slider-vertical" min="0" max="100" value="20"></div>
+                                   <button type="button" class="expanded-mute-btn studio-btn-tap w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer">${ICONS.volOn}</button>
+                               </div>
+                               <button type="button" class="expanded-minimize-btn studio-btn-tap w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-violet-600 border border-white/15 text-white flex items-center justify-center transition-all cursor-pointer" aria-label="Exit fullscreen">${ICONS.exitFull}</button>
                            </div>
                        </div>
                    </div>`;
@@ -978,19 +1142,28 @@
 
             if (!isImage) {
                 extInfoEl = document.createElement('div');
-                extInfoEl.className = 'expanded-ext-info fullscreen-ui-fade fixed z-[96] hidden flex flex-col gap-2 pointer-events-none';
+                extInfoEl.className = 'expanded-ext-info fullscreen-ui-fade fixed z-[96] hidden flex flex-col gap-1.5 pointer-events-none';
                 extInfoEl.innerHTML = `
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md font-display text-[8px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="ext-tag-text">${currentItem.tag || 'Showreel'}</span></span>
-                        <h3 class="ext-title-text font-display text-xs font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
+                        <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-black/65 border border-white/20 backdrop-blur-md font-display text-[7px] font-bold uppercase tracking-wider text-zinc-100"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span><span class="ext-tag-text">${currentItem.tag || 'Showreel'}</span></span>
+                        <h3 class="ext-title-text font-display text-[11px] leading-tight font-extrabold uppercase tracking-wide text-white">${currentItem.title}</h3>
                     </div>
-                    <p class="ext-desc-text text-xs text-zinc-300/95 leading-relaxed ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
+                    <p class="ext-desc-text text-[11px] text-zinc-300/95 leading-relaxed ${currentItem.description ? '' : 'hidden'}">${currentItem.description || ''}</p>
                     <div class="ext-tools-list flex flex-wrap items-center gap-1.5 pt-0.5 ${currentItem.tools?.length ? '' : 'hidden'}">${renderToolsBadges(currentItem.tools)}</div>`;
                 document.body.appendChild(extInfoEl);
             }
 
             const syncInfoLayout = () => {
-                clone.querySelector('.expanded-inline-info')?.classList.toggle('hidden', isExternalInfoMode());
+                const extMode = isExternalInfoMode();
+                clone.querySelector('.expanded-inline-info')?.classList.toggle('hidden', extMode);
+                clone.querySelector('.expanded-bar-title')?.classList.toggle('hidden', !extMode);
+                const bottomBarEl = clone.querySelector('.expanded-bottom-bar');
+                if (bottomBarEl) {
+                    bottomBarEl.classList.toggle('p-2', extMode);
+                    bottomBarEl.classList.toggle('pt-4', extMode);
+                    bottomBarEl.classList.toggle('p-2.5', !extMode);
+                    bottomBarEl.classList.toggle('pt-6', !extMode);
+                }
                 positionExternalElements(getFullscreenRect(currentAspect));
             };
 
@@ -1078,10 +1251,24 @@
                     }
                     if (paused) vid.pause();
                 });
+
+                // Error recovery inside fullscreen modal
+                let modalRetries = 0;
+                vid.addEventListener('error', () => {
+                    if (modalRetries >= 2 || !activeExpanded) return;
+                    modalRetries++;
+                    setTimeout(() => {
+                        if (!activeExpanded) return;
+                        vid.load();
+                        if (!paused) vid.play().catch(() => {});
+                    }, 800 * modalRetries);
+                });
+
                 sync();
 
                 playBtn.addEventListener('click', (e) => { flashTapFeedback(e.currentTarget); paused = !paused; sync(); showUI(); });
                 muteBtn.addEventListener('click', (e) => { flashTapFeedback(e.currentTarget); toggleGlobalMute(); showUI(); });
+                clone.querySelector('.expanded-minimize-btn')?.addEventListener('click', (e) => { e.stopPropagation(); flashTapFeedback(e.currentTarget); collapseFullscreen(); });
                 slider.addEventListener('input', (e) => { setGlobalVolume(Number(e.target.value) / 100); showUI(); });
                 track.addEventListener('click', (e) => {
                     const r = track.getBoundingClientRect();
@@ -1126,6 +1313,8 @@
                     clone.querySelector('.expanded-progress-bar').style.width = '0%';
                     const toolsHtml = renderToolsBadges(nextItem.tools);
                     const hasTools = Boolean(nextItem.tools?.length);
+                    const barTitleEl = clone.querySelector('.expanded-bar-title');
+                    if (barTitleEl) barTitleEl.textContent = nextItem.title;
 
                     [clone, extInfoEl].forEach((root, idx) => {
                         if (!root) return;
@@ -1173,7 +1362,7 @@
                 cleanup: () => {
                     clearTimeout(hideTimer); clearTimeout(navDelayTimer); clearTimeout(hintTimer);
                     cancelAnimationFrame(animId);
-                    vid?.pause();
+                    if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); }
                     extPrevBtn?.remove(); extNextBtn?.remove(); extInfoEl?.remove();
                 }
             };
@@ -1214,10 +1403,16 @@
         $('openShowreelBtn').addEventListener('click', (e) => {
             expandMediaToFullscreen({
                 sourceEl: e.currentTarget, hideSource: false,
-                item: { title: 'Smooth.Motion — Showreel 2026', tag: 'Showreel', tools: ['After Effects', 'Cinema 4D', 'Premiere Pro', 'Sound Design'], videoUrl: heroVid.src, description: 'A curated montage of commercial motion design, kinetic typography, 2D/3D product animations, and brand reveals produced for international digital campaigns.' },
+                item: { title: 'Smooth.Motion — Showreel 2026', tag: 'Showreel', tools: ['After Effects', 'Cinema 4D', 'Premiere Pro', 'Sound Design'], videoUrl: HERO_SHOWREEL_SRC, description: 'A curated montage of commercial motion design, kinetic typography, 2D/3D product animations, and brand reveals produced for international digital campaigns.' },
                 aspect: heroVid.videoWidth ? heroVid.videoWidth / heroVid.videoHeight : '16:9',
                 initialElapsed: heroVid.currentTime || 0,
-                onCollapse: ({ elapsed }) => { if (heroVid.duration) heroVid.currentTime = elapsed % heroVid.duration; }
+                onCollapse: ({ elapsed }) => {
+                    if (!heroVid.getAttribute('src') && HERO_SHOWREEL_SRC) {
+                        heroVid.setAttribute('src', HERO_SHOWREEL_SRC);
+                        heroVid.load();
+                    }
+                    if (heroVid.duration) heroVid.currentTime = elapsed % heroVid.duration;
+                }
             });
         });
 
