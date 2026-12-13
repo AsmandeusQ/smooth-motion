@@ -4,7 +4,8 @@
     "Page Content",
     "Explainer",
     "Logo Reveal",
-    "UI/UX Animation"
+    "UI/UX Animation",
+    "Announcement"
   ],
   "softTags": [
     "After Effects",
@@ -128,7 +129,7 @@
         },
         {
           "title": "Man. City vs. West Ham",
-          "tag": "Page Content",
+          "tag": "Announcement",
           "tools": [
             "After Effects",
             "Photoshop",
@@ -146,7 +147,7 @@
         },
         {
           "title": "UFC 261",
-          "tag": "Page Content",
+          "tag": "Announcement",
           "tools": [
             "After Effects",
             "Photoshop",
@@ -164,7 +165,7 @@
         },
         {
           "title": "Premier League",
-          "tag": "Page Content",
+          "tag": "Announcement",
           "tools": [
             "After Effects",
             "Photoshop",
@@ -182,7 +183,7 @@
         },
         {
           "title": "UEFA Champions League",
-          "tag": "Page Content",
+          "tag": "Announcement",
           "tools": [
             "After Effects",
             "Photoshop",
@@ -197,6 +198,59 @@
           "video": "NL%20213%20UCL%209x16.mp4",
           "preview": "",
           "description": "Champions League social announcement crafted with nocturnal neon accents, crisp motion typography, and dramatic visual pacing."
+        },
+        {
+          "title": "Veranda - DJ Djoly",
+          "tag": "Announcement",
+          "tools": [
+            "After Effects",
+            "Photoshop",
+            "Sound Design"
+          ],
+          "duration": "00:15",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#121218"
+          ],
+          "video": "https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/Bukovel%2007.mp4",
+          "preview": "",
+          "description": "High-retention promo announcing DJ Djoly at Veranda Lounge Zone."
+        },
+        {
+          "title": "LBC BUSINESS TALK",
+          "tag": "Advertising",
+          "tools": [
+            "After Effects",
+            "Sound Design"
+          ],
+          "duration": "00:15",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#121218"
+          ],
+          "video": "https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/LBC%20Square%202.mp4",
+          "preview": "",
+          "description": "High-retention promo creative announcing LBC’s Business Talk offline event. Built to hook business audiences immediately, present the topic and schedule clearly without clutter, and guide viewers toward registration"
+        },
+        {
+          "title": "Colors Rental",
+          "tag": "Advertising",
+          "tools": [
+            "After Effects",
+            "Photoshop",
+            "Sound Design"
+          ],
+          "duration": "00:15",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#121218"
+          ],
+          "video": "https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/Colors%20Rental.mp4",
+          "preview": "",
+          "description": "Social media ad creative for Colors Rental, built to attract videographers, photographers, and content creators."
         }
       ]
     },
@@ -223,23 +277,6 @@
           "description": "Isometric 3D explainer for AOK Network built to pitch a complex fintech product within the first 60 seconds. Focused on visual clarity, structured storytelling, and clean infographics that turn technical features into compelling benefits for business decision-makers."
         },
         {
-          "title": "MAC25",
-          "tag": "Advertising",
-          "tools": [
-            "After Effects",
-            "Sound Design"
-          ],
-          "duration": "00:30",
-          "colors": [
-            "#7c3aed",
-            "#d946ef",
-            "#120c1a"
-          ],
-          "video": "MAC25.mp4",
-          "preview": "",
-          "description": "Conference and event announcement."
-        },
-        {
           "title": "Adena App Promo",
           "tag": "Explainer",
           "tools": [
@@ -258,6 +295,41 @@
           "description": "App promo and UI showcase for ADENA, built to boost user acquisition and repeat coffee sales. Structured visual storytelling walks viewers through the menu, store map, and gamified loyalty rewards—converting interest into downloads via a direct QR code and store badges."
         },
         {
+          "title": "warmdevs showreel 2020",
+          "tag": "UI/UX Animation",
+          "tools": [
+            "After Effects",
+            "Sound Design"
+          ],
+          "duration": "00:15",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#121218"
+          ],
+          "video": "https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/Web%20Developers%20Showreel%202020%204K.mp4",
+          "preview": "",
+          "description": "Web Developers Showreel 2020 "
+        },
+        {
+          "title": "Safe Phone Sales",
+          "tag": "Explainer",
+          "tools": [
+            "After Effects",
+            "Illustrator",
+            "Sound Design"
+          ],
+          "duration": "00:15",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#121218"
+          ],
+          "video": "https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/Phone%20Sale.mp4",
+          "preview": "",
+          "description": "2D character explainer created for a secure peer-to-peer marketplace and nationwide delivery service in Ukraine."
+        },
+        {
           "title": "SIA Lamp Stomp",
           "tag": "Explainer",
           "tools": [
@@ -273,6 +345,23 @@
           "video": "Lamp%20Stomp.mp4",
           "preview": "",
           "description": "Rhythmic stomp-style kinetic typography video built around beat-matched frame cuts, bold contrast palettes, and snappy geometric transitions."
+        },
+        {
+          "title": "MAC25",
+          "tag": "Advertising",
+          "tools": [
+            "After Effects",
+            "Sound Design"
+          ],
+          "duration": "00:30",
+          "colors": [
+            "#7c3aed",
+            "#d946ef",
+            "#120c1a"
+          ],
+          "video": "MAC25.mp4",
+          "preview": "",
+          "description": "Conference and event announcement."
         }
       ]
     },
