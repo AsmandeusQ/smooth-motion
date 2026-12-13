@@ -37,7 +37,7 @@
           ],
           "video": "NL%20Wild%20Summer%20Camp%209x16.mp4",
           "preview": "",
-          "description": "High-energy vertical promotional reel crafted for social feeds, blending rhythmic cuts, bold kinetic typography, and dynamic visual transitions to drive registrations."
+          "description": "Promo announcement for the Wild Summer Camp Giveaway, featuring a Toyota Land Cruiser 300 as the grand prize plus a DJI Mavic 3, Apple Watch, and JBL speaker."
         },
         {
           "title": "Sito Bakery",
@@ -55,7 +55,7 @@
           ],
           "video": "Sito%20Stories.mp4",
           "preview": "",
-          "description": "Engaging animated Instagram Stories sequence designed for brand storytelling with clean modular layouts, smooth motion curves, and tactile micro-interactions."
+          "description": "Engaging animated Instagram Stories sequence designed for Sito Bakery with clean modular layouts, smooth motion curves, and tactile micro-interactions."
         },
         {
           "title": "Shakhtar new T-shirt",
@@ -73,7 +73,7 @@
           ],
           "video": "Shahtar%20Glitch_1_1.mp4",
           "preview": "",
-          "description": "Matchday sports reel combining RGB glitch displacement, aggressive speed-ramps, and layered sound design to amplify stadium atmosphere on social media."
+          "description": "Kit reveal promo for FC Shakhtar (2020/21), built to maximize fan engagement across social channels."
         },
         {
           "title": "Police",
@@ -90,15 +90,14 @@
           ],
           "video": "Police%20Stories.mp4",
           "preview": "",
-          "description": "Narrative-driven vertical motion piece utilizing high-contrast framing, atmospheric lighting overlays, and punchy typographic callouts."
+          "description": "Deep parallax animated promo created for a Ukrainian defense & security forces recruitment campaign."
         },
         {
           "title": "Design for Business",
           "tag": "Advertising",
           "tools": [
             "After Effects",
-            "Figma",
-            "Illustrator"
+            "Sound Design"
           ],
           "duration": "00:15",
           "colors": [
@@ -108,14 +107,13 @@
           ],
           "video": "Design%20for%20bussiness.mp4",
           "preview": "",
-          "description": "Conversion-focused performance ad showcasing commercial design services through structured UI cards, crisp kinetic headlines, and clear value propositions."
+          "description": "Social media ad creative promoting a Trend X business seminar. Sleek visual styling, clear information hierarchy, and a focused registration CTA establish professional credibility and convert targeted business audiences into attendees."
         },
         {
           "title": "TrendX",
           "tag": "Advertising",
           "tools": [
             "After Effects",
-            "Cinema 4D",
             "Sound Design"
           ],
           "duration": "00:15",
@@ -126,7 +124,7 @@
           ],
           "video": "TrendX.mp4",
           "preview": "",
-          "description": "Fast-paced commercial promo built with modern 2.5D parallax layers, glowing accent gradients, and scroll-stopping hooks tailored for paid social campaigns."
+          "description": "Conversion-focused Stories ad for Trend X. Combines clean visual hierarchy, a subtle progress indicator, and punchy messaging to retain cold-traffic attention and maximize click-through rates."
         },
         {
           "title": "Man. City vs. West Ham",
@@ -151,6 +149,7 @@
           "tag": "Page Content",
           "tools": [
             "After Effects",
+            "Photoshop",
             "Sound Design"
           ],
           "duration": "00:15",
@@ -161,7 +160,7 @@
           ],
           "video": "127%20UFC26%20CA.mp4",
           "preview": "",
-          "description": "Adrenaline-charged fight night promo driven by heavy impact hits, camera shakes, metallic textures, and bold typographic countdowns."
+          "description": "Fight promo announcing UFC 261. Engineered for high retention in Stories, combining punchy sports pacing, clear fighter statistics, and bold broadcast details to maximize live viewership."
         },
         {
           "title": "Premier League",
@@ -221,7 +220,7 @@
           ],
           "video": "AOK%20EXPLAINER%202.mp4",
           "preview": "",
-          "description": "Comprehensive 2D vector explainer simplifying complex service workflows through custom character rigging, clean iconography, and smooth scene morphing."
+          "description": "Isometric 3D explainer for AOK Network built to pitch a complex fintech product within the first 60 seconds. Focused on visual clarity, structured storytelling, and clean infographics that turn technical features into compelling benefits for business decision-makers."
         },
         {
           "title": "MAC25",
@@ -238,7 +237,7 @@
           ],
           "video": "MAC25.mp4",
           "preview": "",
-          "description": "Conference and event motion infographic combining data-driven visual callouts, modular grid transitions, and energetic audio synchronization."
+          "description": "Conference and event announcement."
         },
         {
           "title": "Adena App Promo",
@@ -256,7 +255,7 @@
           ],
           "video": "Adena%20app%20promo.mp4",
           "preview": "",
-          "description": "Product walkthrough and UI showcase highlighting core mobile application features with fluid 3D device perspectives and tactile gesture animations."
+          "description": "App promo and UI showcase for ADENA, built to boost user acquisition and repeat coffee sales. Structured visual storytelling walks viewers through the menu, store map, and gamified loyalty rewards—converting interest into downloads via a direct QR code and store badges."
         },
         {
           "title": "SIA Lamp Stomp",
@@ -316,7 +315,7 @@
           ],
           "video": "Hikka%20logo%20Finall.mp4",
           "preview": "",
-          "description": "Expressive logo animation merging fluid shape morphing, energetic particle accents, and crisp brand lockup choreography."
+          "description": "Minimalist logo intro for the HIKKA anime streaming service, built for episode pre-rolls and social promos."
         },
         {
           "title": "KROMAXBUD",
