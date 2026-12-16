@@ -339,6 +339,8 @@
     <script>
         const R2_BASE = 'https://pub-9311b308934c4cdb96a6e31a4f78a032.r2.dev/';
         const PREVIEW_DIR = 'preview/';
+        const GITHUB_REPO = 'AsmandeusQ/smooth-motion';
+        const BANNERS_DIR = 'Banners';
 
         const defaultTags = ['Advertising', 'Page Content', 'Explainer', 'Logo Reveal', 'UI/UX Animation'];
         const defaultSoftTags = ['After Effects', 'Cinema 4D', 'Blender', 'Premiere Pro', 'Illustrator', 'Photoshop', 'Figma', 'Sound Design'];
@@ -414,6 +416,7 @@
         const $ = (id) => document.getElementById(id);
         const escAttr = (str = '') => String(str).replace(/"/g, '&quot;');
         const isMobile = () => innerWidth < 640;
+        const safeDecode = (str) => { try { return decodeURIComponent(str); } catch (_) { return str; } };
         const resolveVideoUrl = (v) => (!v ? '' : (/^https?:\/\//i.test(v) ? v : R2_BASE + v));
         const resolvePreviewUrl = (item) => {
             if (item.preview) {
@@ -423,9 +426,7 @@
             }
             if (!item.video) return '';
             const rawName = item.video.split('/').pop().replace(/\.[^/.]+$/, '');
-            let decodedName = rawName;
-            try { decodedName = decodeURIComponent(rawName); } catch (_) {}
-            return `${PREVIEW_DIR}${encodeURIComponent(decodedName)}.jpg`;
+            return `${PREVIEW_DIR}${encodeURIComponent(safeDecode(rawName))}.jpg`;
         };
         const parseDuration = (str) => {
             const [m, s] = (str || '').split(':').map(Number);
@@ -570,7 +571,7 @@
                 this.container = container;
                 this.counterEl = $(`carousel-counter-${cat.id}`);
                 this.activeIndex = 0;
-                this.cards = []; this.bars = []; this.videos = []; this.ctrls = []; this.videoUrls = [];
+                this.cards = []; this.bars = []; this.videos = []; this.posters = []; this.ctrls = []; this.videoUrls = [];
                 this.retryCounts = new Map();
                 this.durations = cat.items.map((i) => parseDuration(i.duration));
                 this.ratios = cat.items.map((i) => parseRatio(i.aspect || cat.aspect));
@@ -591,7 +592,7 @@
             }
 
             showCardPoster(idx) {
-                const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
+                const posterEl = this.posters[idx];
                 if (posterEl && !posterEl.dataset.failed) {
                     posterEl.style.display = '';
                     posterEl.style.opacity = '1';
@@ -679,6 +680,7 @@
 
                     const track = card.querySelector('.carousel-progress-track');
                     const fill = card.querySelector('.carousel-progress-fill');
+                    const poster = card.querySelector('.carousel-poster-img');
                     const vid = card.querySelector('.carousel-video-el');
                     const playBtn = card.querySelector('.carousel-play-btn');
                     const muteBtn = card.querySelector('.carousel-mute-btn');
@@ -688,6 +690,7 @@
                     const extraCtrls = card.querySelector('.carousel-extra-controls');
 
                     this.bars.push({ track, fill });
+                    this.posters.push(poster);
                     this.videos.push(vid);
                     this.ctrls.push({ playBtn, muteBtn, volSlider, bottomFade, extraCtrls });
 
@@ -716,10 +719,7 @@
                     });
                     vid?.addEventListener('playing', () => {
                         this.retryCounts.set(idx, 0);
-                        if (vid.readyState >= 2) {
-                            const posterEl = card.querySelector('.carousel-poster-img');
-                            if (posterEl) posterEl.style.opacity = '0';
-                        }
+                        if (vid.readyState >= 2 && poster) poster.style.opacity = '0';
                     });
                     const recoverStream = () => {
                         this.showCardPoster(idx);
@@ -1525,23 +1525,105 @@
             mobileTimelineProgressEl.style.width = `${calcProgressPx(cachedMobileTimelineItems, mobileTimelineContainerEl, 'x')}px`;
         }
 
-        /* 5. BANNERS MASONRY GRID */
+        /* 5. BANNERS MASONRY GRID (AUTO-FETCH FROM GITHUB + FALLBACK) */
         const grid = $('bannersMasonryGrid'), viewport = $('bannersViewport');
         let visibleRows = 1, isExpanded = false;
-        const bannerTiles = [];
+        let activeBannersList = [...staticBannersData];
+        let bannerTiles = [];
 
-        staticBannersData.forEach((b, idx) => {
-            const tile = document.createElement('div');
-            tile.className = 'banner-tile rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121218] p-4 sm:p-5 cursor-pointer select-none';
-            tile.dataset.format = b.format; tile.style.background = cardGradient(b.colors);
-            tile.innerHTML = `<img src="${b.imageUrl}" alt="${escAttr(b.title)}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">`;
-            bannerTiles.push(tile);
-            tile.addEventListener('click', () => {
-                const galleryItems = staticBannersData.map((entry, entryIdx) => ({ ...entry, aspect: entry.format, sourceEl: bannerTiles[entryIdx] }));
-                expandMediaToFullscreen({ sourceEl: tile, item: galleryItems[idx], aspect: b.format, isImage: true, gallery: { items: galleryItems, index: idx } });
+        const formatBannerTitle = (filename) =>
+            safeDecode(filename)
+                .replace(/\.[^/.]+$/, '')
+                .replace(/[-_]+/g, ' ')
+                .trim();
+
+        async function fetchGitHubBanners() {
+            try {
+                const res = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/contents/${BANNERS_DIR}`, {
+                    headers: { Accept: 'application/vnd.github.v3+json' }
+                });
+                if (!res.ok) return null;
+                const files = await res.json();
+                if (!Array.isArray(files)) return null;
+
+                const imgFiles = files.filter(
+                    (f) => f.type === 'file' && /\.(jpe?g|png|webp|avif|gif)$/i.test(f.name)
+                );
+                if (!imgFiles.length) return null;
+
+                const fallbackColors = [
+                    ['#7c3aed', '#d946ef', '#121218'],
+                    ['#0ea5e9', '#6366f1', '#0c1926'],
+                    ['#10b981', '#eab308', '#0d1520'],
+                    ['#f97316', '#ec4899', '#190b10']
+                ];
+
+                return imgFiles.map((file, idx) => {
+                    const existing = staticBannersData.find(
+                        (b) => safeDecode(b.imageUrl.split('/').pop()) === file.name
+                    );
+                    return existing || {
+                        title: formatBannerTitle(file.name),
+                        format: '1:1',
+                        colors: fallbackColors[idx % fallbackColors.length],
+                        imageUrl: `${BANNERS_DIR}/${encodeURIComponent(file.name)}`
+                    };
+                });
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function renderBannersGrid(banners) {
+            activeBannersList = banners;
+            grid.innerHTML = '';
+            bannerTiles = [];
+
+            activeBannersList.forEach((b, idx) => {
+                const tile = document.createElement('div');
+                tile.className = 'banner-tile rounded-2xl sm:rounded-3xl border border-white/15 bg-[#121218] p-4 sm:p-5 cursor-pointer select-none';
+                tile.dataset.format = b.format || '1:1';
+                tile.style.background = cardGradient(b.colors);
+
+                const img = document.createElement('img');
+                img.src = b.imageUrl;
+                img.alt = b.title;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.className = 'absolute inset-0 w-full h-full object-cover';
+
+                img.addEventListener('load', () => {
+                    if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                        const ratio = `${img.naturalWidth}:${img.naturalHeight}`;
+                        b.format = ratio;
+                        tile.dataset.format = ratio;
+                        layoutBanners();
+                    }
+                });
+
+                tile.appendChild(img);
+                bannerTiles.push(tile);
+
+                tile.addEventListener('click', () => {
+                    const galleryItems = activeBannersList.map((entry, entryIdx) => ({
+                        ...entry,
+                        aspect: entry.format || '1:1',
+                        sourceEl: bannerTiles[entryIdx]
+                    }));
+                    expandMediaToFullscreen({
+                        sourceEl: tile,
+                        item: galleryItems[idx],
+                        aspect: b.format || '1:1',
+                        isImage: true,
+                        gallery: { items: galleryItems, index: idx }
+                    });
+                });
+
+                grid.appendChild(tile);
             });
-            grid.appendChild(tile);
-        });
+
+            layoutBanners();
+        }
 
         function layoutBanners() {
             const styles = getComputedStyle(grid);
@@ -1553,7 +1635,7 @@
                 if (w > 0) t.style.gridRowEnd = `span ${Math.max(8, Math.ceil((w / parseRatio(t.dataset.format) + gap) / (rowH + gap)))}`;
             });
 
-            const totalRows = Math.ceil(staticBannersData.length / cols), fullH = grid.scrollHeight + 12;
+            const totalRows = Math.ceil(activeBannersList.length / cols), fullH = grid.scrollHeight + 12;
             isExpanded = visibleRows >= totalRows;
             viewport.style.maxHeight = isExpanded ? `${fullH + 16}px` : `${Math.round((fullH / Math.max(1, totalRows)) * (visibleRows + 0.35))}px`;
             viewport.classList.toggle('is-expanded', isExpanded);
@@ -1774,7 +1856,7 @@
                         </span>`).join('');
                     const softDropdownOptions = `<option value="" class="bg-[#12121b] text-zinc-400">+ Обрати софт-тег...</option>` +
                         globalSoftTags.filter((st) => !selectedTools.includes(st)).map((st) => `<option value="${escAttr(st)}" class="bg-[#12121b] text-white">${st}</option>`).join('');
-                    const autoPreviewHint = item.video ? `preview/${item.video.split('/').pop().replace(/\.[^/.]+$/, '')}.jpg` : 'preview/file.jpg';
+                    const autoPreviewHint = item.video ? `preview/${safeDecode(item.video.split('/').pop().replace(/\.[^/.]+$/, ''))}.jpg` : 'preview/file.jpg';
 
                     return `
                         <div class="p-5 sm:p-6 rounded-2xl bg-[#141420] border border-white/15 shadow-xl shadow-black/50 flex flex-col gap-4 hover:border-violet-500/40 transition-colors">
@@ -1872,7 +1954,12 @@
         (async function bootstrapPortfolio() {
             await loadExternalProjects();
             renderPortfolioCarousels();
-            layoutBanners();
+
+            renderBannersGrid(staticBannersData);
+            fetchGitHubBanners().then((ghBanners) => {
+                if (ghBanners) renderBannersGrid(ghBanners);
+            });
+
             updateScrollUI();
             if (new URLSearchParams(location.search).has('contentedit')) openContentEditor();
         })();
