@@ -416,8 +416,16 @@
         const isMobile = () => innerWidth < 640;
         const resolveVideoUrl = (v) => (!v ? '' : (/^https?:\/\//i.test(v) ? v : R2_BASE + v));
         const resolvePreviewUrl = (item) => {
-            if (item.preview) return (/^https?:\/\//i.test(item.preview) || item.preview.startsWith('preview/')) ? item.preview : PREVIEW_DIR + item.preview;
-            return item.video ? `${PREVIEW_DIR}${item.video.split('/').pop().replace(/\.[^/.]+$/, '')}.jpg` : '';
+            if (item.preview) {
+                return (/^https?:\/\//i.test(item.preview) || item.preview.startsWith('preview/'))
+                    ? item.preview
+                    : PREVIEW_DIR + item.preview;
+            }
+            if (!item.video) return '';
+            const rawName = item.video.split('/').pop().replace(/\.[^/.]+$/, '');
+            let decodedName = rawName;
+            try { decodedName = decodeURIComponent(rawName); } catch (_) {}
+            return `${PREVIEW_DIR}${encodeURIComponent(decodedName)}.jpg`;
         };
         const parseDuration = (str) => {
             const [m, s] = (str || '').split(':').map(Number);
@@ -530,7 +538,6 @@
                     heroVid.play().catch(() => {});
                 } else {
                     heroVid.pause();
-                    // Release R2 connection when fullscreen modal opens so 100% bandwidth goes to selected video
                     if (isModalOpen && heroVid.getAttribute('src')) {
                         heroVid.removeAttribute('src');
                         heroVid.load();
@@ -575,7 +582,6 @@
                 this.init();
             }
 
-            // Determine if slide index is within active window (activeIndex and immediate neighbors -1 / +1)
             isIndexInActiveWindow(idx) {
                 const total = this.cards.length;
                 if (total <= 3) return true;
@@ -584,7 +590,14 @@
                 return idx === this.activeIndex || idx === prevIdx || idx === nextIdx;
             }
 
-            // Attach or detach video src dynamically to stay strictly within browser HTTP connection & decoder limits
+            showCardPoster(idx) {
+                const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
+                if (posterEl && !posterEl.dataset.failed) {
+                    posterEl.style.display = '';
+                    posterEl.style.opacity = '1';
+                }
+            }
+
             manageVideoSource(idx) {
                 const vid = this.videos[idx];
                 const url = this.videoUrls[idx];
@@ -599,13 +612,14 @@
                     if (currentSrc !== url) {
                         vid.setAttribute('src', url);
                         vid.load();
+                    } else if (idx !== this.activeIndex && vid.readyState >= 1 && vid.currentTime === 0) {
+                        try { vid.currentTime = 0.05; } catch (_) {}
                     }
                 } else if (currentSrc) {
                     vid.pause();
                     vid.removeAttribute('src');
                     vid.load();
-                    const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
-                    if (posterEl) posterEl.style.opacity = '1';
+                    this.showCardPoster(idx);
                 }
             }
 
@@ -631,9 +645,8 @@
                         ? `<span class="sm:hidden flex-1 min-w-0 px-1.5 text-center font-display text-[10px] font-extrabold uppercase tracking-wide text-white truncate drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] pointer-events-none">${item.title}</span>`
                         : '';
 
-                    // CRITICAL: Never set src in initial HTML and always default to preload="none"
                     card.innerHTML = `
-                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}
+                        ${previewUrl ? `<img class="carousel-poster-img absolute inset-0 w-full h-full object-cover z-[2] transition-opacity duration-300 pointer-events-none" src="${previewUrl}" alt="" loading="lazy" decoding="async" onerror="this.dataset.failed='1';this.style.display='none';">` : ''}
                         ${videoUrl ? `<video class="carousel-video-el absolute inset-0 w-full h-full object-cover z-[1] pointer-events-none" playsinline muted preload="none"></video>` : ''}
                         <div class="carousel-hover-meta pointer-events-none absolute inset-x-0 top-0 ${topGradClass} bg-gradient-to-b from-black/60 via-black/15 to-transparent z-[5]"></div>
                         <div class="carousel-bottom-fade carousel-hover-meta pointer-events-none absolute inset-x-0 bottom-0 ${bottomGradClass} bg-gradient-to-t from-black/85 via-black/40 to-transparent z-[5] opacity-0 transition-opacity duration-300"></div>
@@ -697,8 +710,10 @@
                             card.style.aspectRatio = `${vid.videoWidth} / ${vid.videoHeight}`;
                             this.render(true);
                         }
+                        if (idx !== this.activeIndex && vid.currentTime === 0) {
+                            try { vid.currentTime = 0.05; } catch (_) {}
+                        }
                     });
-                    // Only hide poster when the video genuinely begins rendering frames
                     vid?.addEventListener('playing', () => {
                         this.retryCounts.set(idx, 0);
                         if (vid.readyState >= 2) {
@@ -706,10 +721,8 @@
                             if (posterEl) posterEl.style.opacity = '0';
                         }
                     });
-                    // Clean recovery if R2 range request stalls or drops
                     const recoverStream = () => {
-                        const posterEl = card.querySelector('.carousel-poster-img');
-                        if (posterEl) posterEl.style.opacity = '1';
+                        this.showCardPoster(idx);
                         if (!vid.getAttribute('src') || idx !== this.activeIndex || !this.isInView || this.isPaused || isModalOpen) return;
                         const attempts = this.retryCounts.get(idx) || 0;
                         if (attempts >= 3) return;
@@ -815,7 +828,6 @@
 
                 const sectionEl = this.container.closest('.category-section');
 
-                // Prefetch observer: prepares active + neighbor metadata when section approaches viewport
                 this.prefetchIo = new IntersectionObserver((entries) => {
                     entries.forEach((e) => {
                         if (this.isNearView !== e.isIntersecting) {
@@ -826,7 +838,6 @@
                 }, { rootMargin: '450px 0px', threshold: 0 });
                 this.prefetchIo.observe(sectionEl);
 
-                // Active playback observer: plays active card only when section is actually visible
                 this.io = new IntersectionObserver((entries) => {
                     entries.forEach((e) => this.setInView(e.isIntersecting && e.intersectionRatio >= 0.45));
                 }, { threshold: [0, 0.45] });
@@ -857,15 +868,16 @@
 
                     this.manageVideoSource(idx);
 
-                    const posterEl = this.cards[idx]?.querySelector('.carousel-poster-img');
                     if (idx === this.activeIndex && this.isInView && !this.isPaused && !isModalOpen && vid.getAttribute('src')) {
                         vid.volume = vol; vid.muted = mediaState.isMuted || vol === 0;
                         vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
                     } else {
                         vid.muted = true; vid.pause();
                         if (idx !== this.activeIndex) {
-                            if (vid.readyState >= 1) vid.currentTime = 0;
-                            if (posterEl) posterEl.style.opacity = '1';
+                            this.showCardPoster(idx);
+                            if (vid.readyState >= 1) {
+                                try { vid.currentTime = 0.05; } catch (_) {}
+                            }
                             if (ctrl?.bottomFade && ctrl?.extraCtrls) {
                                 ctrl.bottomFade.classList.replace('opacity-100', 'opacity-0');
                                 ctrl.extraCtrls.classList.replace('opacity-100', 'opacity-0');
@@ -903,7 +915,6 @@
                 const bottomFade = activeCard?.querySelector('.carousel-bottom-fade');
                 if (!activeCard || !fullAnchor) return;
 
-                // Reveal controls briefly on mobile so the arrow points to the visible fullscreen button
                 if (isMobile() && extraCtrls && bottomFade) {
                     bottomFade.classList.replace('opacity-0', 'opacity-100');
                     extraCtrls.classList.replace('opacity-0', 'opacity-100');
@@ -1252,7 +1263,6 @@
                     if (paused) vid.pause();
                 });
 
-                // Error recovery inside fullscreen modal
                 let modalRetries = 0;
                 vid.addEventListener('error', () => {
                     if (modalRetries >= 2 || !activeExpanded) return;
